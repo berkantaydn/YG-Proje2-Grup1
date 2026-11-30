@@ -128,6 +128,8 @@ Silme testleri (Bölüm 6.5) veriyi değiştirdiği için en son çalıştırıl
 
 Durum sütunlarında iki mod farklı sonuç verdiyse ikisi de yazılmıştır. Tek sonuç yazıldıysa iki modda da aynıdır.
 
+Kanıt: [phpMyAdmin sonuç tablosu](ekran-goruntuleri/test-kisit-phpmyadmin.png) (ilk satır TOPLAM; phpMyAdmin sayfada 25 satır gösterir).
+
 ### 6.1 Boş zorunlu alan
 
 | Kimlik | Test | SQL / girdi | Beklenen sonuç | İlgili | Durum |
@@ -201,6 +203,8 @@ Durum sütunlarında iki mod farklı sonuç verdiyse ikisi de yazılmıştır. T
 ### 6.7 Firma ekranı testleri (Issue #13)
 
 Ekranlar: `public/firma.php` (liste), `public/firma-form.php` (ekle/düzenle), `public/firma-sil.php` (silme). Tarayıcıdan ve form isteği gönderilerek çalıştırıldı; ortam Bölüm 6.0 ile aynı, örnek veri yüklü. Tarih: 01.12.2026.
+
+Kanıt: [firma listesi](ekran-goruntuleri/firma-listesi.png), [aynı ad hatası (UY-09)](ekran-goruntuleri/firma-ayni-ad-hatasi.png), [doğrulama hataları (UY-07, UY-12)](ekran-goruntuleri/firma-dogrulama-hatalari.png).
 
 | Kimlik | Test | Girdi | Beklenen sonuç | İlgili | Durum |
 |---|---|---|---|---|---|
