@@ -30,7 +30,7 @@ sayfa_basi('Stajlar');
         <tbody>
         <?php foreach ($liste as $s): ?>
             <tr>
-                <td><?= e($s['baslik']) ?></td>
+                <td><a href="staj-detay.php?id=<?= (int)$s['staj_id'] ?>"><?= e($s['baslik']) ?></a></td>
                 <td><?= e($s['firma_ad']) ?></td>
                 <td><?= e($s['alan']) ?></td>
                 <td><?= e($s['baslangic_tarihi'] ?? '—') ?> / <?= e($s['bitis_tarihi'] ?? '—') ?></td>
