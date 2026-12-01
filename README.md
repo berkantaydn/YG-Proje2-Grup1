@@ -13,6 +13,7 @@
 - [Kullanılan teknolojiler](#kullanılan-teknolojiler)
 - [Klasör yapısı](#klasör-yapısı)
 - [Kurulum](#kurulum)
+  - [Sık karşılaşılan hatalar](#sık-karşılaşılan-hatalar)
 - [Veritabanı özeti](#veritabanı-özeti)
 - [ER diyagramı](#er-diyagramı)
 - [Örnek veri](#örnek-veri)
@@ -72,17 +73,34 @@ Seçimlerin gerekçesi için: [docs/teknoloji-karari.md](docs/teknoloji-karari.m
 │   ├── kullanici-senaryolari.md Personalar, kullanıcı hikâyeleri, senaryolar
 │   ├── gereksinimler.md         Fonksiyonel / fonksiyonel olmayan gereksinimler
 │   ├── veri-sozlugu.md          Tablolar, alanlar, kısıtlar
+│   ├── sema-v1.md               Şema v1 karar kaydı
 │   ├── test-plani.md            Test planı ve test senaryoları
+│   ├── kullanim-akisi.md        Uygulamanın adım adım kullanımı
+│   ├── hata-mesajlari.md        Ekranlardaki hata mesajları ve çözümleri
+│   ├── ekran-goruntuleri/       Belgelerde kullanılan ekran görüntüleri
 │   └── er/
 │       ├── er-diyagrami-v1.md           ER açıklaması + mantıksal ER (Mermaid)
 │       └── er-kavramsal-chen.drawio.svg Kavramsal ER (Chen) görseli
 ├── sql/
-│   └── schema-taslak.sql    Veritabanı şeması (taslak, Hafta 2'de kesinleşecek)
-├── src/
+│   ├── schema.sql           Veritabanı şeması v1
+│   └── test-kisit.sql       Şema kısıt testleri (test planı)
+├── src/                     PHP kodları (tarayıcıdan doğrudan açılmaz)
 │   ├── config.php           Ayarları .env dosyasından okur
-│   └── db.php               PDO bağlantısı: db() fonksiyonu
+│   ├── db.php               PDO bağlantısı: db() fonksiyonu, katı SQL modu
+│   ├── layout.php           Ortak sayfa şablonu, menü, mesaj kutuları
+│   ├── hata.php             Veritabanı hatalarını anlaşılır mesaja çevirir
+│   ├── firma.php            Firma CRUD sorguları ve form denetimi
+│   ├── staj.php             Staj CRUD sorguları ve form denetimi
+│   └── staj_detay.php       Staj detayı: firma, sektör, beklenen yetkinlikler
 ├── public/                  Tarayıcıdan erişilen sayfalar
 │   ├── index.php            Ana sayfa
+│   ├── firma.php            Firma listesi
+│   ├── firma-form.php       Firma ekleme / düzenleme
+│   ├── firma-sil.php        Firma silme
+│   ├── staj.php             Staj listesi
+│   ├── staj-form.php        Staj ekleme / düzenleme
+│   ├── staj-sil.php         Staj silme
+│   ├── staj-detay.php       Staj detayı
 │   └── baglanti-testi.php   Veritabanı bağlantı testi
 ├── data/
 │   └── seed-taslak/         Sentetik örnek veri (tablo başına bir CSV)
@@ -92,31 +110,33 @@ Seçimlerin gerekçesi için: [docs/teknoloji-karari.md](docs/teknoloji-karari.m
 
 ## Kurulum
 
+Adımları sırayla uygulayın. Toplam süre yaklaşık 10 dakikadır.
+
 ### Gereksinimler
 
-- [XAMPP](https://www.apachefriends.org/) (Apache, PHP 8 ve MariaDB içerir)
+- [XAMPP](https://www.apachefriends.org/) (Apache, PHP 8 ve MariaDB içerir). Varsayılan yer olan `C:\xampp` klasörüne kurun.
 - Git veya GitHub Desktop
 
 ### 1. XAMPP'ı başlatın
 
-XAMPP Control Panel'i açın ve **Apache** ile **MySQL** satırlarında **Start**'a basın. İkisi de yeşil görünmelidir.
+XAMPP Control Panel'i açın ve **Apache** ile **MySQL** satırlarında **Start**'a basın. İki satırın adı da yeşil görünmelidir. Biri kırmızı kalıyorsa: [Sık karşılaşılan hatalar](#sık-karşılaşılan-hatalar).
 
 ### 2. Projeyi `htdocs` klasörüne klonlayın
 
 Apache yalnızca XAMPP'ın `htdocs` klasöründeki dosyaları sunar. Projeyi oraya klonlayın:
 
 ```
-C:\xampp\htdocs\yg-proje2-grup1
+C:\xampp\htdocs\YG-Proje2-Grup1
 ```
+
+GitHub Desktop ile: **File → Clone repository → URL** sekmesine `https://github.com/berkantaydn/YG-Proje2-Grup1` yazın, **Local path** alanını `C:\xampp\htdocs\YG-Proje2-Grup1` yapın ve **Clone**'a basın.
 
 Komut satırıyla:
 
 ```bash
 cd C:\xampp\htdocs
-git clone https://github.com/berkantaydn/yg-proje2-grup1.git
+git clone https://github.com/berkantaydn/YG-Proje2-Grup1.git
 ```
-
-GitHub Desktop kullanıyorsanız: **File → Clone repository** menüsünde **Local path** alanına `C:\xampp\htdocs\yg-proje2-grup1` yazın.
 
 ### 3. `.env` dosyasını oluşturun
 
@@ -130,41 +150,70 @@ DB_USER=root
 DB_PASS=
 ```
 
+> Windows dosya uzantılarını gizliyorsa kopyanın adı yanlışlıkla `.env.txt` olabilir. Dosya Gezgini'nde **Görünüm → Dosya adı uzantıları** seçeneğini açıp adı kontrol edin.
+>
 > `.env` dosyası `.gitignore` içinde yer alır ve GitHub'a gönderilmez. Gerçek şifreler asla commit'lenmez.
 
 ### 4. Veritabanı şemasını içe aktarın
 
 1. Tarayıcıda `http://localhost/phpmyadmin` adresini açın.
 2. Sol menüden **herhangi bir veritabanı seçmeden**, üst menüdeki **İçe Aktar (Import)** sekmesine girin.
-3. **Dosya seç** ile `sql/schema-taslak.sql` dosyasını seçin ve sayfanın altındaki **İçe Aktar**'a basın.
+3. **Dosya seç** ile `sql/schema.sql` dosyasını seçin ve sayfanın altındaki **İçe Aktar**'a basın.
 
-Dosya `staj_yetkinlik` veritabanını kendisi oluşturur ve 7 tabloyu kurar.
+Dosya `staj_yetkinlik` veritabanını kendisi oluşturur ve 7 tabloyu kurar. Sol menüde `staj_yetkinlik` görünmelidir.
 
-> **Uyarı:** Betik `DROP TABLE IF EXISTS` kullanır. Tekrar içe aktarmak tabloları silip yeniden kurar, içlerindeki veriler kaybolur.
+> **Uyarı:** Şema dosyası tabloları silip yeniden kurar. Tekrar içe aktarmak içlerindeki bütün verileri siler; ardından 5. adım da tekrarlanmalıdır.
 
-### 5. Bağlantıyı test edin
+### 5. Örnek veriyi yükleyin
+
+`data/seed-taslak/` klasöründeki 7 CSV dosyasını, dosya adlarındaki numara sırasıyla ilgili tablolara yükleyin (önce `1_sektor.csv`, en son `7_staj_yetkinlik.csv`). Her dosya için:
+
+1. Sol menüden `staj_yetkinlik` veritabanını açın ve dosyanın tablosuna tıklayın (ör. `1_sektor.csv` → `sektor`).
+2. **İçe Aktar** sekmesinde dosyayı seçin. **Dosyanın karakter kümesi** `utf-8` olsun, biçim olarak **CSV** seçin.
+3. **Kısmi içe aktarma** bölümündeki atlanacak satır sayısına **1** yazın (başlık satırı atlanır) ve **İçe Aktar**'a basın.
+
+Ayrıntılar ve beklenen kayıt sayıları: [data/seed-taslak/README.md](data/seed-taslak/README.md)
+
+> Örnek verinin tek dosyalık SQL sürümü (`sql/seed.sql`) Issue #12 kapsamında hazırlanıyor. O dosya eklendiğinde bu adım, şemadan sonra `sql/seed.sql` dosyasını 4. adımdaki gibi içe aktarmaktan ibaret olacaktır.
+
+### 6. Bağlantıyı test edin
 
 Tarayıcıda şu adresi açın:
 
 ```
-http://localhost/yg-proje2-grup1/public/baglanti-testi.php
+http://localhost/YG-Proje2-Grup1/public/baglanti-testi.php
 ```
 
-Kurulum doğruysa yeşil kutuda **"Veritabanı bağlantısı başarılı."** yazar ve 7 tablo listelenir.
+Kurulum doğruysa yeşil kutuda **"Veritabanı bağlantısı başarılı."** yazar ve 7 tablo listelenir. Kırmızı kutu çıkarsa içindeki metni aşağıdaki tabloda arayın.
 
-### Sorun giderme
+### 7. Uygulamayı açın
 
-| Belirti | Olası neden ve çözüm |
-|---|---|
-| Sayfa açılmıyor / "Not Found" | Apache çalışmıyor ya da proje `htdocs` altında değil. Klasör yolunu ve adres çubuğundaki klasör adını kontrol edin. |
-| `Connection refused` veya `No such file or directory` | MySQL çalışmıyor. XAMPP Control Panel'den MySQL'i başlatın. |
-| `Unknown database 'staj_yetkinlik'` | Şema içe aktarılmamış. 4. adımı tekrarlayın. |
-| `Access denied for user 'root'` | MySQL root şifresi boş değil. `.env` içindeki `DB_PASS` değerini güncelleyin. |
-| MySQL başlamıyor (port 3306 dolu) | Bilgisayarda başka bir MySQL çalışıyor. Onu durdurun ya da XAMPP'ın portunu değiştirip `.env` içindeki `DB_PORT` değerini aynı yapın. |
+```
+http://localhost/YG-Proje2-Grup1/public/
+```
+
+Ana sayfada beş bölüm ve kayıt sayıları görünür (örnek veriyle: 9 öğrenci, 12 yetkinlik, 4 sektör, 6 firma, 8 staj). Uygulamanın adım adım kullanımı için: [docs/kullanim-akisi.md](docs/kullanim-akisi.md)
+
+### Sık karşılaşılan hatalar
+
+| Belirti | Neden | Çözüm |
+|---|---|---|
+| XAMPP'ta **Apache** başlamıyor, kırmızı kalıyor; günlükte `Port 80 in use` veya `blocked port` | **Port çakışması:** 80 (veya 443) numaralı portu başka bir program kullanıyor. Sık rastlananlar: Skype, IIS, "World Wide Web Publishing Service", başka bir web sunucusu. | O programı kapatın (Windows Hizmetler'den durdurun). Kapatamıyorsanız XAMPP'ta Apache satırında **Config → httpd.conf** açın, `Listen 80` satırını `Listen 8080` yapın, kaydedip Apache'yi yeniden başlatın. Bundan sonra adreslere port ekleyin: `http://localhost:8080/YG-Proje2-Grup1/public/` |
+| XAMPP'ta **MySQL** başlamıyor; günlükte `Port 3306 in use` | **Port çakışması:** Bilgisayarda başka bir MySQL/MariaDB çalışıyor. | Diğer MySQL hizmetini Windows Hizmetler'den durdurun. Ya da XAMPP'ta MySQL satırında **Config → my.ini** içinde `port=3306` satırlarını `port=3307` yapın ve `.env` içinde `DB_PORT=3307` yazın. |
+| Bağlantı testi: `Access denied for user 'root'@'localhost'` | MySQL `root` kullanıcısının şifresi var (ör. daha önce başka bir proje için şifre koyulmuş), ama `.env` içinde boş. | `.env` dosyasında `DB_PASS=` satırına o şifreyi yazın (ör. `DB_PASS=sifreniz`). phpMyAdmin de şifre soruyorsa aynı şifredir. |
+| Bağlantı testi: `Unknown database 'staj_yetkinlik'` | Şema içe aktarılmamış ya da yanlış dosya seçilmiş. | 4. adımı `sql/schema.sql` ile tekrarlayın. |
+| Bağlantı testi: `Connection refused` veya `No such file or directory` | MySQL çalışmıyor. | XAMPP Control Panel'den MySQL'i başlatın. |
+| Bağlantı testi yeşil ama tablo sayısı 0 | Bağlantı var, şema kurulmamış. | 4. adımı uygulayın. |
+| Tarayıcıda `Not Found` / `Object not found!` | Proje `htdocs` altında değil ya da adresteki klasör adı farklı. | `C:\xampp\htdocs` içindeki klasör adını kontrol edin ve adreste aynısını kullanın. |
+| **Türkçe karakterler bozuk:** listelerde `Ã¶`, `Ä±`, `Ã‡` gibi işaretler ya da `?` görünüyor | CSV dosyası phpMyAdmin'e `utf-8` dışında bir karakter kümesiyle yüklenmiş ya da dosya Excel'de açılıp başka bir kodlamayla kaydedilmiş. | Şemayı (4. adım) ve örnek veriyi (5. adım) yeniden yükleyin; yüklerken **Dosyanın karakter kümesi: utf-8** seçili olsun. CSV dosyalarını Excel'de açıp kaydetmeyin; düzenlemek gerekirse VS Code kullanın ve sağ alttaki kodlamanın **UTF-8** olduğunu kontrol edin. |
+| Sayfalarda `Veritabanı işlemi tamamlanamadı...` | Veritabanına bağlanılamıyor; uygulama güvenlik için teknik ayrıntıyı göstermez. | `baglanti-testi.php` sayfasını açın; oradaki teknik mesajı bu tabloda arayın. |
+| Ana sayfada bir bölümde "Bu bölüm hazırlanıyor." | Hata değil: o bölümün sayfası henüz yazılmadı. | — |
+
+Ekranlarda görülen bütün mesajların anlamı ve ne yapılması gerektiği: [docs/hata-mesajlari.md](docs/hata-mesajlari.md)
 
 ## Veritabanı özeti
 
-Şema taslağı `sql/schema-taslak.sql` dosyasındadır. Kesin sürüm Hafta 2'de (P2-06, P2-08) yazılacaktır.
+Şema `sql/schema.sql` dosyasındadır (v1, Hafta 2). Silme kuralları, kısıtlar ve verilen kararların gerekçeleri: [docs/sema-v1.md](docs/sema-v1.md)
 
 | Tablo | Açıklama | İlişkiler |
 |---|---|---|
@@ -198,7 +247,7 @@ Tablo, anahtar ve kardinalite düzeyindeki **mantıksal ER diyagramı** (kaz aya
 
 phpMyAdmin ile yükleme sırası ve verinin hangi durumları test ettiği: [data/seed-taslak/README.md](data/seed-taslak/README.md)
 
-> Kesin `seed.sql` dosyası P2-08 kapsamında hazırlanacaktır.
+> Örnek verinin `sql/seed.sql` sürümü Issue #12 kapsamında hazırlanıyor.
 
 ## Belgeler
 
@@ -209,7 +258,10 @@ phpMyAdmin ile yükleme sırası ve verinin hangi durumları test ettiği: [data
 | [Gereksinimler](docs/gereksinimler.md) | Fonksiyonel ve fonksiyonel olmayan gereksinimler, kabul kriterleri | P2-02 |
 | [Veri sözlüğü](docs/veri-sozlugu.md) | Tablolar, alanlar, veri tipleri, kısıtlar, ilişkiler | P2-03 |
 | [ER diyagramı v1](docs/er/er-diyagrami-v1.md) | Kavramsal ve mantıksal ER, kardinaliteler, anahtar adayları | P2-04 |
+| [Şema v1 kararları](docs/sema-v1.md) | Silme kuralları, kısıtlar, bilinen sınırlar | P2-06 |
 | [Test planı](docs/test-plani.md) | Test türleri, veri tabanı kısıt testleri, negatif testler | P2-04 |
+| [Kullanım akışı](docs/kullanim-akisi.md) | Öğrenci ve firma temsilcisi senaryoları, adım adım ekran görüntüleriyle | P2-10 |
+| [Hata mesajları](docs/hata-mesajlari.md) | Ekranlardaki mesajlar: ne zaman çıkar, kullanıcı ne yapmalı | P2-10 |
 | [Örnek veri](data/seed-taslak/README.md) | Sentetik veri, yükleme sırası, test edilen durumlar | #3 |
 
 ## Çalışma kuralları
