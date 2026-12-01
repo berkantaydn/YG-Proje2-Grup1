@@ -3,7 +3,7 @@
 ## P2-04 — ER Diyagramı v1
 
 **Görev:** Issue #1 · **Rol:** Test/Kalite · **Hazırlayan:** Selin Özbay  
-**Sürüm:** 1.0 — `sql/schema-taslak.sql` ve `docs/veri-sozlugu.md` (sürüm 1.1) temel alınmıştır
+**Sürüm:** 1.1 — `sql/schema.sql` (şema v1) ve `docs/veri-sozlugu.md` (sürüm 1.1) ile uyumludur. İlk sürüm `sql/schema-taslak.sql` temel alınarak çizilmiştir.
 
 ## 1. İki diyagram, iki seviye
 
@@ -199,14 +199,14 @@ Yetkinlik boşluğu analizi (FR-09), iki ara tablonun aynı `yetkinlik_id` üzer
 
 ## 7. Ekibe notlar (şema v1 öncesi)
 
-- **`staj` tablosunun doğal aday anahtarı yok.** Aynı firma aynı başlıkla aynı tarihlerde ikinci bir staj açabilir. Bu bilinçli bir tercih olabilir; istenmiyorsa (`firma_id`, `baslik`, `baslangic_tarihi`) için UNIQUE eklenebilir. P2-06'da karar verilmeli.
+- **`staj` tablosunun doğal aday anahtarı yok.** Aynı firma aynı başlıkla aynı tarihlerde ikinci bir staj açabilir. Bu bilinçli bir tercih olabilir; istenmiyorsa (`firma_id`, `baslik`, `baslangic_tarihi`) için UNIQUE eklenebilir. P2-06'da karar verilmeli. **Karar (şema v1):** UNIQUE eklenmedi, çünkü tarih boşken (NULL) tekrarları engellemeyecekti; gerekirse uygulama katmanında denetlenecek ([`sema-v1.md`](../sema-v1.md) karar 1).
 - **Firma silinince stajlar da silinir (CASCADE).** Sektör ve yetkinlikte ise silme engellenir (RESTRICT). Bu fark diyagramlardan görünmez; Bölüm 5'teki tabloda belirtilmiştir.
 - Teknik dokümanda isteğe bağlı önerilen **Proje/Deneyim** ve **Değerlendirme/Seviye geçmişi** varlıkları v1'de yoktur. Kapsam genişletilirse ER v2'de eklenebilir.
-- İki diyagram da `schema-taslak.sql` ile birebir uyumludur. Şema v1 (P2-06) değişirse ikisi birlikte güncellenmelidir: Chen diyagramı draw.io'da, mantıksal diyagram Bölüm 4'teki Mermaid kodunda.
+- İki diyagram da `schema-taslak.sql` ile birebir uyumludur. Şema v1 (P2-06) değişirse ikisi birlikte güncellenmelidir: Chen diyagramı draw.io'da, mantıksal diyagram Bölüm 4'teki Mermaid kodunda. **Kontrol (01.12.2026):** `sql/schema.sql` taslakla karşılaştırıldı; yorumlar ve `SET NAMES utf8mb4;` satırı dışında fark yok. Tablolar, alanlar, anahtarlar ve ilişkiler aynı olduğu için diyagramlarda değişiklik gerekmedi.
 
 ## 8. Kaynaklar
 
-- `sql/schema-taslak.sql`, [`veri-sozlugu.md`](../veri-sozlugu.md), [`gereksinimler.md`](../gereksinimler.md)
+- `sql/schema.sql` (şema v1; ilk sürümde `sql/schema-taslak.sql`), [`sema-v1.md`](../sema-v1.md), [`veri-sozlugu.md`](../veri-sozlugu.md), [`gereksinimler.md`](../gereksinimler.md)
 - Proje 2 Teknik Proje Dokümanı, bölüm 5 ve 6; Dört Haftalık Eylem Planı, P2-04
 - GitHub Issue #1
 
@@ -215,3 +215,4 @@ Yetkinlik boşluğu analizi (FR-09), iki ara tablonun aynı `yetkinlik_id` üzer
 | Sürüm | Değişiklik |
 |---|---|
 | 1.0 | İlk sürüm: kavramsal ER (Chen, draw.io) ve mantıksal ER (kaz ayağı, Mermaid); kardinaliteler, katılım, 2 çoktan çoğa ilişki ve ara tabloları, kavramsaldan tablolara dönüşüm, anahtar adayları. |
+| 1.1 | Şema v1 (`sql/schema.sql`) ile uyum kontrolü yapıldı; diyagramlar değişmedi. Staj aday anahtarı kararı eklendi. Kaynaklar güncellendi. |
