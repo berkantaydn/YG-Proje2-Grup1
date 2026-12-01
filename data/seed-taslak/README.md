@@ -1,7 +1,7 @@
 # Örnek Veri Taslağı (Sentetik)
 
 **Görev:** Issue #3 · **Hazırlayan:** Çağrı Aydemir (Dokümantasyon/Sunum)
-**Dayanak:** `sql/schema-taslak.sql`, [`docs/veri-sozlugu.md`](../../docs/veri-sozlugu.md) (sürüm 1.1)
+**Dayanak:** `sql/schema.sql` (Hafta 1'de `schema-taslak.sql`), [`docs/veri-sozlugu.md`](../../docs/veri-sozlugu.md) (sürüm 1.1)
 
 Bu klasördeki **tüm kayıtlar kurgusaldır.** Öğrenci adları "Örnek, Deneme, Kurgu..." gibi açıkça sentetik soyadlarla, e-postalar `@example.com`, firma siteleri `.example` uzantısıyla yazılmıştır. Gerçek kişi, öğrenci numarası veya firma verisi yoktur (NFR-05, GV-05).
 
@@ -25,9 +25,9 @@ Biçim: UTF-8, virgülle ayrılmış, ilk satır sütun adları. Sütun sırası
 
 ## phpMyAdmin ile yükleme
 
-1. Önce ana README'deki kurulum adımlarıyla şemayı kurun (`sql/schema-taslak.sql`).
+1. Önce ana README'deki kurulum adımlarıyla şemayı kurun (`sql/schema.sql`).
 2. Sol menüden `staj_yetkinlik` veritabanını açın ve yükleyeceğiniz tabloya tıklayın (ör. `sektor`).
-3. **İçe Aktar** sekmesinde dosyayı seçin. Biçim olarak **CSV** seçili olsun.
+3. **İçe Aktar** sekmesinde dosyayı seçin. **Dosyanın karakter kümesi** `utf-8` olsun; biçim olarak **CSV** seçili olsun.
 4. **Kısmi içe aktarma** bölümündeki "Şu kadar sorguyu/satırı atla" alanına **1** yazın (başlık satırı atlanır).
 5. Sütun ayırıcı `,` ve sütun çevreleyici `"` olarak kalsın. **İçe Aktar**'a basın.
 6. Aynı işlemi tablodaki sırayla diğer altı dosya için tekrarlayın.
@@ -51,4 +51,4 @@ Veri, gereksinim ve test belgelerindeki senaryolar çalıştırılabilsin diye t
 
 ## Doğrulama
 
-Dosyalar MariaDB 10.11 üzerinde `schema-taslak.sql` kurulduktan sonra katı modda (`STRICT_ALL_TABLES`) yüklenmiş; uyarı veya kısıt ihlali oluşmamıştır. Yükleme sonrası KS-03 karşılaştırma sorgusu beklenen sonucu (yetersiz / karşılanan / eksik) vermiştir.
+Dosyalar MariaDB 10.11 üzerinde şema (Hafta 1 taslağı; Hafta 2'deki `schema.sql` ile tablo yapısı aynıdır) kurulduktan sonra katı modda (`STRICT_ALL_TABLES`) yüklenmiş; uyarı veya kısıt ihlali oluşmamıştır. Yükleme sonrası KS-03 karşılaştırma sorgusu beklenen sonucu (yetersiz / karşılanan / eksik) vermiştir.

@@ -38,7 +38,7 @@ try {
         <p>Sunucu sürümü: <strong><?= htmlspecialchars($surum, ENT_QUOTES, 'UTF-8') ?></strong></p>
         <h2>Tablolar (<?= count($tablolar) ?>)</h2>
         <?php if (count($tablolar) === 0): ?>
-            <p>Henüz tablo yok. <code>sql/schema-taslak.sql</code> dosyasını phpMyAdmin'den içe aktarın.</p>
+            <p>Henüz tablo yok. <code>sql/schema.sql</code> dosyasını phpMyAdmin'den içe aktarın.</p>
         <?php else: ?>
             <ul>
                 <?php foreach ($tablolar as $t): ?>
