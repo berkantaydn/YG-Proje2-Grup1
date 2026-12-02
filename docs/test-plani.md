@@ -3,11 +3,11 @@
 ## Test Planı
 
 **Görev:** Issue #1 (iskelet), Issue #13 (şema testleri) · **Rol:** Test/Kalite · **Hazırlayan:** Selin Özbay  
-**Sürüm:** 1.1 — şema v1 üzerinde ilk çalıştırma (Hafta 2)
+**Sürüm:** 1.2 — Hafta 2 sonu: şema, örnek veri, kurulum ve tüm Hafta 2 ekranları test edildi
 
 ## 1. Amaç ve kapsam
 
-Bu belge, sistemin veri bütünlüğünü, CRUD işlevlerini, raporlarını ve güvenli sorgu kullanımını nasıl test edeceğimizi tanımlar. Hafta 1'de iskelet ve ilk negatif test fikirleri hazırlanmıştır. Hafta 2'de DB testleri `sql/schema.sql` (şema v1) üzerinde çalıştırılmış, sonuçlar Bölüm 6'ya işlenmiş ve Firma ekranı testleri (Bölüm 6.7) eklenmiştir.
+Bu belge, sistemin veri bütünlüğünü, CRUD işlevlerini, raporlarını ve güvenli sorgu kullanımını nasıl test edeceğimizi tanımlar. Hafta 1'de iskelet ve ilk negatif test fikirleri hazırlanmıştır. Hafta 2'de DB testleri `sql/schema.sql` (şema v1) üzerinde çalıştırılmış, sonuçlar Bölüm 6'ya işlenmiş; Firma (Bölüm 6.7), Yetkinlik (6.8), staj detay ve ana sayfa (6.9) ekranları ile kurulum adımları (6.10) test edilmiştir.
 
 Belge ileride şu görevlerin temelini oluşturur:
 
@@ -29,6 +29,7 @@ Belge ileride şu görevlerin temelini oluşturur:
 | PHP | 8.2.12 |
 | Veri tabanı adı | `staj_yetkinlik` |
 | Şema | `sql/schema.sql` (şema v1, PR #11). Hafta 1'de `sql/schema-taslak.sql` |
+| Örnek veri | `sql/seed.sql` (PR #19); verisi `data/seed-taslak/` CSV'leriyle aynı (KR-02) |
 | Araç | phpMyAdmin 5.2.1 → SQL sekmesi (DB testleri, `sql/test-kisit.sql`), tarayıcı (uygulama testleri) |
 
 **Önemli gözlem — `sql_mode`:** XAMPP'ın `my.ini` dosyasında `sql_mode=NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION` yazılıdır; yani **katı mod (`STRICT_TRANS_TABLES`) kapalıdır**. Katı mod kapalıyken MariaDB bazı hatalı girişleri reddetmek yerine **uyarı verip veriyi değiştirerek kaydedebilir**:
@@ -39,7 +40,7 @@ Belge ileride şu görevlerin temelini oluşturur:
 
 Bu davranışlar Bölüm 6'daki ilgili testlerle (DB-02, DB-23, DB-24) doğrulanacaktır. Doğrulanırsa ekibe önerimiz: `src/db.php` içinde bağlantı açılırken oturum için katı mod açılsın (ör. `SET SESSION sql_mode = 'STRICT_ALL_TABLES,...'`). Karar Lider ve geliştiricilerle birlikte verilecektir.
 
-**Hafta 2 sonucu:** DB-02 ve DB-24 phpMyAdmin'in varsayılan modunda gerçekten kaldı (Bölüm 6.0). Ekip önerimizi uyguladı: `src/db.php` her bağlantıda `STRICT_ALL_TABLES` oturum modunu açıyor (PR #11, `docs/sema-v1.md` karar 6). Uygulama üzerinden gelen veride iki test de geçiyor. phpMyAdmin'den doğrudan çalıştırılan SQL (ör. örnek veri betiği) ise hâlâ varsayılan modla çalışır (Bölüm 9).
+**Hafta 2 sonucu:** DB-02 ve DB-24 phpMyAdmin'in varsayılan modunda gerçekten kaldı (Bölüm 6.0). Ekip önerimizi uyguladı: `src/db.php` her bağlantıda `STRICT_ALL_TABLES` oturum modunu açıyor (PR #11, `docs/sema-v1.md` karar 6). Uygulama üzerinden gelen veride iki test de geçiyor. phpMyAdmin'den doğrudan çalıştırılan SQL ise hâlâ varsayılan modla çalışır; bu yüzden `sql/seed.sql` de kendi başında katı modu açıyor (PR #19, Issue #16; doğrulama: KR-03).
 
 **CHECK kısıtları:** MariaDB 10.2.1 ve sonrası `CHECK` kısıtlarını uygular. Kullandığımız 10.4.32 sürümünde düzey, sınıf, durum ve tarih kısıtlarının çalışması beklenir; DB-17 – DB-22 bunu doğrular.
 
@@ -130,6 +131,8 @@ Durum sütunlarında iki mod farklı sonuç verdiyse ikisi de yazılmıştır. T
 
 Kanıt: [phpMyAdmin sonuç tablosu](ekran-goruntuleri/test-kisit-phpmyadmin.png) (ilk satır TOPLAM; phpMyAdmin sayfada 25 satır gösterir).
 
+**Yeniden çalıştırma (01.12.2026, PR #19 ve #20 birleştikten sonra):** Şema `sql/schema.sql` + `sql/seed.sql` ile sıfırdan kuruldu ve `sql/test-kisit.sql` yeniden çalıştırıldı. Sonuç aynı: **27 / 30** ve **29 / 30**, aynı üç test (DB-02, DB-14, DB-24). Çalıştırmadan sonra satır sayıları değişmedi (4/12/9/6/8/31/27).
+
 ### 6.1 Boş zorunlu alan
 
 | Kimlik | Test | SQL / girdi | Beklenen sonuç | İlgili | Durum |
@@ -194,11 +197,11 @@ Kanıt: [phpMyAdmin sonuç tablosu](ekran-goruntuleri/test-kisit-phpmyadmin.png)
 | UY-05 | Tekrar kayıt mesajı | Var olan öğrenci numarasıyla kayıt | Teknik hata (SQLSTATE, tablo adı) yerine kullanıcı dostu mesaj | AC-01.4, NFR-04 | Öğrenci ekranı yok. Firma için UY-09: Geçti |
 | UY-06 | Bağlı kaydı silme mesajı | Firması olan sektörü ekrandan silme | Silinmez; neden silinemediği açıklanır | AC-05.2 | Ekran yok |
 | GV-01 | SQL enjeksiyonu (arama/filtre) | `' OR '1'='1` | Tüm kayıtlar dönmez; sorgu yapısı bozulmaz | NFR-06 | Ekran yok |
-| GV-02 | SQL enjeksiyonu (form) | `'; DROP TABLE ogrenci; --` | Metin olduğu gibi saklanır veya reddedilir; tablo silinmez | NFR-06 | Geçti (Firma formu): metin olduğu gibi saklandı, `ogrenci` tablosu yerinde |
-| GV-03 | HTML/JS girdisi | Firma adı: `<script>alert(1)</script>` | Listede metin olarak görünür, betik çalışmaz (`htmlspecialchars`) | NFR-06 | Geçti (Firma ve Staj listeleri): metin olarak göründü, betik çalışmadı |
-| GV-04 | Kod incelemesi | `src/` ve `public/` altındaki tüm SQL'ler | Kullanıcı girdisi SQL metnine birleştirilmemiş; `prepare()` + `execute()` kullanılmış | NFR-06 | Kısmen: `src/staj.php` ve `src/firma.php` incelendi, tüm sorgular `prepare()` + `execute()`: Geçti. Diğer ekranlar yazıldıkça tekrarlanacak |
-| GV-05 | Veri gizliliği | Seed ve demo verileri | Gerçek ad, öğrenci no veya kişisel e-posta yok | NFR-05 | Geçti (`data/seed-taslak/`): e-postalar yalnızca `@example.com`, web adresleri `.example`; adlar sentetik |
-| TR-01 | Türkçe karakter | `Işık Ölçüm Çözümleri` ekle, listele, güncelle, ara | Karakterler bozulmaz; aramada bulunur | NFR-09 | Kısmen (Firma): ekle, listele, güncelle bozulmadan çalıştı: Geçti. Arama ekranı henüz yok |
+| GV-02 | SQL enjeksiyonu (form) | `'; DROP TABLE ogrenci; --` | Metin olduğu gibi saklanır veya reddedilir; tablo silinmez | NFR-06 | Geçti (Firma ve Yetkinlik formları): metin olduğu gibi saklandı, `ogrenci` ve `staj` tabloları yerinde |
+| GV-03 | HTML/JS girdisi | Firma adı: `<script>alert(1)</script>` | Listede metin olarak görünür, betik çalışmaz (`htmlspecialchars`) | NFR-06 | Geçti (Firma, Yetkinlik, Staj listeleri ve staj detay başlığı): metin olarak göründü, betik çalışmadı |
+| GV-04 | Kod incelemesi | `src/` ve `public/` altındaki tüm SQL'ler | Kullanıcı girdisi SQL metnine birleştirilmemiş; `prepare()` + `execute()` kullanılmış | NFR-06 | Geçti (Hafta 2 sonu): `src/staj.php`, `src/firma.php`, `src/yetkinlik.php`, `src/staj_detay.php` tüm sorgularda `prepare()` + `execute()`; `public/index.php` sayımında tablo adı koddaki sabit listeden gelir, kullanıcıdan gelmez. Yeni ekranlar yazıldıkça tekrarlanacak |
+| GV-05 | Veri gizliliği | Seed ve demo verileri | Gerçek ad, öğrenci no veya kişisel e-posta yok | NFR-05 | Geçti (`data/seed-taslak/` ve aynı veriyi taşıyan `sql/seed.sql`): e-postalar yalnızca `@example.com`, web adresleri `.example`; adlar sentetik |
+| TR-01 | Türkçe karakter | `Işık Ölçüm Çözümleri` ekle, listele, güncelle, ara | Karakterler bozulmaz; aramada bulunur | NFR-09 | Kısmen (Firma): ekle, listele, güncelle bozulmadan çalıştı: Geçti. `seed.sql`'deki Türkçe adlar da doğru yükleniyor. Arama ekranı henüz yok |
 
 ### 6.7 Firma ekranı testleri (Issue #13)
 
@@ -220,11 +223,57 @@ Kanıt: [firma listesi](ekran-goruntuleri/firma-listesi.png), [aynı ad hatası 
 | UY-16 | Adres çubuğundan silme | `firma-sil.php?firma_id=1` (GET) | Silinmez; listeye yönlendirilir | NFR-06 | Geçti |
 | UY-17 | Silinmiş kaydı düzenleme | Düzenleme formu açıkken firma başka sekmede silinir, sonra Kaydet | "Firma kaydı bulunamadı" mesajı; yeni kayıt oluşmaz | NFR-04 | Geçti |
 
+### 6.8 Yetkinlik ekranı testleri (PR #19)
+
+Ekranlar: `public/yetkinlik.php`, `public/yetkinlik-form.php`, `public/yetkinlik-sil.php` (Hilal Akça). Form isteği gönderilerek çalıştırıldı; `schema.sql` + `seed.sql` kurulu. Tarih: 01.12.2026. Test sonunda eklenen kayıtlar silindi, veri başlangıçtaki gibi.
+
+| Kimlik | Test | Girdi | Beklenen sonuç | İlgili | Durum |
+|---|---|---|---|---|---|
+| UY-18 | Boş ad | Ad yalnızca boşluk | Kayıt yapılmaz; "Yetkinlik adı boş bırakılamaz." | NFR-04 | Geçti |
+| UY-19 | Aynı adla ikinci yetkinlik | `SQL` ve `sql` | Kayıt yapılmaz; anlaşılır mesaj | AC-04.4 | Geçti: iki girdide de "Bu kayıt zaten var; aynı değer ikinci kez girilemez." |
+| UY-20 | Türkçe büyük harfle aynı yetkinlik | `İNGİLİZCE` ve `TAKIM ÇALIŞMASI` | Kayıt yapılmaz | AC-04.4, NFR-09 | `İNGİLİZCE` reddedildi; **`TAKIM ÇALIŞMASI` kabul edildi** (ikinci kayıt oluştu). DB-14 ile aynı bilinen sınır (ı/I) |
+| UY-21 | Uzunluk sınırları | 101 karakter ad, 51 karakter kategori, 256 karakter açıklama | Kayıt yapılmaz; üç sınır ayrı mesajla | NFR-01, NFR-04 | Geçti (üç mesaj) |
+| UY-22 | Yeni yetkinlik ekle | `Test Otomasyonu`, kategori `Kalite` | Eklenir ve listede görünür | AC-04.1 | Geçti |
+| UY-23 | Kategori güncelle | `Kalite` → `Test/Kalite`, açıklama boşaltılır | Listede yeni kategori; boş açıklama NULL olur | AC-04.2 | Geçti |
+| UY-24 | Kullanımdaki yetkinliği silme | `SQL` (öğrenci ve stajlarda kullanılıyor) | Silinmez; neden silinemediği yazılır | AC-04.3, NFR-02 | Geçti: "Bu yetkinlik öğrenci veya staj kayıtlarında kullanıldığı için silinemez." |
+| UY-25 | Adres çubuğundan silme | `yetkinlik-sil.php?yetkinlik_id=…` (GET) | Silinmez | NFR-06 | Geçti |
+| UY-26 | Kullanılmayan yetkinliği silme | UY-22'de eklenen kayıt | "Yetkinlik silindi." | FR-04 | Geçti |
+| UY-27 | Silinmiş kaydı düzenleme | Silinen kaydın formu gönderilir | "Yetkinlik kaydı bulunamadı."; yeni kayıt oluşmaz | NFR-04 | Geçti |
+
+### 6.9 Staj detay ve ana sayfa testleri (PR #20)
+
+Ekranlar: `public/staj-detay.php`, `public/index.php` (Çağrı Aydemir). Tarih: 01.12.2026.
+
+| Kimlik | Test | Girdi | Beklenen sonuç | İlgili | Durum |
+|---|---|---|---|---|---|
+| UY-28 | Staj detayı | `staj-detay.php?id=1` | Başlık, firma, sektör ve beklenen yetkinlikler doğru | FR-07, FR-08 | Geçti: Backend Stajyeri, Örnek Yazılım A.Ş., Yazılım; SQL 4, PHP 3, Docker 2 (örnek verideki KS-03 senaryosuyla aynı) |
+| UY-29 | Geçersiz kimlik | `?id=abc`, `?id=999999`, kimliksiz | Hata sayfası yerine listeye dönüş ve mesaj | NFR-04 | Geçti: "Geçersiz kayıt." / "Staj kaydı bulunamadı." |
+| UY-30 | Beklentisi olmayan staj | Yeni staj, başlığı `<b>Beklentisiz</b> Staj` | "Henüz beklenen yetkinlik tanımlanmamış"; başlık düz metin | FR-08, NFR-06 | Geçti |
+| UY-31 | Ana sayfa ve menü | `index.php`, üst menü | Kayıt sayıları doğru; sayfası olmayan bölüm kırık bağlantı vermez | NFR-04 | Ana sayfa geçti (9/12/4/6/8, eksik iki bölümde "hazırlanıyor"). **Kaldı:** üst menüdeki Öğrenciler ve Sektörler bağlantıları 404 veriyor → Issue #22 |
+
+### 6.10 Kurulum testleri (KR)
+
+README "Kurulum" adımları izlenerek boş veri tabanında yapıldı. Tarih: 01.12.2026.
+
+| Kimlik | Test | Beklenen sonuç | İlgili | Durum |
+|---|---|---|---|---|
+| KR-01 | README ile kurulum: `schema.sql`, örnek veri, bağlantı testi, ana sayfa | Her adım hatasız; bağlantı testinde 7 tablo | NFR-07 | Geçti (`schema.sql` + `seed.sql` hatasız, bağlantı testi başarılı). **Not:** README 5. adım hâlâ CSV yüklemeyi anlatıyor, `seed.sql`'den söz etmiyor → Issue #21 |
+| KR-02 | `seed.sql` verisi CSV'lerle aynı mı? | 7 tabloda satır satır aynı | P2-08 | Geçti: 4/12/9/6/8/31/27, fark yok |
+| KR-03 | `seed.sql` katı modu (Issue #16 doğrulaması) | Hatalı bir değer içe aktarmayı durdurur, yarım veri kalmaz | Issue #16 | Geçti: 21 karakterlik öğrenci no ile 1406 hatası, 7 tabloda 0 satır. Katı mod satırı silinince aynı değer sessizce 20 karaktere kesildi; yani satır gerçekten işe yarıyor. Issue #16 kapatıldı |
+
 ## 7. Hata kaydı
 
 Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx: kısa açıklama`. Issue gövdesinde test kimliği, adımlar, beklenen ve gerçekleşen sonuç, hata kodu veya ekran görüntüsü yer alır. Düzeltme PR'ı ilgili issue'ya bağlanır ve test yeniden çalıştırılır.
 
-**Hafta 2'de açılanlar:** #15 (DB-23, `src/hata.php` 1264), #16 (DB-02/DB-24, `seed.sql` katı mod), #17 (kurulum belgesi, silinen şema dosyası).
+**Hafta 2'de açılanlar:**
+
+| Issue | Bulgu | Durum (01.12.2026) |
+|---|---|---|
+| #15 | DB-23: `src/hata.php` 1264 kodunu tanımıyor | Açık |
+| #16 | DB-02/DB-24: `seed.sql` katı mod olmadan yükleniyordu | Düzeltildi (PR #19), doğrulandı (KR-03), kapatıldı |
+| #17 | README ve bağlantı testi silinen şema dosyasını gösteriyordu | Düzeltildi (PR #20), doğrulandı (KR-01), kapandı |
+| #21 | KR-01: README 5. adım `seed.sql`'den söz etmiyor | Açık |
+| #22 | UY-31: menüdeki Öğrenciler ve Sektörler bağlantıları 404 | Açık |
 
 ## 8. İzlenebilirlik matrisi (P2-16'da tamamlanacak)
 
@@ -233,33 +282,36 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 | FR-01 Öğrenci profili | DB-01, DB-02, DB-10, DB-11, UY-01, UY-02, UY-05 | — |
 | FR-02 Öğrenci yetkinlik | DB-08, DB-15, DB-17, DB-18, DB-23, UY-03 | — |
 | FR-03 Profil özeti | (RP testleri eklenecek) | — |
-| FR-04 Yetkinlik sözlüğü | DB-12, DB-26 | — |
+| FR-04 Yetkinlik sözlüğü | DB-12, DB-26, UY-18 – UY-27 | UY-20 dışında geçti (UY-20: ı/I bilinen sınırı) |
 | FR-05 Sektör | DB-14, DB-25, UY-06 | — |
 | FR-06 Firma | DB-04, DB-06, DB-13, DB-28, UY-07 – UY-17 | Hepsi geçti (01.12.2026) |
-| FR-07 Staj | DB-05, DB-07, DB-21, DB-22, UY-04 | — |
-| FR-08 Staj yetkinlik | DB-09, DB-16, DB-19 | — |
+| FR-07 Staj | DB-05, DB-07, DB-21, DB-22, UY-04, UY-28, UY-29 | Hepsi geçti |
+| FR-08 Staj yetkinlik | DB-09, DB-16, DB-19, UY-28, UY-30 | Hepsi geçti (yetkinlik beklentisi ekleme ekranı henüz yok) |
 | FR-09 – FR-13 Karşılaştırma, filtre, raporlar | (RP testleri P2-11 / P2-12 sonrası eklenecek) | — |
-| NFR-01 Veri bütünlüğü | DB-01 – DB-24, UY-11 | Uygulama modunda DB-14 dışında geçti |
-| NFR-02 İlişkisel silme | DB-25 – DB-28, UY-15 | Hepsi geçti |
-| NFR-04 Girdi doğrulama | DB-03, UY-01 – UY-05, UY-07 – UY-17 | Staj ve Firma ekranlarında geçti; öğrenci ekranı yok |
-| NFR-05 Gizlilik | GV-05 | — |
-| NFR-06 Güvenli sorgu | GV-01 – GV-04 | — |
-| NFR-09 Karakter kodlaması | DB-14, TR-01 | — |
+| NFR-01 Veri bütünlüğü | DB-01 – DB-24, UY-11, UY-21 | Uygulama modunda DB-14 dışında geçti |
+| NFR-02 İlişkisel silme | DB-25 – DB-28, UY-15, UY-24 | Hepsi geçti |
+| NFR-04 Girdi doğrulama | DB-03, UY-01 – UY-05, UY-07 – UY-31 | Staj, Firma, Yetkinlik ve staj detay ekranlarında geçti; UY-31 menü bağlantısı kaldı (#22); öğrenci ekranı yok |
+| NFR-05 Gizlilik | GV-05 | Geçti |
+| NFR-06 Güvenli sorgu | GV-01 – GV-04, UY-12, UY-16, UY-25 | GV-01 dışında geçti (arama ekranı yok) |
+| NFR-07 Kurulabilirlik | KR-01 – KR-03 | Geçti; README 5. adım güncellenmeli (#21) |
+| NFR-09 Karakter kodlaması | DB-14, TR-01, UY-20 | Kısmen: Türkçe karakterler bozulmuyor; ı/I karşılaştırması bilinen sınır |
 
 ## 9. Açık noktalar
 
-- **Katı mod (DB-02, DB-24):** Uygulama için çözüldü (`src/db.php`, PR #11). phpMyAdmin'den çalıştırılan SQL ise varsayılan modla çalışır; örnek veri betiği (`seed.sql`, Issue #12) phpMyAdmin'den yüklenirken hatalı bir değer sessizce kesilip kaydedilebilir. Öneri: `seed.sql` başında `SET SESSION sql_mode = 'STRICT_ALL_TABLES,…';` olsun. → Issue #16
+- **Katı mod (DB-02, DB-24):** Uygulama için çözüldü (`src/db.php`, PR #11); örnek veri için de çözüldü (`seed.sql` başındaki katı mod satırı, PR #19, Issue #16 kapatıldı, KR-03). phpMyAdmin'den elle yazılan SQL hâlâ varsayılan modla çalışır; bu yüzden DB-02 ve DB-24 o modda "Kaldı" olarak kalır.
 - **DB-23:** Negatif düzey iki modda da 1264 koduyla reddedildi (Bölüm 2'deki "önce 0'a çekilir" tahmini gerçekleşmedi; kayıt saklanmıyor). Ancak `src/hata.php` 1264 kodunu tanımıyor ve kullanıcıya genel mesaj gösteriyor. Öğrenci ve yetkinlik formlarında düzey/sınıf alanları için anlaşılır mesaj gerekir. → Issue #15
-- **DB-14 (Türkçe ı/I):** `utf8mb4_unicode_ci` "YAZILIM" ile "Yazılım"ı farklı sayıyor; aynı sektör iki kez eklenebiliyor. Ekip bunu bilinen sınır olarak kabul etti (`docs/sema-v1.md` karar 3); bu yüzden Bölüm 4'teki "kalan her test için issue" ölçütüne istisna olarak ayrı issue açılmadı. Sektör ekranı yazılırken uygulama katmanında Türkçe kurala göre küçük harfe çevirerek kontrol yapılabilir.
+- **DB-14 (Türkçe ı/I):** `utf8mb4_unicode_ci` "YAZILIM" ile "Yazılım"ı farklı sayıyor; aynı sektör iki kez eklenebiliyor. Ekip bunu bilinen sınır olarak kabul etti (`docs/sema-v1.md` karar 3); bu yüzden Bölüm 4'teki "kalan her test için issue" ölçütüne istisna olarak ayrı issue açılmadı. Aynı sınır Yetkinlik ekranında da görüldü: "TAKIM ÇALIŞMASI" ikinci kayıt olarak eklenebiliyor (UY-20). Sektör ve yetkinlik formlarında uygulama katmanında Türkçe kurala göre küçük harfe çevirerek kontrol yapılabilir.
+- **Yinelenen kayıt mesajı:** Firma formu aynı ad için "… adıyla kayıtlı bir firma zaten var" diyor; Yetkinlik formu `src/hata.php`'nin genel "Bu kayıt zaten var" mesajını gösteriyor. İkisi de anlaşılır (AC-04.4 karşılanıyor); ekranlar arasında birlik için yetkinlik mesajı da ada özel yapılabilir. Hata değil, öneri.
 - Boş metin ve e-posta biçimi veri tabanında yakalanmadığı için uygulama katmanı doğrulaması (UY-01, UY-02) zorunludur.
-- **Kurulum:** README ve `public/baglanti-testi.php` silinen `sql/schema-taslak.sql` dosyasını gösteriyor (KR bulgusu). → Issue #17
-- Öğrenci, yetkinlik ve sektör ekranları yazıldıkça UY-01 – UY-03, UY-05, UY-06 ve GV-01 çalıştırılacaktır.
+- **Kurulum:** #17 düzeltildi (README ve bağlantı testi artık `schema.sql`'i gösteriyor). README 5. adım `seed.sql`'den söz etmiyor → Issue #21.
+- **Menü:** Öğrenciler ve Sektörler sayfaları yok, menü bağlantıları 404 veriyor → Issue #22.
+- Öğrenci ve sektör ekranları ile öğrenci–yetkinlik / staj–yetkinlik atama ekranları yazıldıkça UY-01 – UY-03, UY-05, UY-06 ve GV-01 çalıştırılacaktır (Hafta 3).
 
 ## 10. Kaynaklar
 
 - Proje 2 Teknik Proje Dokümanı, bölüm 5, 8, 12.
 - Dört Haftalık Eylem Planı, P2-13, P2-14, P2-15, P2-16 ve Bölüm 5 (izlenebilirlik örneği).
-- `sql/schema.sql` (şema v1), [`sema-v1.md`](sema-v1.md), `sql/test-kisit.sql`, [`gereksinimler.md`](gereksinimler.md) ve [`veri-sozlugu.md`](veri-sozlugu.md) (sürüm 1.1), GitHub Issue #1 ve #13.
+- `sql/schema.sql` (şema v1), [`sema-v1.md`](sema-v1.md), `sql/test-kisit.sql`, [`gereksinimler.md`](gereksinimler.md) ve [`veri-sozlugu.md`](veri-sozlugu.md) (sürüm 1.1), `sql/seed.sql`, README "Kurulum", GitHub Issue #1, #13, #15, #16, #17, #21, #22.
 
 ## 11. Sürüm geçmişi
 
@@ -267,3 +319,4 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 |---|---|
 | 1.0 | İlk iskelet: test ortamı, test türleri, giriş/çıkış ölçütleri, ön veri, 28 DB testi ve 12 uygulama/güvenlik test fikri, izlenebilirlik matrisi taslağı. |
 | 1.1 | DB-01 – DB-28 `sql/schema.sql` üzerinde iki modda çalıştırıldı (Bölüm 6.0; `sql/test-kisit.sql`). Firma ekranı testleri UY-07 – UY-17 eklendi ve çalıştırıldı. UY-04, GV-02 – GV-05, TR-01 sonuçları yazıldı. Bulgular için #15, #16, #17 açıldı; açık noktalar güncellendi. |
+| 1.2 | `schema.sql` + `seed.sql` ile DB testleri yeniden çalıştırıldı (sonuç aynı). Yetkinlik ekranı (UY-18 – UY-27), staj detay ve ana sayfa (UY-28 – UY-31), kurulum (KR-01 – KR-03) testleri eklendi ve çalıştırıldı. #16 ve #17 doğrulandı; yeni bulgular için #21 ve #22 açıldı. GV-04 Hafta 2 ekranlarının tümünü kapsıyor. İzlenebilirlik matrisine sonuçlar ve NFR-07 eklendi. |
