@@ -21,7 +21,7 @@ function veritabani_hata_mesaji(PDOException $e): string
         $kod === 1452                  => 'Seçilen bağlı kayıt bulunamadı (geçersiz ilişki).',
         $kod === 1048, $kod === 1364   => 'Zorunlu bir alan boş bırakılamaz.',
         $kod === 1406                  => 'Girilen değer alan için çok uzun.',
-        $kod === 3819, $kod === 4025   => 'Girilen değer izin verilen aralığın dışında.',
+        $kod === 1264, $kod === 3819, $kod === 4025 => 'Girilen değer izin verilen aralığın dışında.',
         default                        => 'Veritabanı işlemi tamamlanamadı. Bilgileri kontrol edip tekrar deneyin.',
     };
 }
