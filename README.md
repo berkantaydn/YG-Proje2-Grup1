@@ -166,15 +166,14 @@ Dosya `staj_yetkinlik` veritabanını kendisi oluşturur ve 7 tabloyu kurar. Sol
 
 ### 5. Örnek veriyi yükleyin
 
-`data/seed-taslak/` klasöründeki 7 CSV dosyasını, dosya adlarındaki numara sırasıyla ilgili tablolara yükleyin (önce `1_sektor.csv`, en son `7_staj_yetkinlik.csv`). Her dosya için:
+Örnek veri tek dosyadadır. 4. adımdaki gibi **İçe Aktar** ile `sql/seed.sql` dosyasını yükleyin:
 
-1. Sol menüden `staj_yetkinlik` veritabanını açın ve dosyanın tablosuna tıklayın (ör. `1_sektor.csv` → `sektor`).
-2. **İçe Aktar** sekmesinde dosyayı seçin. **Dosyanın karakter kümesi** `utf-8` olsun, biçim olarak **CSV** seçin.
-3. **Kısmi içe aktarma** bölümündeki atlanacak satır sayısına **1** yazın (başlık satırı atlanır) ve **İçe Aktar**'a basın.
+1. phpMyAdmin'de yine **herhangi bir veritabanı seçmeden** **İçe Aktar** sekmesine girin.
+2. **Dosya seç** ile `sql/seed.sql` dosyasını seçin ve **İçe Aktar**'a basın.
 
-Ayrıntılar ve beklenen kayıt sayıları: [data/seed-taslak/README.md](data/seed-taslak/README.md)
+Beklenen kayıt sayıları: 4 sektör, 12 yetkinlik, 9 öğrenci, 6 firma, 8 staj, 31 öğrenci–yetkinlik ve 27 staj–yetkinlik kaydı. Tüm veriler sentetiktir.
 
-> Örnek verinin tek dosyalık SQL sürümü (`sql/seed.sql`) Issue #12 kapsamında hazırlanıyor. O dosya eklendiğinde bu adım, şemadan sonra `sql/seed.sql` dosyasını 4. adımdaki gibi içe aktarmaktan ibaret olacaktır.
+> Aynı veri `data/seed-taslak/` klasöründe tablo başına birer CSV olarak da durur. Tek tek CSV yüklemek zorunlu değildir; ayrıntı isteyenler için: [data/seed-taslak/README.md](data/seed-taslak/README.md)
 
 ### 6. Bağlantıyı test edin
 
@@ -205,7 +204,7 @@ Ana sayfada beş bölüm ve kayıt sayıları görünür (örnek veriyle: 9 öğ
 | Bağlantı testi: `Connection refused` veya `No such file or directory` | MySQL çalışmıyor. | XAMPP Control Panel'den MySQL'i başlatın. |
 | Bağlantı testi yeşil ama tablo sayısı 0 | Bağlantı var, şema kurulmamış. | 4. adımı uygulayın. |
 | Tarayıcıda `Not Found` / `Object not found!` | Proje `htdocs` altında değil ya da adresteki klasör adı farklı. | `C:\xampp\htdocs` içindeki klasör adını kontrol edin ve adreste aynısını kullanın. |
-| **Türkçe karakterler bozuk:** listelerde `Ã¶`, `Ä±`, `Ã‡` gibi işaretler ya da `?` görünüyor | CSV dosyası phpMyAdmin'e `utf-8` dışında bir karakter kümesiyle yüklenmiş ya da dosya Excel'de açılıp başka bir kodlamayla kaydedilmiş. | Şemayı (4. adım) ve örnek veriyi (5. adım) yeniden yükleyin; yüklerken **Dosyanın karakter kümesi: utf-8** seçili olsun. CSV dosyalarını Excel'de açıp kaydetmeyin; düzenlemek gerekirse VS Code kullanın ve sağ alttaki kodlamanın **UTF-8** olduğunu kontrol edin. |
+| **Türkçe karakterler bozuk:** listelerde `Ã¶`, `Ä±`, `Ã‡` gibi işaretler ya da `?` görünüyor | Dosya phpMyAdmin'e `utf-8` dışında bir karakter kümesiyle yüklenmiş ya da `seed.sql`/CSV dosyası Excel veya Not Defteri'nde açılıp başka bir kodlamayla kaydedilmiş. | Şemayı (4. adım) ve örnek veriyi (5. adım) yeniden yükleyin; yüklerken **Dosyanın karakter kümesi: utf-8** seçili olsun. Bu dosyaları Excel'de açıp kaydetmeyin; düzenlemek gerekirse VS Code kullanın ve sağ alttaki kodlamanın **UTF-8** olduğunu kontrol edin. |
 | Sayfalarda `Veritabanı işlemi tamamlanamadı...` | Veritabanına bağlanılamıyor; uygulama güvenlik için teknik ayrıntıyı göstermez. | `baglanti-testi.php` sayfasını açın; oradaki teknik mesajı bu tabloda arayın. |
 | Ana sayfada bir bölümde "Bu bölüm hazırlanıyor." | Hata değil: o bölümün sayfası henüz yazılmadı. | — |
 
@@ -245,9 +244,9 @@ Tablo, anahtar ve kardinalite düzeyindeki **mantıksal ER diyagramı** (kaz aya
 
 `data/seed-taslak/` klasöründe her tablo için bir CSV dosyası vardır: 4 sektör, 12 yetkinlik, 9 öğrenci, 6 firma ve 8 staj. Tüm kayıtlar sentetiktir; gerçek kişi veya firma verisi içermez. Veri, kullanıcı senaryolarındaki yetkinlik boşluğu örneğini (KS-03) ve raporları gösterebilecek şekilde tasarlanmıştır.
 
-phpMyAdmin ile yükleme sırası ve verinin hangi durumları test ettiği: [data/seed-taslak/README.md](data/seed-taslak/README.md)
+Verinin hangi durumları test ettiği ve CSV sürümü: [data/seed-taslak/README.md](data/seed-taslak/README.md)
 
-> Örnek verinin `sql/seed.sql` sürümü Issue #12 kapsamında hazırlanıyor.
+Kurulumda kullanılan tek dosyalık sürüm: `sql/seed.sql` (CSV'lerle birebir aynı veri).
 
 ## Belgeler
 

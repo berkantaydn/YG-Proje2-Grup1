@@ -5,7 +5,7 @@
 
 Bu klasördeki **tüm kayıtlar kurgusaldır.** Öğrenci adları "Örnek, Deneme, Kurgu..." gibi açıkça sentetik soyadlarla, e-postalar `@example.com`, firma siteleri `.example` uzantısıyla yazılmıştır. Gerçek kişi, öğrenci numarası veya firma verisi yoktur (NFR-05, GV-05).
 
-Bu dosyalar **taslaktır.** Kesin `seed.sql` dosyası P2-08 kapsamında bu verilerden üretilecektir.
+Kurulumda bu CSV'ler yerine bunlardan üretilen tek dosyalık `sql/seed.sql` kullanılır (veri birebir aynıdır). CSV'ler okunabilir kaynak olarak burada kalır.
 
 ## Dosyalar ve yükleme sırası
 

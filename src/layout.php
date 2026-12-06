@@ -42,6 +42,9 @@ function sayfa_basi(string $baslik): void
         'sektor.php'    => 'Sektörler',
         'firma.php'     => 'Firmalar',
         'staj.php'      => 'Stajlar',
+        'eslestirme.php'          => 'Öğrenci–staj eşleştirme',
+        'sektor-karsilastirma.php' => 'Sektör karşılaştırma',
+        'bosluk-raporu.php'       => 'Boşluk raporu',
     ];
     $aktif = basename($_SERVER['SCRIPT_NAME'] ?? '');
 
@@ -60,6 +63,7 @@ function sayfa_basi(string $baslik): void
         nav { background: #1f3a5f; padding: 10px 24px; }
         nav a { color: #fff; text-decoration: none; margin-right: 18px; }
         nav a.aktif { font-weight: bold; text-decoration: underline; }
+        nav .hazirlaniyor { color: #aab4c3; margin-right: 18px; cursor: default; }
         main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
         table { border-collapse: collapse; width: 100%; background: #fff; }
         th, td { border: 1px solid #d5d9e0; padding: 8px 10px; text-align: left; }
@@ -80,7 +84,11 @@ function sayfa_basi(string $baslik): void
 <body>
 <nav>
     <?php foreach ($menu as $dosya => $etiket): ?>
-        <a href="<?= e($dosya) ?>"<?= $aktif === $dosya ? ' class="aktif"' : '' ?>><?= e($etiket) ?></a>
+        <?php if (is_file(__DIR__ . '/../public/' . $dosya)): ?>
+            <a href="<?= e($dosya) ?>"<?= $aktif === $dosya ? ' class="aktif"' : '' ?>><?= e($etiket) ?></a>
+        <?php else: ?>
+            <span class="hazirlaniyor" title="Bu bölüm hazırlanıyor"><?= e($etiket) ?> (hazırlanıyor)</span>
+        <?php endif; ?>
     <?php endforeach; ?>
 </nav>
 <main>
