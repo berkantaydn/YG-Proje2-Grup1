@@ -193,7 +193,7 @@
 
 - Performans eşiği ve test veri hacmi ekip onayına sunulan önerilerdir; ölçüm yapılmamıştır.
 - Raporların kapsamı tüm kayıtlı stajlardır; açık/kapalı kapsamı ekipçe kesinleştirilmelidir. Teknoloji ve yetkinlik ortak sözlük üzerinden ele alınır.
-- Düzey filtresi (FR-10), beklenen minimum düzeyin seçilen değerle **eşitliği** olarak önerilmiştir. Alternatif: "seçilen düzey ve üzeri" (≥). Hangisinin kullanılacağı ekipçe seçilmelidir.
+- Düzey filtresi (FR-10), P2-11 (Issue #27) kapsamında seçilen minimum düzey ve üzeri (>=) olacak şekilde uygulanacaktır. Örneğin SQL yetkinliği ve minimum düzey 3 seçildiğinde SQL için 3, 4 ve 5 düzeylerini talep eden stajlar listelenir. Yetkinlik ve minimum düzey filtreleri aynı yetkinlik kaydı üzerinde uygulanır. Diğer seçili filtreler AND mantığıyla birlikte değerlendirilir.
 - FR-09/FR-13'teki "karşılanan" tanımı (öğrenci düzeyi ≥ minimum düzey) ve FR-13'teki sektör beklentisi hesabı (sektördeki en yüksek minimum düzey) ekip onayına sunulan önerilerdir.
 - Personalar ayrı hesap veya yetkilendirme mekanizması zorunluluğu doğurmaz.
 - Kabul kriterleri test hedefleridir; uygulamanın bunları sağladığı henüz doğrulanmamıştır.
