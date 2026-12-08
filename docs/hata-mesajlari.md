@@ -120,3 +120,19 @@ Aşağıdaki ekranlar hazırlandıkça mesajları bu belgeye eklenecektir. Hepsi
 | Sürüm | Değişiklik |
 |---|---|
 | 1.0 | İlk sürüm: ortak veritabanı mesajları, staj ekranları, staj detay, firma ekranları, ana sayfa ve bağlantı testi. |
+
+## 9. Yetkinlik atama ekranları (FR-02, FR-08)
+
+Ekranlar: `public/staj-yetkinlik.php` (stajın beklediği yetkinlikler) ve `public/ogrenci-yetkinlik.php` (öğrencinin yetkinlikleri). Bunlar projedeki çoktan çoğa ilişkilerin (staj_yetkinlik, ogrenci_yetkinlik) uygulama içinden yönetildiği yerlerdir.
+
+| Durum | Kullanıcıya gösterilen mesaj |
+|---|---|
+| Düzey boş | Düzey boş bırakılamaz; 1 ile 5 arasında bir sayı girin. |
+| Düzey 1–5 dışında / sayı değil | Düzey 1 ile 5 arasında bir tam sayı olmalıdır. |
+| Aynı yetkinlik ikinci kez eklenmek istenirse | Bu yetkinlik zaten ekli; ikinci kez eklenemez. Düzeyini aşağıdaki listeden güncelleyebilirsiniz. |
+| Yetkinlik seçilmedi | Eklemek için bir yetkinlik seçmelisiniz. |
+| Olmayan staj/öğrenci | Staj (Öğrenci) kaydı bulunamadı. |
+| Olmayan yetkinlik | Seçilen bağlı kayıt bulunamadı (geçersiz ilişki). |
+| Başarılı işlemler | Yetkinlik beklentisi eklendi / Minimum düzey güncellendi / Yetkinlik beklentisi kaldırıldı (öğrencide: atandı / Düzey güncellendi / atama kaldırıldı). |
+
+Değişiklikler yalnızca POST ile yapılır, işlemden sonra sayfa yeniden açılır (PRG). Testler: 64 otomatik kontrol, AC-02.1–02.4 ve AC-08.1–08.4 dahil.

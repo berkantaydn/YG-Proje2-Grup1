@@ -45,6 +45,10 @@ function sayfa_basi(string $baslik): void
         'eslestirme.php'          => 'Öğrenci–staj eşleştirme',
         'sektor-karsilastirma.php' => 'Sektör karşılaştırma',
         'bosluk-raporu.php'       => 'Boşluk raporu',
+        'staj-filtre.php'         => 'Staj filtre',
+        'talep-raporu.php'        => 'Talep raporu',
+        'staj-yetkinlik.php'      => 'Staj beklentileri',
+        'ogrenci-yetkinlik.php'   => 'Öğrenci yetkinlikleri',
     ];
     $aktif = basename($_SERVER['SCRIPT_NAME'] ?? '');
 
