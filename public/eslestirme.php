@@ -116,6 +116,8 @@ echo eslestirme_stil();
                     <td><?= e($s['kategori']) ?></td>
                     <td class="sayi"><?= (int)$s['min_duzey'] ?></td>
                     <td class="sayi"><?= $s['ogrenci_duzey'] === null ? '—' : (int)$s['ogrenci_duzey'] ?></td>
+                    <?php /* Düzey hattı (src/layout.php): öğrencinin düzeyi dolu, stajın beklediği
+                             düzey halkalı durak; aradaki eksik renkli halka. Sayılar solda ayrıca yazılıdır. */ ?>
                     <td><?= duzey_hatti($s['ogrenci_duzey'] === null ? null : (int)$s['ogrenci_duzey'], (int)$s['min_duzey'], $s['durum']) ?></td>
                     <td><?= durum_rozeti($s['durum']) ?></td>
                 </tr>

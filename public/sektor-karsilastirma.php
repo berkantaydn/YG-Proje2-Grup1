@@ -119,6 +119,7 @@ echo eslestirme_stil();
                     <td class="sayi"><?= (int)$s['talep'] ?></td>
                     <td class="sayi"><?= (int)$s['beklenti'] ?></td>
                     <td class="sayi"><?= $s['ogrenci_duzey'] === null ? '—' : (int)$s['ogrenci_duzey'] ?></td>
+                    <?php /* Düzey hattı: halkalı durak burada sektör beklentisidir (sektördeki en yüksek minimum düzey). */ ?>
                     <td><?= duzey_hatti($s['ogrenci_duzey'] === null ? null : (int)$s['ogrenci_duzey'], (int)$s['beklenti'], $s['durum']) ?></td>
                     <td><?= durum_rozeti($s['durum']) ?></td>
                 </tr>

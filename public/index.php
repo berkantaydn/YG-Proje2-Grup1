@@ -28,6 +28,9 @@ try {
     $hata = veritabani_hata_mesaji($ex);
 }
 
+// Ana sayfa bir "ağ haritası" olarak çizilir (Selin Özbay, PR #45): menu_hatlari()'ndaki
+// üç hat yatay çizgiler, sayfalar duraklardır. Kayıtlar hattında durağın altında kayıt
+// sayısı, diğer hatlarda kısa bir açıklama yazar.
 // Ağ haritasındaki atama ve rapor durakları için kısa açıklamalar.
 $durakNotu = [
     'staj-yetkinlik.php'       => 'Stajın beklediği düzeyler',

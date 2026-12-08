@@ -5,6 +5,11 @@
  * Sayfa içeriği:          sayfa_basi('Başlık');  ... HTML ...  sayfa_sonu();
  *
  * Çıktı HTML'e yazılan her kullanıcı verisi e() ile kaçışlanmalıdır (XSS önlemi).
+ *
+ * Arayüz (Selin Özbay, PR #45, #49, #52): menünün üç hat olarak çizilmesi
+ * (menu_hatlari, aktif_durak), düzey hattı (duzey_hatti), gündüz/gece teması
+ * (tema_betigi) ve dar ekranda tabloların karta dönüşmesi (sayfa_sonu).
+ * Görünüm kuralları public/css/stil.css'tedir.
  */
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -38,6 +43,10 @@ function duzey_hatti(?int $duzey, ?int $beklenen = null, ?string $durum = null):
     }
     $sinif = 'dh' . ($durum !== null ? ' dh-' . $durum : '');
     $html = '<span class="' . e($sinif) . '" role="img" aria-label="' . e($etiket . ' (1–5)') . '">';
+    // Beş durak çizilir (düzey 1–5). Örnek: öğrenci SQL 2, staj 4 bekliyor →
+    //   durak 1–2 "dolu" (öğrencinin düzeyi), durak 3–4 "eksik" (aradaki açık),
+    //   durak 4 ayrıca "hedef" (beklenen düzey), durak 5 boş.
+    // Sınıf adları sabittir; kullanıcı verisi yalnızca e() ile kaçışlanmış etikete girer.
     for ($k = 1; $k <= 5; $k++) {
         $s = [];
         if ($duzey !== null && $k <= $duzey) { $s[] = 'dolu'; }
@@ -92,6 +101,8 @@ function menu_hatlari(): array
 function aktif_durak(string $dosya): array
 {
     $hatlar = menu_hatlari();
+    // Önce dosyanın kendisi aranır; yoksa "-form", "-sil", "-detay" eki atılarak
+    // ait olduğu liste bulunur: firma-form.php → firma.php, staj-detay.php → staj.php.
     $adaylar = [$dosya, preg_replace('/-(form|sil|detay)\.php$/', '.php', $dosya)];
     foreach ($adaylar as $aday) {
         foreach ($hatlar as $anahtar => [, $duraklar]) {
@@ -124,6 +135,8 @@ function sayfa_basi(string $baslik): void
     [$aktif, $aktifHat] = aktif_durak(basename($_SERVER['SCRIPT_NAME'] ?? ''));
     $hatSirasi = array_flip(array_keys($hatlar));
 
+    // "Kaydedildi / silinemedi" mesajı önceki sayfada oturuma yazılır (mesaj_ayarla),
+    // burada bir kez gösterilip silinir; sayfa yenilenince tekrar çıkmaz.
     $mesaj = $_SESSION['mesaj'] ?? null;
     unset($_SESSION['mesaj']);
     ?>
@@ -136,6 +149,8 @@ function sayfa_basi(string $baslik): void
     <?= tema_betigi() ?>
     <link rel="stylesheet" href="css/stil.css">
 </head>
+<?php /* body sınıfı sayfanın hattını söyler (hat-kayit / hat-atama / hat-rapor);
+         CSS bu sınıfa göre sayfanın rengini seçer. */ ?>
 <body class="hat-<?= e($aktifHat ?? 'yok') ?>">
 <nav class="ray" aria-label="Ana menü">
     <a class="ray-baslik<?= $aktif === 'index.php' ? ' aktif' : '' ?>" href="index.php">Staj ve Sektör Yetkinlik Haritası</a>
@@ -148,6 +163,7 @@ function sayfa_basi(string $baslik): void
             <ol>
                 <?php foreach ($duraklar as $dosya => $etiket): ?>
                     <li>
+                        <?php /* Sayfa dosyası henüz yoksa kırık bağlantı yerine "hazırlanıyor" yazılır (UY-31). */ ?>
                         <?php if (is_file(__DIR__ . '/../public/' . $dosya)): ?>
                             <a href="<?= e($dosya) ?>"<?= $aktif === $dosya ? ' class="aktif" aria-current="page"' : '' ?>><?= e($etiket) ?></a>
                         <?php else: ?>
@@ -160,6 +176,8 @@ function sayfa_basi(string $baslik): void
     <?php endforeach; ?>
     <p class="ray-alt">Kurulum sorunu mu var? <a href="baglanti-testi.php">Bağlantı testi</a></p>
     <script>
+        // Gündüz/gece düğmesi: <html data-tema="..."> değerini değiştirir, seçimi tarayıcıda saklar.
+        // aria-pressed: ekran okuyucuya düğmenin açık/kapalı olduğunu söyler.
         (function () {
             var kok = document.documentElement, dugme = document.querySelector('.tema-dugme');
             dugme.setAttribute('aria-pressed', kok.dataset.tema === 'gece');
@@ -204,6 +222,8 @@ function sayfa_sonu(): void
         t.classList.add('kartli');
         tablolar.push(t);
     });
+    // Her tablo için: kart sınıfını kaldır, tabloyu normal hâliyle ölç;
+    // kutusundan genişse ("sığmıyor") kart görünümüne geçir.
     function uyarla() {
         tablolar.forEach(function (t) {
             var kutu = t.parentElement;

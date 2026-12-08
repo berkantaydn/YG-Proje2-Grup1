@@ -43,7 +43,9 @@ sayfa_basi('Yetkinlik talep raporu');
 <?php else: ?>
 
     <p><?= count($rapor) ?> yetkinlik listelendi.</p>
-    <?php $enCok = max(1, ...array_map(fn($y) => (int)$y['staj_sayisi'], $rapor)); ?>
+    <?php // Çubuk uzunluğu = staj sayısı / en çok istenenin staj sayısı (0–1 arası oran).
+          // max(1, ...): rapor boş ya da hepsi 0 olsa bile sıfıra bölme olmaz.
+          $enCok = max(1, ...array_map(fn($y) => (int)$y['staj_sayisi'], $rapor)); ?>
 
     <div class="tablo"><table>
         <thead>
