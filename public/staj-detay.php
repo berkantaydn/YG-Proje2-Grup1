@@ -60,6 +60,7 @@ sayfa_basi($staj['baslik'] ?? 'Staj detayı');
     </div>
 
     <h2>Beklenen yetkinlikler</h2>
+    <p><a class="dugme ikincil" href="staj-yetkinlik.php?staj_id=<?= (int)$staj['staj_id'] ?>">Beklentileri düzenle</a></p>
     <?php if (count($beklenen) === 0): ?>
         <p>Bu staj için henüz beklenen yetkinlik tanımlanmamış.</p>
     <?php else: ?>

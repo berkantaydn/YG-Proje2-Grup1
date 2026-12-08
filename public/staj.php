@@ -37,6 +37,7 @@ sayfa_basi('Stajlar');
                 <td><?= e(STAJ_DURUMLARI[$s['durum']] ?? $s['durum']) ?></td>
                 <td>
                     <a class="dugme ikincil" href="staj-form.php?id=<?= (int)$s['staj_id'] ?>">Düzenle</a>
+                    <a class="dugme ikincil" href="staj-yetkinlik.php?staj_id=<?= (int)$s['staj_id'] ?>">Yetkinlikler</a>
                     <form class="satir" method="post" action="staj-sil.php"
                           onsubmit="return confirm('Bu staj kaydı ve bağlı yetkinlik beklentileri silinecek. Emin misiniz?');">
                         <input type="hidden" name="staj_id" value="<?= (int)$s['staj_id'] ?>">
