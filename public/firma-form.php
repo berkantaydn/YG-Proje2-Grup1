@@ -1,9 +1,21 @@
 <?php
+/**
+ * Firma ekleme / düzenleme formu — P2-09, Issue #13 (Selin Özbay, PR #18).
+ *
+ * Akış:
+ *  1. Sayfa ilk açılışta (GET) boş formu ya da düzenlenecek kaydı gösterir.
+ *  2. Kaydet'e basılınca (POST) girdiler src/firma.php'deki firma_dogrula() ile denetlenir.
+ *  3. Hata yoksa kaydedilir ve listeye yönlendirilir; hata varsa form, girilen
+ *     değerler korunarak hatalarla birlikte yeniden gösterilir.
+ * Kaydettikten sonra yönlendirme (Post/Redirect/Get) yapılır: kullanıcı sayfayı
+ * yenilerse aynı kayıt ikinci kez gönderilmez.
+ */
 require_once __DIR__ . '/../src/layout.php';
 require_once __DIR__ . '/../src/hata.php';
 require_once __DIR__ . '/../src/firma.php';
 
-// ?id=5 ile açılırsa düzenleme, yoksa yeni kayıt
+// ?id=5 ile açılırsa düzenleme, yoksa yeni kayıt.
+// filter_var(INT): kimlik sayı değilse (ör. "abc") false olur ve sayfa "yeni kayıt" kipinde açılır.
 $id = filter_var($_GET['id'] ?? $_POST['firma_id'] ?? '', FILTER_VALIDATE_INT);
 $duzenleme = ($id !== false && $id > 0);
 
@@ -45,10 +57,14 @@ try {
         }
     }
 } catch (PDOException $ex) {
-    // Aynı adla ikinci firma: UNIQUE (uq_firma_ad) ihlali, hata 1062
+    // Veri tabanı hatası burada yakalanır; kullanıcıya teknik ayrıntı (SQL, tablo adı) gösterilmez.
+    // Aynı adla ikinci firma: UNIQUE (uq_firma_ad) ihlali, hata 1062.
+    // Adı önceden kontrol etmek yerine veri tabanının kendi kuralına güveniyoruz:
+    // iki kişi aynı anda aynı adı kaydetse bile ikincisini veri tabanı durdurur.
     if ((int)($ex->errorInfo[1] ?? 0) === 1062) {
         $hatalar[] = '"' . $degerler['ad'] . '" adıyla kayıtlı bir firma zaten var. Farklı bir ad girin.';
     } else {
+        // Diğer hatalar (ör. 1452: olmayan sektör) src/hata.php'de anlaşılır cümleye çevrilir.
         $hatalar[] = veritabani_hata_mesaji($ex);
     }
 }
@@ -74,6 +90,8 @@ sayfa_basi($duzenleme ? 'Firma düzenle' : 'Yeni firma');
         <input type="hidden" name="firma_id" value="<?= (int)$id ?>">
     <?php endif; ?>
 
+    <?php /* Ekrana yazılan her değer e() (htmlspecialchars) ile kaçışlanır: adı "<script>" olan
+             bir firma kod çalıştırmaz, düz metin olarak görünür (GV-03). */ ?>
     <label for="ad">Firma adı *</label>
     <input type="text" id="ad" name="ad" maxlength="150" value="<?= e($degerler['ad']) ?>">
 

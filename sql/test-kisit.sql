@@ -24,6 +24,15 @@
 --                    XAMPP'ta katı mod kapalıdır)
 --       kati       → src/db.php'nin uygulamada açtığı katı mod
 --   * Yordamlar dosyanın sonunda silinir.
+--
+-- Sonuçta görülen MariaDB hata kodları:
+--   1048 zorunlu alan NULL          1062 tekrar eden değer (UNIQUE)
+--   1452 olmayan kayda bağlanma (FK) 1451 bağlı kaydı olan satırı silme (FK)
+--   4025 CHECK kuralı ihlali (ör. düzey 6, sınıf 0, ters tarih)
+--   1264 sayı sütun aralığı dışında (ör. işaretsiz sütuna -1)
+--   1364 değeri hiç yazılmamış zorunlu alan (yalnızca katı modda hata)
+--   1406 sütundan uzun metin (yalnızca katı modda hata; değilse 1265 uyarısıyla kesilir)
+-- Yazan: Selin Özbay (Test/Kalite, PR #18).
 -- =====================================================================
 
 USE staj_yetkinlik;

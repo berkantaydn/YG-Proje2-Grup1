@@ -27,7 +27,7 @@ sayfa_basi('Öğrenciler');
 <?php elseif (count($liste) === 0): ?>
     <p>Henüz öğrenci kaydı yok.</p>
 <?php else: ?>
-    <table>
+    <div class="tablo"><table>
         <thead>
             <tr>
                 <th>Numara</th><th>Ad soyad</th><th>E-posta</th><th>Bölüm</th><th>Sınıf</th><th>Yetkinlik</th><th>İşlem</th>
@@ -63,6 +63,6 @@ sayfa_basi('Öğrenciler');
             </tr>
         <?php endforeach; ?>
         </tbody>
-    </table>
+    </table></div>
 <?php endif; ?>
 <?php sayfa_sonu();

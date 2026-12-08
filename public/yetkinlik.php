@@ -30,7 +30,7 @@ sayfa_basi('Yetkinlikler');
     <p>Henüz yetkinlik kaydı yok.</p>
 
 <?php else: ?>
-    <table>
+    <div class="tablo"><table>
         <thead>
             <tr>
                 <th>Yetkinlik adı</th>
@@ -68,7 +68,7 @@ sayfa_basi('Yetkinlikler');
             </tr>
         <?php endforeach; ?>
         </tbody>
-    </table>
+    </table></div>
 <?php endif; ?>
 
 <?php sayfa_sonu(); ?>

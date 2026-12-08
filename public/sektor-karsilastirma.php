@@ -104,7 +104,7 @@ echo eslestirme_stil();
             <span><?= durum_rozeti('yetersiz') ?> <?= $sayilar['yetersiz'] ?></span>
             <span><?= durum_rozeti('bulunmayan') ?> <?= $sayilar['bulunmayan'] ?></span>
         </div>
-        <table>
+        <div class="tablo"><table>
             <thead>
                 <tr>
                     <th>Yetkinlik</th><th>Kategori</th><th>İsteyen staj sayısı</th>
@@ -119,12 +119,13 @@ echo eslestirme_stil();
                     <td class="sayi"><?= (int)$s['talep'] ?></td>
                     <td class="sayi"><?= (int)$s['beklenti'] ?></td>
                     <td class="sayi"><?= $s['ogrenci_duzey'] === null ? '—' : (int)$s['ogrenci_duzey'] ?></td>
+                    <?php /* Düzey hattı: halkalı durak burada sektör beklentisidir (sektördeki en yüksek minimum düzey). */ ?>
                     <td><?= duzey_hatti($s['ogrenci_duzey'] === null ? null : (int)$s['ogrenci_duzey'], (int)$s['beklenti'], $s['durum']) ?></td>
                     <td><?= durum_rozeti($s['durum']) ?></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
-        </table>
+        </table></div>
         <p class="not">Hesaba sektördeki açık ve kapalı bütün stajlar dahildir. Sıralama: en çok istenen yetkinlik önce, eşitlikte ada göre.</p>
     <?php endif; ?>
 <?php endif; ?>

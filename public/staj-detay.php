@@ -56,7 +56,7 @@ sayfa_basi($staj['baslik'] ?? 'Staj detayı');
     <?php if (count($beklenen) === 0): ?>
         <p>Bu staj için henüz beklenen yetkinlik tanımlanmamış.</p>
     <?php else: ?>
-        <table>
+        <div class="tablo"><table>
             <thead>
                 <tr><th>Yetkinlik</th><th>Kategori</th><th>Minimum düzey (1–5)</th></tr>
             </thead>
@@ -72,7 +72,7 @@ sayfa_basi($staj['baslik'] ?? 'Staj detayı');
                 </tr>
             <?php endforeach; ?>
             </tbody>
-        </table>
+        </table></div>
     <?php endif; ?>
 <?php endif; ?>
 <?php sayfa_sonu();

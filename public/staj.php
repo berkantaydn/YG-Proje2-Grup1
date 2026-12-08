@@ -21,7 +21,7 @@ sayfa_basi('Stajlar');
 <?php elseif (count($liste) === 0): ?>
     <p>Henüz staj kaydı yok.</p>
 <?php else: ?>
-    <table>
+    <div class="tablo"><table>
         <thead>
             <tr>
                 <th>Başlık</th><th>Firma</th><th>Alan</th><th>Tarih aralığı</th><th>Durum</th><th>İşlem</th>
@@ -47,6 +47,6 @@ sayfa_basi('Stajlar');
             </tr>
         <?php endforeach; ?>
         </tbody>
-    </table>
+    </table></div>
 <?php endif; ?>
 <?php sayfa_sonu();
