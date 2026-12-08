@@ -3,7 +3,7 @@
 ## P2-10 — Hata Mesajları
 
 **Görev:** Issue #14 · **Rol:** Dokümantasyon/Sunum · **Hazırlayan:** Çağrı Aydemir
-**Sürüm:** 1.2 — Hafta 3: bütün CRUD ekranları (staj, firma, sektör, öğrenci, yetkinlik), yetkinlik atama, eşleştirme, filtre ve rapor ekranları
+**Sürüm:** 1.3 — Hafta 3: bütün CRUD ekranları (staj, firma, sektör, öğrenci, yetkinlik), yetkinlik atama, eşleştirme, filtre ve rapor ekranları
 
 ## 1. Amaç
 
@@ -91,6 +91,7 @@ Firma ekranları Selin Özbay'ın PR #18'iyle (Issue #13) eklenmiştir. Kaynak: 
 | Firma adı en fazla 150 karakter olabilir. | Ad 150 karakteri aştı. | Adı kısaltın. |
 | Sektör seçmelisiniz. | Sektör seçilmedi. | Listeden bir sektör seçin. |
 | Şehir en fazla 80 karakter olabilir. | Şehir 80 karakteri aştı. | Şehir adını kısaltın. |
+| Şehir yalnızca harflerden oluşmalıdır (boşluk, nokta, kesme işareti ve tire kullanılabilir). | Şehir alanına rakam veya başka işaret yazıldı (ör. `12345`, `06 Ankara`). | Şehir adını harflerle yazın (ör. İstanbul, Afyon-Karahisar). |
 | Web sitesi en fazla 200 karakter olabilir. | Adres 200 karakteri aştı. | Daha kısa bir adres girin. |
 | Web sitesi http:// veya https:// ile başlayan geçerli bir adres olmalıdır. | Adres `http://` veya `https://` ile başlamıyor ya da geçersiz. | Adresi `https://` ile başlayacak şekilde yazın. |
 | Firma eklemek için önce bir sektör eklemelisiniz. *(Sektörler sayfasına git)* | Veritabanında hiç sektör yok. | Önce bir sektör ekleyin. |
@@ -219,3 +220,4 @@ Değişiklikler yalnızca POST ile yapılır, işlemden sonra sayfa yeniden aç�
 | 1.0 | İlk sürüm: ortak veritabanı mesajları, staj ekranları, staj detay, firma ekranları, ana sayfa ve bağlantı testi. |
 | 1.1 | Sektör ve öğrenci ekranları (#29), yetkinlik ekranları (#12), eşleştirme ve rapor ekranları (#25), staj filtreleme ve talep raporu (P2-11) eklendi. 1264 hata kodu (DB-23) eklendi. Ana sayfa ve menü bölümü güncellendi. |
 | 1.2 | Yetkinlik atama ekranları (#33, Berkant Aydın) Bölüm 10 olarak eklendi; PR #29 ile birleştirme sırasında bölümler yeniden numaralandı. |
+| 1.3 | Firma şehri doğrulama mesajı (PR #42, Selin Özbay) eklendi. |

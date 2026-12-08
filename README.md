@@ -88,7 +88,8 @@ Seçimlerin gerekçesi için: [docs/teknoloji-karari.md](docs/teknoloji-karari.m
 │   ├── sema-v1.md               Şema v1 karar kaydı
 │   ├── sorgu-ornekleri.md       JOIN sorguları ve filtre testleri
 │   ├── eslestirme-raporlari.md  Eşleştirme ve rapor ekranlarının kuralları
-│   ├── test-plani.md            Test planı, test sonuçları, izlenebilirlik
+│   ├── test-plani.md            Test planı ve test sonuçları
+│   ├── izlenebilirlik-matrisi.md Gereksinim–test matrisi, final testleri
 │   ├── veri-guvenligi.md        Güvenli sorgu incelemesi, veri minimizasyonu
 │   ├── ekran-goruntuleri/       Belgelerdeki ekran görüntüleri (kilavuz/ alt klasörü dahil)
 │   └── er/
@@ -313,6 +314,7 @@ Kurulumda kullanılan tek dosyalık sürüm: `sql/seed.sql` (CSV'lerle birebir a
 | [Sorgu örnekleri](docs/sorgu-ornekleri.md) | JOIN sorguları, filtreleme, talep raporu, testleri | P2-11 |
 | [Eşleştirme ve raporlar](docs/eslestirme-raporlari.md) | Eşleştirme, sektör karşılaştırma ve boşluk raporunun kuralları | P2-12 |
 | [Veri güvenliği](docs/veri-guvenligi.md) | Güvenli sorgu incelemesi, veri minimizasyonu | P2-14 |
+| [İzlenebilirlik matrisi](docs/izlenebilirlik-matrisi.md) | Her gereksinimin testleri, final test sonuçları, bulgular | P2-16 |
 | [Örnek veri](data/seed-taslak/README.md) | Sentetik veri, test edilen durumlar | #3 |
 
 ## Çalışma kuralları

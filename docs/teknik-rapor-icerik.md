@@ -100,8 +100,7 @@ incelemesi sırasında doğrulanmalıdır.
 NFR-06 ile NFR-09 arasındaki maddeler revize gereksinim
 belgesinde ekip onayına sunulan ek gereksinimlerdir.
 
-Performans hedefleri öneri niteliğindedir. Nihai performans
-ölçümleri henüz bu rapor kapsamında doğrulanmamıştır.
+Performans hedefi (sayfaların 2 saniye içinde açılması) final testlerinde ölçülmüştür: 100 öğrenci, 50 staj ve 1000 ilişkiyle en yavaş sayfa 0,04 saniyede açılmıştır (Bölüm 8.1).
 
 ## 4. Veri Modeli
 
@@ -431,23 +430,30 @@ Bu sonuçlar ilgili görev kapsamında gerçekleştirilen
 testlere aittir ve projenin bütün işlevlerinin nihai
 olarak doğrulandığı anlamına gelmemektedir.
 
-### 8.1. Diğer test sonuçları
+### 8.1. Final test sonuçları (P2-16)
 
-Filtreleme dışındaki testler `test-plani.md` belgesinde ayrıntılı olarak kayıtlıdır. Özet:
+Final testleri 08.12.2026'da, depo boş bir klasöre klonlanıp veritabanı `sql/schema.sql` ve `sql/seed.sql` ile sıfırdan kurularak yapılmıştır. Ayrıntılar ve her gereksinimin hangi testlerle doğrulandığı `izlenebilirlik-matrisi.md` belgesindedir.
 
 | Test grubu | Kapsam | Sonuç |
 |---|---|---|
-| Veritabanı kısıt testleri (`sql/test-kisit.sql`) | Boş zorunlu alan, geçersiz yabancı anahtar, tekrar kayıt, değer aralığı, silme davranışı (30 kontrol) | Uygulama modunda **29 / 30** geçti; phpMyAdmin varsayılan modunda 27 / 30 |
-| Kurulum testleri (KR-01 – KR-03) | README ile sıfırdan kurulum, `seed.sql` ile CSV verisinin aynılığı, katı modun yarım veri bırakmaması | Hepsi geçti |
-| Ekran testleri (UY) | Firma, yetkinlik, staj detay, ana sayfa, eşleştirme, filtre ve rapor ekranları; geçersiz kimlik ve parametre denemeleri (41 test) | UY-20 ve UY-41 dışında geçti |
-| Öğrenci ve sektör ekranları (PR #38) | Ekleme, düzenleme, silme, tekrar numara/e-posta, firması olan sektörü silme, aralık dışı sınıf, SQL ve HTML enjeksiyonu (45 kontrol) | Hepsi geçti |
-| Yetkinlik atama ekranları (PR #37) | Ekleme, tekrar ekleme, düzey sınırları, güncelleme, kaldırma (64 kontrol) | Hepsi geçti |
+| Gereksinim kabul kriterleri | 13 fonksiyonel gereksinimin 42 kabul kriteri | **42 / 42 geçti** |
+| Fonksiyonel olmayan gereksinimler | 9 NFR | 7 geçti, 2 kısmen geçti (NFR-01, NFR-09; ikisi de ı/I sınırı) |
+| Temiz kurulum (KR-04) | 7 tablo, örnek veri 4/12/9/6/8/31/27, 25 sayfanın hepsi açılıyor | Geçti |
+| Veritabanı kısıtları (`sql/test-kisit.sql`) | 30 kontrol, iki SQL modunda | Uygulama modunda 29 / 30; phpMyAdmin modunda 27 / 30 |
+| Ekran testleri | Hafta 2–3: 41 test; Hafta 4: 34 test, çoğu birden fazla girdiyle | Hafta 2–3: 39 / 41; Hafta 4: 33 / 34 |
+| Raporların bağımsız doğrulaması | 324 rapor kontrolü, 19.110 filtre kombinasyonu, talep raporu | 0 fark |
+| Performans | 100 öğrenci, 50 staj, 30 yetkinlik, 1000 ilişki | En yavaş sayfa 0,04 sn (hedef 2 sn) |
+| Güvenli sorgu incelemesi | 39 PHP dosyası | Kullanıcı girdisi hiçbir yerde SQL metnine eklenmiyor |
+| Geliştiricilerin otomatik testleri | Öğrenci ve sektör ekranları (45 kontrol, PR #38); yetkinlik atama ekranları (64 kontrol, PR #37) | Hepsi geçti |
 
-**Bilinen sınır:** DB-14 ve UY-20 aynı nedene dayanır. `utf8mb4_unicode_ci` harmanlaması Türkçe "ı" ile "I" harflerini aynı saymaz; bu yüzden "Yazılım" varken "YAZILIM" ayrı kayıt olarak eklenebilir. Diğer büyük/küçük harf ve ç/c, ş/s, ö/o farkları doğru biçimde aynı sayılır.
+**Bilinen sınır:** `utf8mb4_unicode_ci` harmanlaması Türkçe "ı" ile "I" harflerini aynı saymaz; bu yüzden "Yazılım" varken "YAZILIM" ayrı kayıt olarak eklenebilir (DB-14, UY-20, UY-51b). Diğer büyük/küçük harf ve ç/c, ş/s, ö/o farkları doğru biçimde aynı sayılır. Ekip kararıyla (`sema-v1.md`, karar 3) bu sınır kabul edilmiştir.
 
-**Açık bulgu:** UY-41 (Issue #31): `public/staj-filtre.php` ve `src/staj_filtre.php` dosyaları `<?php` etiketinden önce boş satırla başlıyor. XAMPP'ın varsayılan ayarlarında görünmez; çıktı tamponu kapalı bir sunucuda "headers already sent" uyarısına yol açar. Düzeltmesi, iki dosyanın ilk boş satırının silinmesidir.
+**Açık hata kayıtları:**
 
-Gereksinim-test izlenebilirlik matrisi `test-plani.md` belgesinin 8. bölümündedir (P2-16).
+- **#31** (UY-41): `public/staj-filtre.php` ve `src/staj_filtre.php` `<?php` etiketinden önce boş satırla başlıyor. XAMPP'ın varsayılan ayarlarında görünmez; çıktı tamponu kapalı bir sunucuda uyarıya yol açar.
+- **#43** (UY-68): Öğrenci ad, soyad ve bölüm alanları rakam ve işaret kabul ediyor. Güvenlik değil, veri kalitesi sorunudur; firma şehrindeki aynı sorun (UY-67) PR #42 ile düzeltilmiştir.
+
+Bu raporun eski taslağındaki tekrar eden bölüm (#40) bu sürümde düzeltilmiştir.
 
 ## 9. Bireysel Katkılar
 
@@ -463,7 +469,9 @@ Projenin analist rolünde kullanıcı ihtiyaçlarının belirlenmesi, gereksinim
 
 ### 9.3. Selin Özbay — Test/Kalite
 
-Test ve kalite rolünde sistemin veri bütünlüğünü ve ekranlarını sistematik olarak sınadım. Birinci hafta P2-04 kapsamında kavramsal (Chen) ve mantıksal (kaz ayağı) ER diyagramı v1'i ve test planı iskeletini hazırladım; ikinci hafta ER diyagramını şema v1 ile karşılaştırarak güncelledim. P2-08 kapsamında 30 kontrol içeren `sql/test-kisit.sql` betiğini yazıp phpMyAdmin ve uygulama modlarında çalıştırdım; sonuçları test planına işledim. P2-09 (Issue #13) kapsamında firma CRUD sayfalarını geliştirdim. Hafta 2 ekranlarını, örnek veriyi ve README kurulumunu test ederek bulduğum sorunları issue olarak açtım (Issue #16, #21, #22). Üçüncü hafta P2-13 (Issue #28) kapsamında eşleştirme, filtre ve rapor ekranlarını test ettim; P2-14 kapsamında bütün kodu güvenli sorgu açısından inceleyip veri güvenliği ve veri minimizasyonu notunu yazdım.
+Projede test ve kalite sorumlusu olarak çalıştım. Hafta 1'de test planının iskeletini ve ilk negatif test fikirlerini hazırladım (Issue #1). Hafta 2'de 28 veri tabanı kısıt testini phpMyAdmin'de tek tıkla çalışan bir betiğe (`sql/test-kisit.sql`) dönüştürüp iki SQL modunda çalıştırdım, Firma ekranlarını yazdım ve bütün ekranları test ettim (Issue #13, #16, PR #18, #23). Hafta 3'te ekibin rapor ve filtre ekranlarını, onların sorgularını kullanmadan bağımsız olarak doğruladım (324 rapor kontrolü, 19.110 filtre kombinasyonu) ve 28 PHP dosyasını güvenli sorgu açısından inceleyip veri güvenliği notunu yazdım (Issue #28, PR #32). Hafta 4'te uygulamayı sıfırdan kurup bütün ekranları yeniden test ettim, performansı hedef veri hacmiyle ölçtüm ve izlenebilirlik matrisini hazırladım (Issue #35). Bulduğum hataları issue olarak açtım (#15, #16, #17, #21, #22, #31, #40, #43) ve düzeltildikten sonra yeniden test ederek kapattım. Ekip arkadaşlarımın PR'larını test sonuçlarıyla birlikte inceledim.
+
+*(Metin: `izlenebilirlik-matrisi.md`, Bölüm 5.)*
 
 ### 9.4. Çağrı Aydemir — Dokümantasyon/Sunum
 
@@ -487,6 +495,8 @@ Dokümantasyon ve sunum rolünde belgelerin yanı sıra kod ve test katkısı da
 | | [PR #18](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/18) | P2-08, P2-09: Şema kısıt testleri, Firma CRUD |
 | | [PR #23](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/23) | P2-13: Hafta 2 ekran, örnek veri ve kurulum testleri |
 | | [PR #32](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/32) | P2-13, P2-14: Eşleştirme, filtre, rapor testleri; veri güvenliği notu |
+| | [PR #41](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/41) | P2-16: Final testleri ve izlenebilirlik matrisi |
+| | [PR #42](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/42) | Firma şehri doğrulaması (UY-67) |
 | Çağrı Aydemir | [PR #5](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/5) | P2-17: README ve kurulum bölümü |
 | | [PR #9](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/9) | README'ye ER ve belge bağlantıları; sentetik örnek veri (7 CSV) |
 | | [PR #20](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/20) | P2-10: Ana sayfa, staj detay, kullanım akışı, hata mesajları, kurulum düzeltmesi |
@@ -504,7 +514,7 @@ değerlendirilmiştir.
 
 Uygulama; beş temel kayıt türü için CRUD ekranlarını, öğrenci ve staj yetkinliklerinin atanmasını, öğrenci–staj eşleştirmeyi, öğrenci–sektör karşılaştırmayı, staj boşluk raporunu, staj filtrelemeyi ve yetkinlik talep raporunu içermektedir. Bütün sorgular PDO hazırlanmış sorgularıyla çalışmakta, kullanıcı girdisi SQL metnine eklenmemektedir.
 
-Veritabanı kısıt testleri, kurulum testleri ve ekran testleri büyük ölçüde başarılıdır. Bölüm 8.1'de iki konu açıklanmıştır: Türkçe "ı/I" karşılaştırmasıyla ilgili bilinen sınır ve iki dosyanın başındaki boş satır (Issue #31).
+Final testlerinde 13 fonksiyonel gereksinimin 42 kabul kriterinin tamamı geçmiş, raporlar bağımsız hesaplamayla doğrulanmış ve en yavaş sayfa 0,04 saniyede açılmıştır. Bilinen sınır (Türkçe "ı/I" karşılaştırması) ve iki açık hata kaydı (#31, #43) Bölüm 8.1'de açıklanmıştır; ikisi de uygulamanın işlevini engellemez.
 
 Uygulamanın kurulumu README'de, ekranların kullanımı kullanıcı kılavuzunda (`docs/kullanici-kilavuzu.md`, PDF sürümü `docs/teslim/kullanici-kilavuzu.pdf`) anlatılmıştır.
 
@@ -518,9 +528,10 @@ Uygulamanın kurulumu README'de, ekranların kullanımı kullanıcı kılavuzund
 - docs/teknoloji-karari.md
 - sql/schema.sql
 - docs/test-plani.md
+- docs/izlenebilirlik-matrisi.md
 - docs/veri-guvenligi.md
 - docs/eslestirme-raporlari.md
 - docs/hata-mesajlari.md
 - docs/kullanici-kilavuzu.md
 - docs/er/er-diyagrami-v1.md
-- GitHub Issue #2, #10, #13, #25, #27, #28, #29, #33, #34, #36
+- GitHub Issue #2, #10, #13, #25, #27, #28, #29, #31, #33, #34, #35, #36, #40, #43

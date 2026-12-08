@@ -137,7 +137,7 @@ Staj veren firmalar: ad, sektör, şehir, web sitesi ve firmanın kaç stajı ol
 
 ![Firma listesi](ekran-goruntuleri/kilavuz/k09-firma-listesi.png)
 
-**Firma formu.** Ad ve sektör zorunludur. Web sitesi girilecekse `http://` ya da `https://` ile başlamalıdır.
+**Firma formu.** Ad ve sektör zorunludur. Şehir yalnızca harflerden oluşmalıdır (boşluk, nokta, kesme işareti ve tire kullanılabilir; ör. Afyon-Karahisar). Web sitesi girilecekse `http://` ya da `https://` ile başlamalıdır.
 
 **Dikkat:** Bir firma silinirse **bütün stajları da silinir.** Onay penceresi kaç stajın silineceğini söyler.
 
