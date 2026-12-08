@@ -135,6 +135,9 @@ Biçim denetimleri tek seferde yapılır; birden fazla hata varsa hepsi birlikte
 | E-posta en fazla 100 karakter olabilir. | E-posta 100 karakteri aştı. | Daha kısa bir adres girin. |
 | E-posta geçerli bir adres olmalıdır (ör. ad.soyad@example.com). | Adreste `@` yok ya da biçimi geçersiz. Tarayıcı da göndermeden önce uyarabilir. | Adresi `ad.soyad@example.com` biçiminde yazın. |
 | Bölüm en fazla 100 karakter olabilir. | Bölüm 100 karakteri aştı. | Kısaltın. |
+| Ad yalnızca harf, boşluk, tire, kesme işareti ve nokta içerebilir; rakam ve diğer işaretler kullanılamaz. | Ad rakamla ya da işaretle başlıyor veya `@ ! # $ % < > ;` gibi izin verilmeyen karakter içeriyor (ör. `Ali1`, `@@@`). Ad harfle başlamalıdır. | Adı yalnızca harflerle yazın (ör. Ayşe Nur, Çağrı, O'Brien). |
+| Soyad yalnızca harf, boşluk, tire, kesme işareti ve nokta içerebilir; rakam ve diğer işaretler kullanılamaz. | Aynı durum, soyad için. | Soyadı yalnızca harflerle yazın (ör. Öztürk-Kaya). |
+| Bölüm yalnızca harf, boşluk ve - . ' & / ( ) , işaretlerini içerebilir; rakam kullanılamaz. | Bölüm rakam ya da izin verilmeyen işaret içeriyor (ör. `Bilgisayar 2`, `!!!`). Bölüm boş bırakılabilir. | Bölüm adını harflerle yazın (ör. Elektrik-Elektronik Mühendisliği (İngilizce)). |
 | Sınıf 1 ile 6 arasında bir sayı olmalıdır. | Sınıf 0, 7, negatif, ondalıklı ya da sayı değil. Tarayıcı da 1–6 dışını göndermeden önce uyarabilir. Sınıf boş bırakılabilir. | 1–6 arasında bir tam sayı girin ya da boş bırakın. |
 | "…" numaralı bir öğrenci zaten var. Farklı bir numara girin. | Numara başka bir öğrencide kayıtlı (UNIQUE, kod 1062). Büyük/küçük harf farkı aynı sayılır ("s0001" = "S0001"). Düzenlemede öğrencinin kendi numarası sorun çıkarmaz. | Öğrenciler listesinde numarayı kontrol edin; kayıt zaten varsa onu düzenleyin. |
 | "…" e-posta adresi başka bir öğrencide kayıtlı. Farklı bir adres girin. | E-posta başka bir öğrencide kayıtlı (UNIQUE, kod 1062). | Farklı bir adres girin. |

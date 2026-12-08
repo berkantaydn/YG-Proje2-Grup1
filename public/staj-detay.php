@@ -31,14 +31,6 @@ try {
 
 sayfa_basi($staj['baslik'] ?? 'Staj detayı');
 ?>
-<style>
-    .bilgi { background: #fff; border: 1px solid #d5d9e0; border-radius: 6px; padding: 4px 16px; margin-bottom: 20px; }
-    .bilgi dl { display: grid; grid-template-columns: 160px 1fr; gap: 8px 12px; }
-    .bilgi dt { font-weight: bold; color: #444; }
-    .bilgi dd { margin: 0; }
-    .duzey { letter-spacing: 2px; color: #1f3a5f; }
-</style>
-
 <p><a href="staj.php">← Stajlar</a></p>
 
 <?php if ($hata): ?>
@@ -75,7 +67,7 @@ sayfa_basi($staj['baslik'] ?? 'Staj detayı');
                     <td><?= e($y['kategori'] ?? '—') ?></td>
                     <td>
                         <?= (int)$y['min_duzey'] ?>
-                        <span class="duzey" aria-hidden="true"><?= str_repeat('●', (int)$y['min_duzey']) . str_repeat('○', 5 - (int)$y['min_duzey']) ?></span>
+                        <?= duzey_hatti((int)$y['min_duzey']) ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

@@ -107,7 +107,7 @@ echo eslestirme_stil();
         </div>
         <table>
             <thead>
-                <tr><th>Yetkinlik</th><th>Kategori</th><th>Staj bekliyor (min.)</th><th>Öğrencinin düzeyi</th><th>Durum</th></tr>
+                <tr><th>Yetkinlik</th><th>Kategori</th><th>Staj bekliyor (min.)</th><th>Öğrencinin düzeyi</th><th>Düzey hattı</th><th>Durum</th></tr>
             </thead>
             <tbody>
             <?php foreach ($satirlar as $s): ?>
@@ -116,13 +116,15 @@ echo eslestirme_stil();
                     <td><?= e($s['kategori']) ?></td>
                     <td class="sayi"><?= (int)$s['min_duzey'] ?></td>
                     <td class="sayi"><?= $s['ogrenci_duzey'] === null ? '—' : (int)$s['ogrenci_duzey'] ?></td>
+                    <td><?= duzey_hatti($s['ogrenci_duzey'] === null ? null : (int)$s['ogrenci_duzey'], (int)$s['min_duzey'], $s['durum']) ?></td>
                     <td><?= durum_rozeti($s['durum']) ?></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
         </table>
         <p class="not">Karşılanan: öğrencinin düzeyi stajın istediği düzeye eşit veya yüksek. Yetersiz: kaydı var ama düzeyi düşük.
-           Bulunmayan: öğrencide bu yetkinlik hiç kayıtlı değil. Düzeyler 1–5 arasındadır.</p>
+           Bulunmayan: öğrencide bu yetkinlik hiç kayıtlı değil. Düzeyler 1–5 arasındadır.
+           Düzey hattında dolu duraklar öğrencinin düzeyini, halkalı durak stajın beklediği düzeyi gösterir.</p>
     <?php endif; ?>
 <?php endif; ?>
 <?php sayfa_sonu();

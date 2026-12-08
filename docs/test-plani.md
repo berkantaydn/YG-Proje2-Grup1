@@ -3,7 +3,7 @@
 ## Test Planı
 
 **Görev:** Issue #1 (iskelet), Issue #13 (şema testleri), Issue #28 (P2-13, P2-14), Issue #35 (P2-16) · **Rol:** Test/Kalite · **Hazırlayan:** Selin Özbay  
-**Sürüm:** 1.4 — Hafta 4: öğrenci, sektör ve yetkinlik atama ekranları, temiz kurulumla final testleri, performans, izlenebilirlik matrisi
+**Sürüm:** 1.5 — Hafta 4: final testleri, izlenebilirlik matrisi ve #31, #40, #43 düzeltmelerinin doğrulanması (PR #44)
 
 ## 1. Amaç ve kapsam
 
@@ -299,7 +299,7 @@ Ekranlar: `public/staj-filtre.php` (FR-10), `public/talep-raporu.php` (FR-11); s
 | UY-38 | Filtre (pozitif) | Filtresiz; Yazılım; SQL + düzey ≥ 3; beş filtre birlikte | 8, 4, 4, 1 staj; "Filtreleri temizle" 8'e döner | AC-10.1 – AC-10.3 | Geçti |
 | UY-39 | Filtre (negatif) | Uyumsuz firma + sektör; `firma_id=abc`; `min_duzey` 0 ve 6; listede olmayan alan; `alan[]=x` | "Sonuç bulunamadı."; "Geçersiz filtre değeri." / "Geçersiz alan." | AC-10.4, NFR-04 | Geçti |
 | UY-40 | Talep raporu ekranı | `talep-raporu.php` | 12 satır, ilk sırada SQL 5 | FR-11 | Geçti |
-| UY-41 | Sayfa çıktısının başı | `staj-filtre.php` yanıtının ilk baytları; çıktı tamponu kapalı sunucu | `<!DOCTYPE html>` ile başlar, PHP uyarısı yok | NFR-04 | **Kaldı:** iki dosya `<?php`'den önce boş satırla başlıyor; yanıt `\r\n\r\n<!DOCTYPE` ile başlıyor. XAMPP'ta (tampon açık) görünmüyor; tampon kapalıyken "headers already sent" uyarıları → Issue #31 |
+| UY-41 | Sayfa çıktısının başı | `staj-filtre.php` yanıtının ilk baytları; çıktı tamponu kapalı sunucu | `<!DOCTYPE html>` ile başlar, PHP uyarısı yok | NFR-04 | **Kaldı:** iki dosya `<?php`'den önce boş satırla başlıyor; yanıt `\r\n\r\n<!DOCTYPE` ile başlıyor. XAMPP'ta (tampon açık) görünmüyor; tampon kapalıyken "headers already sent" uyarıları → Issue #31. **Yeniden test (08.12.2026, PR #44 dalı):** Geçti — tampon kapalı sunucuda yanıt `<!DOCTYPE` ile başlıyor, uyarı yok; `charset=UTF-8` başlığı ve oturum çerezi gönderiliyor. 39 PHP dosyasının hepsi `<?php` ile başlıyor |
 
 ### 6.13 P2-13 özeti: geçersiz FK, boş zorunlu alan, tekrar veri
 
@@ -324,7 +324,7 @@ Ekranlar: `public/ogrenci.php`, `ogrenci-form.php`, `ogrenci-sil.php`, `public/s
 | UY-44 | Sınıf ve uzunluk sınırları | Sınıf 0, 7, `abc`, 2.5; 21 karakter no, 51 karakter ad ve soyad, 102 karakter e-posta, 101 karakter bölüm | Kayıt yok; her sınır ayrı mesajla | NFR-01, NFR-04 | Geçti: "Sınıf 1 ile 6 arasında bir sayı olmalıdır." ve beş ayrı uzunluk mesajı |
 | UY-45 | Başka öğrencinin numarasına güncelleme | T9001'in numarası `S0002` yapılır | Güncellenmez; aynı numara mesajı | AC-01.4 | Geçti: "\"S0002\" numaralı bir öğrenci zaten var." |
 | UY-45b | Kendi değerleriyle güncelleme | T9001 kendi numarası ve e-postasıyla kaydedilir | Kayıt kendisiyle çakışmış sayılmaz | AC-01.2 | Geçti: "Öğrenci güncellendi." |
-| GV-02b | Öğrenci formunda SQL ve HTML | Ad `'; DROP TABLE ogrenci; --`, soyad `<script>alert(1)</script>` | Metin olduğu gibi saklanır; tablo silinmez; betik çalışmaz | NFR-06 | Geçti: 7 tablo yerinde; listede `&lt;script&gt;` olarak göründü |
+| GV-02b | Öğrenci formunda SQL ve HTML | Ad `'; DROP TABLE ogrenci; --`, soyad `<script>alert(1)</script>` | Metin olduğu gibi saklanır; tablo silinmez; betik çalışmaz | NFR-06 | Geçti: 7 tablo yerinde; listede `&lt;script&gt;` olarak göründü. PR #44 (#43) sonrası bu girdiler ad doğrulamasında reddediliyor; iki sonuç da güvenli |
 | UY-46 | Yetkinliği olan öğrenciyi silme | 2 yetkinliği olan T9001, POST ile | "Öğrenci ve 2 yetkinlik kaydı silindi."; listede yok; `ogrenci_yetkinlik` 0 | AC-01.3, NFR-02 | Geçti |
 | UY-47 | Adres çubuğundan ve geçersiz kimlikle silme | `ogrenci-sil.php?ogrenci_id=…` (GET); POST `abc`, `999999` | Silinmez; "Geçersiz kayıt." / "Silinecek kayıt bulunamadı." | NFR-04, NFR-06 | Geçti |
 | UY-48 | Olmayan öğrenciyi düzenleme | `ogrenci-form.php?id=999999` | "Öğrenci kaydı bulunamadı; silinmiş olabilir." | NFR-04 | Geçti |
@@ -333,7 +333,7 @@ Ekranlar: `public/ogrenci.php`, `ogrenci-form.php`, `ogrenci-sil.php`, `public/s
 | UY-51 | Sektör formunda hatalı girdi | Boş ad; `yazılım` (var olan, küçük harf); 101 karakter ad, 256 karakter açıklama | Kayıt yok; anlaşılır mesaj | NFR-04, AC-05 | Geçti: "Sektör adı boş bırakılamaz.", "\"yazılım\" adıyla kayıtlı bir sektör zaten var…", iki uzunluk mesajı |
 | UY-51b | Türkçe büyük harfle aynı sektör | `YAZILIM` | Reddedilmeli | NFR-09 | **Kaldı (bilinen sınır):** ikinci kayıt oluştu. DB-14 ve UY-20 ile aynı ı/I sınırı; Bölüm 9 |
 | UY-52 | Sektörde geçersiz istekler | GET ile silme; `sektor_id` = `abc`, `999999`; `sektor-form.php?id=999999` | Silinmez; anlaşılır mesajlar | NFR-04, NFR-06 | Geçti |
-| UY-68 | Öğrenci adında rakam ve işaret | Ad `12345`, soyad `!!!`, bölüm `999` | Reddedilmeli (UY-67 ile aynı kural) | NFR-04 | **Kaldı:** hata yok, kayıt yapılıyor (yalnızca boşluk ve uzunluk denetleniyor) → Issue #43 |
+| UY-68 | Öğrenci adında rakam ve işaret | Ad `12345`, soyad `!!!`, bölüm `999` | Reddedilmeli (UY-67 ile aynı kural) | NFR-04 | **Kaldı:** hata yok, kayıt yapılıyor (yalnızca boşluk ve uzunluk denetleniyor) → Issue #43. **Yeniden test (08.12.2026, PR #44 dalı):** Geçti — 12 hatalı girdi (`12345`, `!!!`, `Ali1`, `<script>`, `Bilgisayar 2`…) reddedildi, 14 geçerli girdi (`Ayşe Nur`, `O'Brien`, `Çağrı`, `Işıl`, `Öztürk-Kaya`, `Elektrik-Elektronik Mühendisliği (İngilizce)`, boş bölüm…) kabul edildi; örnek verideki 9 öğrenci yeni kurala uyuyor |
 
 ### 6.15 Yetkinlik atama ekranları (PR #37, Issue #33)
 
@@ -384,9 +384,9 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 | #17 | README ve bağlantı testi silinen şema dosyasını gösteriyordu | Düzeltildi (PR #20), doğrulandı (KR-01), kapandı |
 | #21 | KR-01: README 5. adım `seed.sql`'den söz etmiyor | Düzeltildi (PR #26), doğrulandı (KR-01 yeniden test); PR #26 birleşti, kapandı |
 | #22 | UY-31: menüdeki Öğrenciler ve Sektörler bağlantıları 404 | Düzeltildi (PR #26), doğrulandı (UY-31 yeniden test); PR #26 birleşti, kapandı |
-| #31 | UY-41: `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | Açık; 08.12.2026 final testinde yeniden denendi, hâlâ aynı |
-| #40 | `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış (belge incelemesi, Hafta 4) | Açık; Issue #34 kapsamında düzeltilebilir |
-| #43 | UY-68: Öğrenci formunda ad, soyad ve bölüm rakam ve işaret kabul ediyor | Açık |
+| #31 | UY-41: `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | Düzeltildi (PR #44, Berkant), doğrulandı (UY-41 yeniden test, tampon kapalı sunucu); PR #44 birleşince kapanır |
+| #40 | `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış (belge incelemesi, Hafta 4) | Düzeltildi (PR #44), doğrulandı: Bölüm 9 ve 9.1 birer kez, PR tablosu yerinde; PR #44 birleşince kapanır |
+| #43 | UY-68: Öğrenci formunda ad, soyad ve bölüm rakam ve işaret kabul ediyor | Düzeltildi (PR #44), doğrulandı (UY-68 yeniden test, 26/26); PR #44 birleşince kapanır |
 
 ## 8. İzlenebilirlik matrisi (P2-16)
 
@@ -403,14 +403,14 @@ Kabul kriteri düzeyindeki tam matris, kanıtlar ve bireysel katkı özeti ayrı
 | FR-07 Staj | UY-04, UY-28, UY-29, UY-64 – UY-66, DB-05, DB-07, DB-21, DB-22 | Geçti |
 | FR-08 Staj yetkinlik | UY-28, UY-30, UY-59 – UY-63, DB-09, DB-16, DB-19 | Geçti |
 | FR-09 Öğrenci–staj boşluk analizi | RP-01, RP-02, UY-32 – UY-34 | Geçti |
-| FR-10 Filtreleme | RP-10, UY-38, UY-39 | Geçti (UY-41 sayfa başı hatası #31 açık; sonucu etkilemiyor) |
+| FR-10 Filtreleme | RP-10, UY-38, UY-39, UY-41 | Geçti (UY-41 PR #44 ile düzeldi) |
 | FR-11 Talep raporu | RP-11, UY-40 | Geçti |
 | FR-12 Staj boşluk raporu | RP-05, UY-34, UY-37 | Geçti |
 | FR-13 Sektör karşılaştırma | RP-03, RP-04, UY-35, UY-36 | Geçti |
 | NFR-01 Veri bütünlüğü | DB-01 – DB-24, UY-11, UY-21, UY-44, VB-01 | Kısmen: uygulama modunda DB-14 dışında geçti |
 | NFR-02 İlişkisel silme | DB-25 – DB-28, UY-06, UY-15, UY-24, UY-46, UY-66 | Geçti |
 | NFR-03 Performans ve doğruluk | PF-01, PF-02 | Geçti |
-| NFR-04 Girdi doğrulama | UY-01 – UY-68 | UY-41 (#31) ve UY-68 (#43) dışında geçti; UY-67 PR #42 ile düzeldi |
+| NFR-04 Girdi doğrulama | UY-01 – UY-68 | Geçti: UY-67 PR #42 ile, UY-41 (#31) ve UY-68 (#43) PR #44 ile düzeldi ve yeniden test edildi |
 | NFR-05 Gizlilik | GV-05 | Geçti |
 | NFR-06 Güvenli sorgu | GV-01 – GV-04, GV-02b, UY-58, UY-63 | Geçti (39 dosya) |
 | NFR-07 Kurulabilirlik | KR-01 – KR-04 | Geçti |
@@ -425,8 +425,8 @@ Kabul kriteri düzeyindeki tam matris, kanıtlar ve bireysel katkı özeti ayrı
 - **Yinelenen kayıt mesajı:** Firma formu aynı ad için "… adıyla kayıtlı bir firma zaten var" diyor; Yetkinlik formu `src/hata.php`'nin genel "Bu kayıt zaten var" mesajını gösteriyor. İkisi de anlaşılır (AC-04.4 karşılanıyor); ekranlar arasında birlik için yetkinlik mesajı da ada özel yapılabilir. Hata değil, öneri.
 - Boş metin ve e-posta biçimi veri tabanında yakalanmadığı için uygulama katmanı doğrulaması (UY-01, UY-02) zorunludur.
 - **Kurulum ve menü:** #17 düzeltildi; #21 (README 5. adım) ve #22 (menüde 404) PR #26 ile düzeltildi, doğrulandı ve kapandı.
-- **Baştaki boş satır (UY-41):** `staj-filtre.php` ve `src/staj_filtre.php` → Issue #31.
-- **Serbest metin alanlarında harf denetimi (UY-67, UY-68):** Firma şehri `12345` gibi değerleri kabul ediyordu; Firma ekranı Test/Kalite rolünün kodu olduğu için doğrudan düzeltildi (PR #42). Aynı sorun öğrenci ad, soyad ve bölüm alanlarında da var → Issue #43. Staj alanı (`alan`) bilinçli olarak serbest bırakıldı; "3D modelleme" gibi rakam içeren alan adları anlamlı olabilir.
+- **Baştaki boş satır (UY-41):** `staj-filtre.php` ve `src/staj_filtre.php` → Issue #31; PR #44 ile düzeldi, doğrulandı.
+- **Serbest metin alanlarında harf denetimi (UY-67, UY-68):** Firma şehri `12345` gibi değerleri kabul ediyordu; Firma ekranı Test/Kalite rolünün kodu olduğu için doğrudan düzeltildi (PR #42). Aynı sorun öğrenci ad, soyad ve bölüm alanlarında da vardı → Issue #43; PR #44 ile düzeldi, doğrulandı. Staj alanı (`alan`) bilinçli olarak serbest bırakıldı; "3D modelleme" gibi rakam içeren alan adları anlamlı olabilir.
 - **Güvenlik sınırları:** Kimlik doğrulama ve CSRF koruması yok; `baglanti-testi.php` teknik bilgi gösteriyor. Ders kapsamında bilinçli; ayrıntı ve öneriler [`veri-guvenligi.md`](veri-guvenligi.md) Bölüm 5.
 - **Hafta 4:** Öğrenci ve sektör ekranları (#29) ile yetkinlik atama ekranları (#33) geldi; UY-01 – UY-06, FR-03 ve atama testleri çalıştırıldı (6.14, 6.15). Performans hedefi (NFR-03) ilk kez ölçüldü ve sağlandı (6.16).
 
@@ -445,3 +445,4 @@ Kabul kriteri düzeyindeki tam matris, kanıtlar ve bireysel katkı özeti ayrı
 | 1.2 | `schema.sql` + `seed.sql` ile DB testleri yeniden çalıştırıldı (sonuç aynı). Yetkinlik ekranı (UY-18 – UY-27), staj detay ve ana sayfa (UY-28 – UY-31), kurulum (KR-01 – KR-03) testleri eklendi ve çalıştırıldı. #16 ve #17 doğrulandı; yeni bulgular için #21 ve #22 açıldı. GV-04 Hafta 2 ekranlarının tümünü kapsıyor. İzlenebilirlik matrisine sonuçlar ve NFR-07 eklendi. |
 | 1.3 | Hafta 3 (Issue #28): eşleştirme ve boşluk raporları (RP-01 – RP-05 bağımsız doğrulama, UY-32 – UY-37), staj filtresi ve talep raporu (RP-10, RP-11, UY-38 – UY-41) eklendi ve çalıştırıldı. GV-01 ve GV-04 tamamlandı (28 dosya; `veri-guvenligi.md`). P2-13 özeti (6.13). #15 kapandı; #21 ve #22 PR #26'da doğrulandı; #31 açıldı. İzlenebilirlik matrisine FR-09 – FR-13 eklendi. |
 | 1.4 | Hafta 4 (Issue #35): öğrenci ve sektör ekranları (UY-01 – UY-06, UY-42 – UY-52), yetkinlik atama ekranları (UY-53 – UY-63) ve ekrandan sınanmamış staj kriterleri (UY-64 – UY-66) eklendi ve çalıştırıldı. Temiz kurulum (KR-04), DB testlerinin, eski ekran testlerinin ve rapor doğrulamalarının tekrarı (RG-01, RG-02), performans (PF-01, PF-02) ve normalizasyon incelemesi (NR-01) eklendi. Serbest metin alanları için UY-67 (firma şehri, PR #42 ile düzeltildi) ve UY-68 (#43) eklendi. GV-04 39 dosyaya genişletildi. Bölüm 8 izlenebilirlik matrisine bağlandı. |
+| 1.5 | PR #44 (Berkant) doğrulandı: UY-41 (#31) tampon kapalı sunucuda, UY-68 (#43) 26 girdiyle, #40 belge incelemesiyle yeniden test edildi; üçü de geçti. Final test seti ve rapor doğrulamaları PR #44 dalında tekrarlandı, sonuç değişmedi. GV-02b'ye #43 sonrası davranış eklendi. Hata kaydı ve izlenebilirlik özeti güncellendi. |

@@ -41,21 +41,9 @@ function durum_rozeti(string $durum): string
 /** Rozetler ve tablo için ortak stil (sayfaların içine yazılır). */
 function eslestirme_stil(): string
 {
-    return <<<'CSS'
-<style>
-    .rozet { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 13px; font-weight: bold; }
-    .rozet.karsilanan { background: #d1e7dd; color: #0f5132; }
-    .rozet.yetersiz   { background: #fff3cd; color: #664d03; }
-    .rozet.bulunmayan { background: #f8d7da; color: #842029; }
-    .filtre { background: #fff; border: 1px solid #d5d9e0; border-radius: 6px; padding: 8px 16px 16px; margin: 16px 0; }
-    .filtre .satir-alan { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
-    .filtre .satir-alan > div { flex: 1; min-width: 220px; }
-    .ozet { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
-    .ozet span { background: #fff; border: 1px solid #d5d9e0; border-radius: 6px; padding: 8px 14px; }
-    .not { font-size: 13px; color: #666; }
-    td.sayi { text-align: center; }
-</style>
-CSS;
+    // Durum işaretleri (.rozet), seçim paneli (.filtre) ve özet satırı (.ozet)
+    // artık ortak stil dosyasında: public/css/stil.css
+    return '';
 }
 
 /** Açılır liste: öğrenciler (öğrenci no ile). */
