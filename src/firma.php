@@ -111,6 +111,10 @@ function firma_dogrula(array $girdi): array
     }
     if (mb_strlen($sehir) > 80) {
         $hatalar[] = 'Şehir en fazla 80 karakter olabilir.';
+    } elseif ($sehir !== '' && !preg_match("~^\\p{L}[\\p{L} .'’-]*$~u", $sehir)) {
+        // Şehir adı harfle başlar; yalnızca harf, boşluk, nokta, kesme işareti ve tire
+        // içerebilir (ör. "İstanbul", "Afyon-Karahisar", "K. Maraş"). "12345" gibi değerler reddedilir.
+        $hatalar[] = 'Şehir yalnızca harflerden oluşmalıdır (boşluk, nokta, kesme işareti ve tire kullanılabilir).';
     }
     if ($web_sitesi !== '') {
         // Yalnızca http(s) adresleri kabul edilir; "javascript:" gibi adresler

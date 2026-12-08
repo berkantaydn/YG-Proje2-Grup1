@@ -91,6 +91,7 @@ Firma ekranları Selin Özbay'ın PR #18'iyle (Issue #13) eklenmiştir. Kaynak: 
 | Firma adı en fazla 150 karakter olabilir. | Ad 150 karakteri aştı. | Adı kısaltın. |
 | Sektör seçmelisiniz. | Sektör seçilmedi. | Listeden bir sektör seçin. |
 | Şehir en fazla 80 karakter olabilir. | Şehir 80 karakteri aştı. | Şehir adını kısaltın. |
+| Şehir yalnızca harflerden oluşmalıdır (boşluk, nokta, kesme işareti ve tire kullanılabilir). | Şehir alanına rakam veya başka işaret yazıldı (ör. `12345`, `06 Ankara`). | Şehir adını harflerle yazın (ör. İstanbul, Afyon-Karahisar). |
 | Web sitesi en fazla 200 karakter olabilir. | Adres 200 karakteri aştı. | Daha kısa bir adres girin. |
 | Web sitesi http:// veya https:// ile başlayan geçerli bir adres olmalıdır. | Adres `http://` veya `https://` ile başlamıyor ya da geçersiz. | Adresi `https://` ile başlayacak şekilde yazın. |
 | Firma eklemek için önce bir sektör eklemelisiniz. *(Sektörler sayfasına git)* | Veritabanında hiç sektör yok. | Önce bir sektör ekleyin. |
