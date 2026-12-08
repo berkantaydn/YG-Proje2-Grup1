@@ -222,6 +222,7 @@ Kanıt: [firma listesi](ekran-goruntuleri/firma-listesi.png), [aynı ad hatası 
 | UY-15 | Stajı olan firmayı silme | `Örnek Yazılım A.Ş.` (2 staj, 6 staj–yetkinlik kaydı) | Onay penceresinde "bağlı 2 staj ve bu stajların yetkinlik beklentileri de silinecek"; sonra "Firma ve bağlı 2 staj silindi."; ilgili staj ve staj_yetkinlik kayıtları 0 | AC-06.4, NFR-02 | Geçti |
 | UY-16 | Adres çubuğundan silme | `firma-sil.php?firma_id=1` (GET) | Silinmez; listeye yönlendirilir | NFR-06 | Geçti |
 | UY-17 | Silinmiş kaydı düzenleme | Düzenleme formu açıkken firma başka sekmede silinir, sonra Kaydet | "Firma kaydı bulunamadı" mesajı; yeni kayıt oluşmaz | NFR-04 | Geçti |
+| UY-67 | Şehir alanında rakam ve işaret (Hafta 4'te eklendi) | Şehir `12345`, `34`, `Ankara1`, `06 Ankara`, `!!!`; var olan firmanın şehrini `34` yapma; `İstanbul`, `Afyon-Karahisar`, `K. Maraş`, boş | Rakam ve işaret reddedilir; Türkçe şehir adları ve boş değer kabul edilir | AC-06.1, NFR-04 | **Önce kaldı:** `12345` şehir olarak kaydedildi (yalnızca uzunluk denetleniyordu). Düzeltme PR #42 (`src/firma.php`); PR #42 dalında yeniden test: Geçti (fonksiyon 20/20, ekran 15/15; örnek verideki 6 firma değişmeden kaydedilebiliyor). `main`'e PR #42 birleşince geçerli |
 
 ### 6.8 Yetkinlik ekranı testleri (PR #19)
 
@@ -332,6 +333,7 @@ Ekranlar: `public/ogrenci.php`, `ogrenci-form.php`, `ogrenci-sil.php`, `public/s
 | UY-51 | Sektör formunda hatalı girdi | Boş ad; `yazılım` (var olan, küçük harf); 101 karakter ad, 256 karakter açıklama | Kayıt yok; anlaşılır mesaj | NFR-04, AC-05 | Geçti: "Sektör adı boş bırakılamaz.", "\"yazılım\" adıyla kayıtlı bir sektör zaten var…", iki uzunluk mesajı |
 | UY-51b | Türkçe büyük harfle aynı sektör | `YAZILIM` | Reddedilmeli | NFR-09 | **Kaldı (bilinen sınır):** ikinci kayıt oluştu. DB-14 ve UY-20 ile aynı ı/I sınırı; Bölüm 9 |
 | UY-52 | Sektörde geçersiz istekler | GET ile silme; `sektor_id` = `abc`, `999999`; `sektor-form.php?id=999999` | Silinmez; anlaşılır mesajlar | NFR-04, NFR-06 | Geçti |
+| UY-68 | Öğrenci adında rakam ve işaret | Ad `12345`, soyad `!!!`, bölüm `999` | Reddedilmeli (UY-67 ile aynı kural) | NFR-04 | **Kaldı:** hata yok, kayıt yapılıyor (yalnızca boşluk ve uzunluk denetleniyor) → Issue #43 |
 
 ### 6.15 Yetkinlik atama ekranları (PR #37, Issue #33)
 
@@ -384,6 +386,7 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 | #22 | UY-31: menüdeki Öğrenciler ve Sektörler bağlantıları 404 | Düzeltildi (PR #26), doğrulandı (UY-31 yeniden test); PR #26 birleşti, kapandı |
 | #31 | UY-41: `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | Açık; 08.12.2026 final testinde yeniden denendi, hâlâ aynı |
 | #40 | `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış (belge incelemesi, Hafta 4) | Açık; Issue #34 kapsamında düzeltilebilir |
+| #43 | UY-68: Öğrenci formunda ad, soyad ve bölüm rakam ve işaret kabul ediyor | Açık |
 
 ## 8. İzlenebilirlik matrisi (P2-16)
 
@@ -396,7 +399,7 @@ Kabul kriteri düzeyindeki tam matris, kanıtlar ve bireysel katkı özeti ayrı
 | FR-03 Profil özeti | UY-56, UY-57 | Geçti |
 | FR-04 Yetkinlik sözlüğü | UY-18 – UY-27, DB-12, DB-26 | Geçti; UY-20 bilinen ı/I sınırı |
 | FR-05 Sektör | UY-06, UY-49 – UY-52, DB-25 | Geçti; UY-51b bilinen ı/I sınırı |
-| FR-06 Firma | UY-07 – UY-17, DB-04, DB-06, DB-13, DB-28 | Geçti |
+| FR-06 Firma | UY-07 – UY-17, UY-67, DB-04, DB-06, DB-13, DB-28 | Geçti (UY-67 düzeltmesi PR #42) |
 | FR-07 Staj | UY-04, UY-28, UY-29, UY-64 – UY-66, DB-05, DB-07, DB-21, DB-22 | Geçti |
 | FR-08 Staj yetkinlik | UY-28, UY-30, UY-59 – UY-63, DB-09, DB-16, DB-19 | Geçti |
 | FR-09 Öğrenci–staj boşluk analizi | RP-01, RP-02, UY-32 – UY-34 | Geçti |
@@ -407,7 +410,7 @@ Kabul kriteri düzeyindeki tam matris, kanıtlar ve bireysel katkı özeti ayrı
 | NFR-01 Veri bütünlüğü | DB-01 – DB-24, UY-11, UY-21, UY-44, VB-01 | Kısmen: uygulama modunda DB-14 dışında geçti |
 | NFR-02 İlişkisel silme | DB-25 – DB-28, UY-06, UY-15, UY-24, UY-46, UY-66 | Geçti |
 | NFR-03 Performans ve doğruluk | PF-01, PF-02 | Geçti |
-| NFR-04 Girdi doğrulama | UY-01 – UY-66 | UY-41 dışında geçti (#31) |
+| NFR-04 Girdi doğrulama | UY-01 – UY-68 | UY-41 (#31) ve UY-68 (#43) dışında geçti; UY-67 PR #42 ile düzeldi |
 | NFR-05 Gizlilik | GV-05 | Geçti |
 | NFR-06 Güvenli sorgu | GV-01 – GV-04, GV-02b, UY-58, UY-63 | Geçti (39 dosya) |
 | NFR-07 Kurulabilirlik | KR-01 – KR-04 | Geçti |
@@ -423,6 +426,7 @@ Kabul kriteri düzeyindeki tam matris, kanıtlar ve bireysel katkı özeti ayrı
 - Boş metin ve e-posta biçimi veri tabanında yakalanmadığı için uygulama katmanı doğrulaması (UY-01, UY-02) zorunludur.
 - **Kurulum ve menü:** #17 düzeltildi; #21 (README 5. adım) ve #22 (menüde 404) PR #26 ile düzeltildi, doğrulandı ve kapandı.
 - **Baştaki boş satır (UY-41):** `staj-filtre.php` ve `src/staj_filtre.php` → Issue #31.
+- **Serbest metin alanlarında harf denetimi (UY-67, UY-68):** Firma şehri `12345` gibi değerleri kabul ediyordu; Firma ekranı Test/Kalite rolünün kodu olduğu için doğrudan düzeltildi (PR #42). Aynı sorun öğrenci ad, soyad ve bölüm alanlarında da var → Issue #43. Staj alanı (`alan`) bilinçli olarak serbest bırakıldı; "3D modelleme" gibi rakam içeren alan adları anlamlı olabilir.
 - **Güvenlik sınırları:** Kimlik doğrulama ve CSRF koruması yok; `baglanti-testi.php` teknik bilgi gösteriyor. Ders kapsamında bilinçli; ayrıntı ve öneriler [`veri-guvenligi.md`](veri-guvenligi.md) Bölüm 5.
 - **Hafta 4:** Öğrenci ve sektör ekranları (#29) ile yetkinlik atama ekranları (#33) geldi; UY-01 – UY-06, FR-03 ve atama testleri çalıştırıldı (6.14, 6.15). Performans hedefi (NFR-03) ilk kez ölçüldü ve sağlandı (6.16).
 
@@ -430,7 +434,7 @@ Kabul kriteri düzeyindeki tam matris, kanıtlar ve bireysel katkı özeti ayrı
 
 - Proje 2 Teknik Proje Dokümanı, bölüm 5, 8, 12.
 - Dört Haftalık Eylem Planı, P2-13, P2-14, P2-15, P2-16 ve Bölüm 5 (izlenebilirlik örneği).
-- `sql/schema.sql` (şema v1), [`sema-v1.md`](sema-v1.md), `sql/test-kisit.sql`, [`gereksinimler.md`](gereksinimler.md) ve [`veri-sozlugu.md`](veri-sozlugu.md) (sürüm 1.1), `sql/seed.sql`, README "Kurulum", [`eslestirme-raporlari.md`](eslestirme-raporlari.md) (PR #26), [`sorgu-ornekleri.md`](sorgu-ornekleri.md), [`veri-guvenligi.md`](veri-guvenligi.md), [`izlenebilirlik-matrisi.md`](izlenebilirlik-matrisi.md), [`normalizasyon.md`](normalizasyon.md), GitHub Issue #1, #13, #15, #16, #17, #21, #22, #28, #29, #31, #33, #35, #40.
+- `sql/schema.sql` (şema v1), [`sema-v1.md`](sema-v1.md), `sql/test-kisit.sql`, [`gereksinimler.md`](gereksinimler.md) ve [`veri-sozlugu.md`](veri-sozlugu.md) (sürüm 1.1), `sql/seed.sql`, README "Kurulum", [`eslestirme-raporlari.md`](eslestirme-raporlari.md) (PR #26), [`sorgu-ornekleri.md`](sorgu-ornekleri.md), [`veri-guvenligi.md`](veri-guvenligi.md), [`izlenebilirlik-matrisi.md`](izlenebilirlik-matrisi.md), [`normalizasyon.md`](normalizasyon.md), GitHub Issue #1, #13, #15, #16, #17, #21, #22, #28, #29, #31, #33, #35, #40, #43; PR #42.
 
 ## 11. Sürüm geçmişi
 
@@ -440,4 +444,4 @@ Kabul kriteri düzeyindeki tam matris, kanıtlar ve bireysel katkı özeti ayrı
 | 1.1 | DB-01 – DB-28 `sql/schema.sql` üzerinde iki modda çalıştırıldı (Bölüm 6.0; `sql/test-kisit.sql`). Firma ekranı testleri UY-07 – UY-17 eklendi ve çalıştırıldı. UY-04, GV-02 – GV-05, TR-01 sonuçları yazıldı. Bulgular için #15, #16, #17 açıldı; açık noktalar güncellendi. |
 | 1.2 | `schema.sql` + `seed.sql` ile DB testleri yeniden çalıştırıldı (sonuç aynı). Yetkinlik ekranı (UY-18 – UY-27), staj detay ve ana sayfa (UY-28 – UY-31), kurulum (KR-01 – KR-03) testleri eklendi ve çalıştırıldı. #16 ve #17 doğrulandı; yeni bulgular için #21 ve #22 açıldı. GV-04 Hafta 2 ekranlarının tümünü kapsıyor. İzlenebilirlik matrisine sonuçlar ve NFR-07 eklendi. |
 | 1.3 | Hafta 3 (Issue #28): eşleştirme ve boşluk raporları (RP-01 – RP-05 bağımsız doğrulama, UY-32 – UY-37), staj filtresi ve talep raporu (RP-10, RP-11, UY-38 – UY-41) eklendi ve çalıştırıldı. GV-01 ve GV-04 tamamlandı (28 dosya; `veri-guvenligi.md`). P2-13 özeti (6.13). #15 kapandı; #21 ve #22 PR #26'da doğrulandı; #31 açıldı. İzlenebilirlik matrisine FR-09 – FR-13 eklendi. |
-| 1.4 | Hafta 4 (Issue #35): öğrenci ve sektör ekranları (UY-01 – UY-06, UY-42 – UY-52), yetkinlik atama ekranları (UY-53 – UY-63) ve ekrandan sınanmamış staj kriterleri (UY-64 – UY-66) eklendi ve çalıştırıldı. Temiz kurulum (KR-04), DB testlerinin, eski ekran testlerinin ve rapor doğrulamalarının tekrarı (RG-01, RG-02), performans (PF-01, PF-02) ve normalizasyon incelemesi (NR-01) eklendi. GV-04 39 dosyaya genişletildi. Bölüm 8 izlenebilirlik matrisine bağlandı. |
+| 1.4 | Hafta 4 (Issue #35): öğrenci ve sektör ekranları (UY-01 – UY-06, UY-42 – UY-52), yetkinlik atama ekranları (UY-53 – UY-63) ve ekrandan sınanmamış staj kriterleri (UY-64 – UY-66) eklendi ve çalıştırıldı. Temiz kurulum (KR-04), DB testlerinin, eski ekran testlerinin ve rapor doğrulamalarının tekrarı (RG-01, RG-02), performans (PF-01, PF-02) ve normalizasyon incelemesi (NR-01) eklendi. Serbest metin alanları için UY-67 (firma şehri, PR #42 ile düzeltildi) ve UY-68 (#43) eklendi. GV-04 39 dosyaya genişletildi. Bölüm 8 izlenebilirlik matrisine bağlandı. |

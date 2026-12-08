@@ -212,7 +212,7 @@ Test sütunu P2-16'da (Issue #35) Test/Kalite rolü tarafından dolduruldu. Kabu
 | FR-03 | US-02 | AC-03.1 – AC-03.2 | UY-56, UY-57 · Geçti |
 | FR-04 | US-10 | AC-04.1 – AC-04.4 | UY-18 – UY-27 · Geçti (UY-20: ı/I sınırı) |
 | FR-05 | US-03 | AC-05.1 – AC-05.3 | UY-06, UY-49 – UY-52 · Geçti (UY-51b: ı/I sınırı) |
-| FR-06 | US-03 | AC-06.1 – AC-06.4 | UY-07 – UY-17 · Geçti |
+| FR-06 | US-03 | AC-06.1 – AC-06.4 | UY-07 – UY-17, UY-67 · Geçti (UY-67: PR #42) |
 | FR-07 | US-04 | AC-07.1 – AC-07.4 | UY-04, UY-64 – UY-66 · Geçti |
 | FR-08 | US-05 | AC-08.1 – AC-08.4 | UY-59 – UY-63 · Geçti |
 | FR-09 | US-06 | AC-09.1 – AC-09.3 | RP-01, RP-02, UY-32 – UY-34 · Geçti |
