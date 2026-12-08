@@ -3,11 +3,11 @@
 ## P2-16 — Gereksinim–Test İzlenebilirlik Matrisi ve Final Testleri
 
 **Görev:** Issue #35 (P2-16) · **Rol:** Test/Kalite · **Hazırlayan:** Selin Özbay  
-**Sürüm:** 1.1 (Hafta 4, 08.12.2026: PR #44 düzeltmeleri doğrulandı)
+**Sürüm:** 1.2 (Hafta 4, 08.12.2026: PR #44 düzeltmeleri doğrulandı ve kapandı; yeni arayüz sonrası regresyon)
 
 Bu belge her gereksinimin hangi testle doğrulandığını ve sonucun ne olduğunu gösterir. Satırlar [`gereksinimler.md`](gereksinimler.md) sürüm 1.1'deki kabul kriterleridir (AC). Test kimlikleri ve ayrıntıları [`test-plani.md`](test-plani.md) belgesindedir; Hafta 4'te eklenen testler Bölüm 6.14 – 6.16'dadır.
 
-**Sonuç kısaca:** 13 FR'nin 42 kabul kriterinin **42'si de geçti**. 9 NFR'nin 7'si geçti, 2'si kısmen geçti (NFR-01 ve NFR-09; ikisinin nedeni de aynı Türkçe ı/I sınırı). Testlerde bulunan son üç hata (#31 sayfa başındaki boş satır, #40 teknik raporda tekrar eden bölüm, #43 öğrenci adında rakam) PR #44 ile düzeltildi ve yeniden test edilerek doğrulandı; PR #44 birleşince kapanır. Firma şehrindeki aynı sorun (UY-67) PR #42 ile düzeltildi. Geriye yalnızca bilinen Türkçe ı/I sınırı kalıyor.
+**Sonuç kısaca:** 13 FR'nin 42 kabul kriterinin **42'si de geçti**. 9 NFR'nin 7'si geçti, 2'si kısmen geçti (NFR-01 ve NFR-09; ikisinin nedeni de aynı Türkçe ı/I sınırı). Testlerde bulunan son üç hata (#31 sayfa başındaki boş satır, #40 teknik raporda tekrar eden bölüm, #43 öğrenci adında rakam) PR #44 ile düzeltildi, yeniden test edilerek doğrulandı ve kapandı. Açık hata kaydı yok. Firma şehrindeki aynı sorun (UY-67) PR #42 ile düzeltildi. Geriye yalnızca bilinen Türkçe ı/I sınırı kalıyor.
 
 ## 1. Final test çalıştırması
 
@@ -29,6 +29,7 @@ Bu belge her gereksinimin hangi testle doğrulandığını ve sonucun ne olduğu
 | Performans (PF-01, PF-02) | 100 öğrenci, 50 staj, 30 yetkinlik, 1000 ilişki; 9 sayfa × 5 deneme | En yavaşı 0,04 sn (hedef 2 sn); 16.150 rapor kontrolü ve 108.810 filtre kombinasyonu, 0 fark |
 | Güvenli sorgu incelemesi (GV-04, yeniden) | 39 PHP dosyası (Hafta 3'te 28) | Kullanıcı girdisi hiçbir yerde SQL metnine eklenmiyor |
 | Test sonunda veri (VB-01) | Satır sayıları | Başlangıçla aynı (4/12/9/6/8/31/27) |
+| Yeni arayüz sonrası regresyon (RG-03) | PR #45 ve #49 birleştikten sonra final test seti | 35/36, sonuç değişmedi; hiçbir sayfada PHP uyarısı yok |
 
 ## 2. Fonksiyonel gereksinimler (FR) → testler
 
@@ -99,11 +100,11 @@ Bu belge her gereksinimin hangi testle doğrulandığını ve sonucun ne olduğu
 
 | Bulgu | Test | Durum |
 |---|---|---|
-| `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | UY-41 | **Düzeltildi: PR #44** (#31). Tampon kapalı sunucuda yeniden test edildi: yanıt `<!DOCTYPE` ile başlıyor, uyarı yok. |
+| `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | UY-41 | **Düzeltildi ve kapandı: PR #44** (#31). Tampon kapalı sunucuda yeniden test edildi: yanıt `<!DOCTYPE` ile başlıyor, uyarı yok. |
 | Türkçe ı/I büyük harf karşılaştırması | DB-14, UY-20, UY-51b | Bilinen sınır; ekip kararıyla issue açılmadı (`sema-v1.md` karar 3). Hafta 4'te sektör ekranında da aynı sonuç görüldü. |
-| `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış | Belge incelemesi | **Düzeltildi: PR #44** (#40). Bölüm 9 ve 9.1 birer kez kaldı, PR tablosu yerinde. |
+| `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış | Belge incelemesi | **Düzeltildi ve kapandı: PR #44** (#40). Bölüm 9 ve 9.1 birer kez kaldı, PR tablosu yerinde. |
 | Firma şehri `12345` gibi rakam ve işaretleri kabul ediyordu | UY-67 | **Düzeltildi: PR #42** (Firma ekranı Test/Kalite rolünün kodu). Dalında yeniden test edildi, geçti; `main`'e birleşince geçerli. |
-| Öğrenci ad, soyad ve bölüm alanları rakam ve işaret kabul ediyor (`12345`, `!!!`) | UY-68 | **Düzeltildi: PR #44** (#43). 12 hatalı girdi reddedildi, 14 geçerli girdi (Türkçe adlar dahil) kabul edildi; örnek verideki 9 öğrenci yeni kurala uyuyor. |
+| Öğrenci ad, soyad ve bölüm alanları rakam ve işaret kabul ediyor (`12345`, `!!!`) | UY-68 | **Düzeltildi ve kapandı: PR #44** (#43). 12 hatalı girdi reddedildi, 14 geçerli girdi (Türkçe adlar dahil) kabul edildi; örnek verideki 9 öğrenci yeni kurala uyuyor. |
 | `docs/ekran-goruntuleri/yetkinlik ekleme.png` adında boşluk var ve hiçbir belgede kullanılmıyor | Belge incelemesi | Öneri: yeniden adlandırılıp kullanım akışına bağlanması ya da silinmesi. Hata değil. |
 | `veri-guvenligi.md` "e-posta hiçbir ekranda gösterilmez" diyordu; öğrenci listesi artık e-postayı gösteriyor | GV-05 yeniden | Bu PR'da düzeltildi (`veri-guvenligi.md` sürüm 1.1). Yönetim ekranında göstermek FR-01 için gerekli; raporlarda gösterilmiyor. |
 
@@ -111,7 +112,7 @@ Bu belge her gereksinimin hangi testle doğrulandığını ve sonucun ne olduğu
 
 ## 5. Bireysel katkı özeti — Selin Özbay (Test/Kalite)
 
-Projede test ve kalite sorumlusu olarak çalıştım. Hafta 1'de test planının iskeletini ve ilk negatif test fikirlerini hazırladım (Issue #1). Hafta 2'de 28 veri tabanı kısıt testini phpMyAdmin'de tek tıkla çalışan bir betiğe (`sql/test-kisit.sql`) dönüştürüp iki SQL modunda çalıştırdım, Firma ekranlarını yazdım ve bütün ekranları test ettim (Issue #13, #16, PR #18, #23). Hafta 3'te ekibin rapor ve filtre ekranlarını, onların sorgularını kullanmadan bağımsız olarak doğruladım (324 rapor kontrolü, 19.110 filtre kombinasyonu) ve 28 PHP dosyasını güvenli sorgu açısından inceleyip veri güvenliği notunu yazdım (Issue #28, PR #32). Hafta 4'te uygulamayı sıfırdan kurup bütün ekranları yeniden test ettim, performansı hedef veri hacmiyle ölçtüm ve bu izlenebilirlik matrisini hazırladım (Issue #35). Bulduğum hataları issue olarak açtım (#15, #16, #17, #21, #22, #31, #40, #43) ve düzeltildikten sonra yeniden test ederek kapattım. Ekip arkadaşlarımın PR'larını test sonuçlarıyla birlikte inceledim.
+Projede test ve kalite sorumlusu olarak çalıştım. Hafta 1'de test planının iskeletini ve ilk negatif test fikirlerini hazırladım (Issue #1). Hafta 2'de 28 veri tabanı kısıt testini phpMyAdmin'de tek tıkla çalışan bir betiğe (`sql/test-kisit.sql`) dönüştürüp iki SQL modunda çalıştırdım, Firma ekranlarını yazdım ve bütün ekranları test ettim (Issue #13, #16, PR #18, #23). Hafta 3'te ekibin rapor ve filtre ekranlarını, onların sorgularını kullanmadan bağımsız olarak doğruladım (324 rapor kontrolü, 19.110 filtre kombinasyonu) ve 28 PHP dosyasını güvenli sorgu açısından inceleyip veri güvenliği notunu yazdım (Issue #28, PR #32). Hafta 4'te uygulamayı sıfırdan kurup bütün ekranları yeniden test ettim, performansı hedef veri hacmiyle ölçtüm ve bu izlenebilirlik matrisini hazırladım (Issue #35). Bulduğum hataları issue olarak açtım (#15, #16, #17, #21, #22, #31, #40, #43) ve düzeltildikten sonra yeniden test ederek kapattım. Ekip arkadaşlarımın PR'larını test sonuçlarıyla birlikte inceledim. Son olarak uygulamanın arayüzünü "hat haritası" fikriyle yeniden tasarladım: ortak stil dosyası, düzey hattı ve gündüz/gece görünümü (PR #45, #49); kullanıcı kılavuzu ve kullanım akışındaki ekran görüntülerini yeni arayüzle yeniden aldım.
 
 | Kanıt | Katkı |
 |---|---|
@@ -122,6 +123,8 @@ Projede test ve kalite sorumlusu olarak çalıştım. Hafta 1'de test planının
 | [PR #42](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/42) | Firma şehri doğrulaması (UY-67) |
 | [PR #44](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/44) incelemesi | #31, #40, #43 düzeltmelerinin yeniden testi |
 | Bu belge (Issue #35) | Final testleri ve izlenebilirlik matrisi |
+| [PR #45](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/45), [PR #49](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/49) | Arayüz tasarımı: hat haritası, düzey hattı, gündüz/gece, renkler |
+| [PR #46](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/46) | PR #44 düzeltmelerinin doğrulanması |
 
 ## 6. Kaynaklar
 
