@@ -116,7 +116,6 @@ Seçimlerin gerekçesi için: [docs/teknoloji-karari.md](docs/teknoloji-karari.m
 │   └── yetkinlik_raporu.php Yetkinlik talep raporu sorgusu
 ├── public/                  Tarayıcıdan erişilen sayfalar
 │   ├── index.php            Ana sayfa
-│   ├── css/stil.css         Ortak arayüz stili (hat haritası, gündüz/gece)
 │   ├── ogrenci.php, ogrenci-form.php, ogrenci-sil.php        Öğrenciler
 │   ├── yetkinlik.php, yetkinlik-form.php, yetkinlik-sil.php  Yetkinlikler
 │   ├── sektor.php, sektor-form.php, sektor-sil.php           Sektörler
@@ -238,7 +237,7 @@ Ekranlarda görülen bütün mesajların anlamı ve ne yapılması gerektiği: [
 
 ## Uygulama ekranları
 
-Uygulamada 20 ekran vardır. Hepsi soldaki menüden açılır (üç hat: Kayıtlar, Atamalar, Raporlar); her birinin amacı, kullanımı ve ekran görüntüsü [kullanıcı kılavuzunda](docs/kullanici-kilavuzu.md) ([PDF](docs/teslim/kullanici-kilavuzu.pdf)) anlatılır.
+Uygulamada 20 ekran vardır. Hepsi üst menüden açılır; her birinin amacı, kullanımı ve ekran görüntüsü [kullanıcı kılavuzunda](docs/kullanici-kilavuzu.md) ([PDF](docs/teslim/kullanici-kilavuzu.pdf)) anlatılır.
 
 | Grup | Ekranlar | Ne işe yarar? |
 |---|---|---|
@@ -293,7 +292,7 @@ Kurulumda kullanılan tek dosyalık sürüm: `sql/seed.sql` (CSV'lerle birebir a
 |---|---|---|
 | Kullanıcı kılavuzu | [docs/teslim/kullanici-kilavuzu.pdf](docs/teslim/kullanici-kilavuzu.pdf) | [kullanici-kilavuzu.md](docs/kullanici-kilavuzu.md) |
 | Teknik rapor | [docs/teslim/teknik-rapor.pdf](docs/teslim/teknik-rapor.pdf) | [teknik-rapor-icerik.md](docs/teknik-rapor-icerik.md) |
-| Sunum | [docs/teslim/Sunum.pdf](docs/teslim/Sunum.pdf) | Akış ve demo adımları: [sunum-ve-demo.md](docs/sunum-ve-demo.md) |
+| Sunum | [docs/teslim/sunum.pdf](docs/teslim/sunum.pdf) | Akış ve demo adımları: [sunum-ve-demo.md](docs/sunum-ve-demo.md) |
 
 ## Belgeler
 
