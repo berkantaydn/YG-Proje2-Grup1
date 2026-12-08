@@ -103,6 +103,18 @@ function aktif_durak(string $dosya): array
     return [$dosya, null];
 }
 
+/**
+ * Gündüz / gece teması. Sayfa çizilmeden önce çalışır ki açılışta renk sıçraması olmasın.
+ * Tercih tarayıcıda (localStorage) saklanır; hiç seçilmemişse işletim sisteminin
+ * açık/koyu ayarı kullanılır. Sunucuya hiçbir bilgi gönderilmez.
+ */
+function tema_betigi(): string
+{
+    return "<script>(function(){var t;try{t=localStorage.getItem('tema');}catch(e){}"
+         . "if(t!=='gece'&&t!=='gunduz'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'gece':'gunduz';}"
+         . "document.documentElement.dataset.tema=t;})();</script>";
+}
+
 /** Sayfanın üst kısmını (başlık, menü, varsa mesaj) yazar. */
 function sayfa_basi(string $baslik): void
 {
@@ -121,11 +133,15 @@ function sayfa_basi(string $baslik): void
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($baslik) ?> — Staj ve Sektör Yetkinlik Haritası</title>
+    <?= tema_betigi() ?>
     <link rel="stylesheet" href="css/stil.css">
 </head>
 <body class="hat-<?= e($aktifHat ?? 'yok') ?>">
 <nav class="ray" aria-label="Ana menü">
     <a class="ray-baslik<?= $aktif === 'index.php' ? ' aktif' : '' ?>" href="index.php">Staj ve Sektör Yetkinlik Haritası</a>
+    <button class="tema-dugme" type="button" aria-pressed="false" title="Gündüz ve gece görünümü arasında geçer">
+        <span class="gunduz">Gündüz</span><span class="tema-hat" aria-hidden="true"><i></i></span><span class="gece">Gece</span>
+    </button>
     <?php foreach ($hatlar as $anahtar => [$hatAdi, $duraklar]): ?>
         <div class="hat hat-<?= e($anahtar) ?>-grup">
             <p class="hat-adi"><span class="hat-no"><?= $hatSirasi[$anahtar] + 1 ?></span><?= e($hatAdi) ?></p>
@@ -143,6 +159,18 @@ function sayfa_basi(string $baslik): void
         </div>
     <?php endforeach; ?>
     <p class="ray-alt">Kurulum sorunu mu var? <a href="baglanti-testi.php">Bağlantı testi</a></p>
+    <script>
+        (function () {
+            var kok = document.documentElement, dugme = document.querySelector('.tema-dugme');
+            dugme.setAttribute('aria-pressed', kok.dataset.tema === 'gece');
+            dugme.addEventListener('click', function () {
+                var yeni = kok.dataset.tema === 'gece' ? 'gunduz' : 'gece';
+                kok.dataset.tema = yeni;
+                dugme.setAttribute('aria-pressed', yeni === 'gece');
+                try { localStorage.setItem('tema', yeni); } catch (e) {}
+            });
+        })();
+    </script>
 </nav>
 <main>
     <?php if ($aktifHat !== null): ?>

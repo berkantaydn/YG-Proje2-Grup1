@@ -30,8 +30,40 @@
 
     --hat: var(--hat-kayit);   /* sayfanın hattı; body sınıfı değiştirir */
 
+    --girdi:     #ffffff;     /* form alanlarının içi */
+    --hat-yazi:  #ffffff;     /* renkli zemin üstündeki yazı */
+    --izgara:    rgba(31, 44, 49, .045);   /* harita kâğıdının kareleri */
+    --isik:      0 0 0 transparent;        /* durak ışığı (gece) */
+
     --yazi: "Bahnschrift", "DIN Alternate", "DIN 2014", "Roboto Condensed", "Arial Narrow", sans-serif;
     --ray: 4px;                /* hat çizgisi kalınlığı */
+}
+
+/*
+ * Gece seferi: aynı harita, ışıklı bir istasyon panosuna dönüşür.
+ * Zemin koyu gece mavisi camdır, hat renkleri aydınlanır, duraklar hafifçe parlar.
+ * Tema <html data-tema="gece"> ile açılır (src/layout.php; tercih tarayıcıda saklanır).
+ */
+:root[data-tema="gece"] {
+    color-scheme: dark;
+    --zemin:   #121d26;
+    --yuzey:   #192833;
+    --murekkep:#e2eae6;
+    --soluk:   #93a6ac;
+    --cizgi:   #2c3f4c;
+
+    --hat-kayit: #4ea6dc;
+    --hat-atama: #e7b53c;
+    --hat-rapor: #d97aa6;
+
+    --iyi:   #55c98b;
+    --orta:  #e7b53c;
+    --eksik: #f07985;
+
+    --girdi:    #0f1820;
+    --hat-yazi: #0f1820;
+    --izgara:   rgba(160, 200, 220, .05);
+    --isik:     0 0 10px color-mix(in srgb, var(--c, var(--hat)) 55%, transparent);
 }
 
 body.hat-kayit { --hat: var(--hat-kayit); }
@@ -49,8 +81,15 @@ body {
     font-size: 1rem;
     line-height: 1.5;
     color: var(--murekkep);
-    background: var(--zemin);
+    background-color: var(--zemin);
+    /* harita ızgarası: gündüz kâğıdın kareleri, gece panonun çizgileri */
+    background-image:
+        linear-gradient(var(--izgara) 1px, transparent 1px),
+        linear-gradient(90deg, var(--izgara) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-attachment: fixed;
     font-variant-numeric: tabular-nums;
+    transition: background-color .4s ease, color .4s ease;
     display: grid;
     grid-template-columns: 17rem minmax(0, 1fr);
     min-height: 100vh;
@@ -127,7 +166,7 @@ code {
     height: 1.5rem;
     border-radius: 3px;
     background: var(--c);
-    color: #fff;
+    color: var(--hat-yazi);
     font-size: .8125rem;
 }
 
@@ -189,7 +228,7 @@ code {
     margin-left: -3px;
     margin-right: -3px;
     background: var(--c);
-    box-shadow: 0 0 0 3px var(--yuzey), 0 0 0 4px var(--c);
+    box-shadow: 0 0 0 3px var(--yuzey), 0 0 0 4px var(--c), var(--isik);
 }
 
 .hat li .hazirlaniyor { color: var(--soluk); cursor: default; }
@@ -203,6 +242,56 @@ code {
     color: var(--soluk);
 }
 .ray-alt a { color: var(--soluk); }
+
+/* tema düğmesi: iki duraklı küçük bir hat; nokta Gündüz ile Gece arasında gider */
+.tema-dugme {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    width: 100%;
+    margin: 0 0 1.5rem;
+    padding: .4rem 0;
+    font: inherit;
+    font-size: .875rem;
+    color: var(--soluk);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+.tema-dugme .tema-hat {
+    position: relative;
+    flex: none;
+    width: 3.25rem;
+    height: 14px;
+}
+.tema-dugme .tema-hat::before {          /* hat */
+    content: "";
+    position: absolute;
+    left: 5px; right: 5px; top: 5px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--cizgi);
+}
+.tema-dugme .tema-hat i {                /* giden nokta: tren */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--murekkep);
+    box-shadow: 0 0 0 3px var(--yuzey);
+    transition: left .45s cubic-bezier(.6, 0, .2, 1), background-color .45s ease, box-shadow .45s ease;
+}
+:root[data-tema="gece"] .tema-dugme .tema-hat i {
+    left: calc(100% - 14px);
+    background: var(--hat-atama);
+    box-shadow: 0 0 0 3px var(--yuzey), 0 0 10px color-mix(in srgb, var(--hat-atama) 70%, transparent);
+}
+.tema-dugme .gunduz { color: var(--murekkep); font-weight: 600; }
+:root[data-tema="gece"] .tema-dugme .gunduz { color: var(--soluk); font-weight: 400; }
+:root[data-tema="gece"] .tema-dugme .gece { color: var(--murekkep); font-weight: 600; }
+.tema-dugme:hover .tema-hat::before { background: var(--soluk); }
 
 /* ------------------------------------------------------------------ */
 /* İçerik                                                              */
@@ -302,12 +391,12 @@ p { max-width: 70ch; margin: 0 0 1rem; }
     border-radius: 3px;
     border: 2px solid var(--murekkep);
     background: var(--murekkep);
-    color: #fff;
+    color: var(--zemin);
     text-decoration: none;
     cursor: pointer;
     white-space: nowrap;
 }
-.dugme:hover { background: var(--hat); border-color: var(--hat); color: #fff; }
+.dugme:hover { background: var(--hat); border-color: var(--hat); color: var(--hat-yazi); }
 
 .dugme.ikincil {
     background: transparent;
@@ -321,7 +410,7 @@ p { max-width: 70ch; margin: 0 0 1rem; }
     color: var(--eksik);
     border-color: color-mix(in srgb, var(--eksik) 45%, transparent);
 }
-.dugme.tehlike:hover { background: var(--eksik); border-color: var(--eksik); color: #fff; }
+.dugme.tehlike:hover { background: var(--eksik); border-color: var(--eksik); color: var(--hat-yazi); }
 
 td .dugme { padding: .3rem .65rem; font-size: .875rem; }
 form.satir { display: inline-flex; gap: .4rem; align-items: center; margin: 0; }
@@ -343,7 +432,7 @@ input[type=text], input[type=date], input[type=email], input[type=number], selec
     max-width: 30rem;
     padding: .45rem .625rem;
     color: var(--murekkep);
-    background: #fff;
+    background: var(--girdi);
     border: 1px solid var(--cizgi);
     border-bottom: 2px solid var(--murekkep);
     border-radius: 0;
@@ -597,7 +686,7 @@ td.talep { width: 45%; }
     height: 1.75rem;
     border-radius: 3px;
     background: var(--c);
-    color: #fff;
+    color: var(--hat-yazi);
     font-size: 1rem;
     font-stretch: 100%;
 }
@@ -653,6 +742,10 @@ td.talep { width: 45%; }
     border: 5px solid var(--c);
 }
 .ag-duraklar a:hover::before { background: var(--c); }
+:root[data-tema="gece"] .ag-duraklar a::before,
+:root[data-tema="gece"] .ag-duraklar li::after { box-shadow: var(--isik); }
+:root[data-tema="gece"] .hat ol::before { box-shadow: var(--isik); }
+:root[data-tema="gece"] .dh i.dolu { box-shadow: 0 0 6px color-mix(in srgb, var(--dc) 60%, transparent); }
 .ag-duraklar .durak-adi {
     display: block;
     font-weight: 600;
@@ -737,9 +830,10 @@ body.tek-sutun main { margin: 0 auto; max-width: 42rem; }
 
 @media (prefers-reduced-motion: reduce) {
     .ag-duraklar li::after { animation: none; }
+    body, .tema-dugme .tema-hat i { transition: none; }
 }
 
 @media print {
-    body { display: block; background: #fff; }
+    body { display: block; background: #fff; color: #000; }
     .ray, .filtre, .filtre-form, form.satir, .dugme { display: none !important; }
 }

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../src/db.php';
+require_once __DIR__ . '/../src/layout.php';   // tema_betigi()
 
 $basarili = false;
 $mesaj = '';
@@ -22,6 +23,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bağlantı Testi</title>
+    <?= tema_betigi() ?>
     <link rel="stylesheet" href="css/stil.css">
 </head>
 <body class="tek-sutun hat-yok">
