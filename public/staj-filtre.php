@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Staj filtreleme ekranı — P2-11 (Issue #27).

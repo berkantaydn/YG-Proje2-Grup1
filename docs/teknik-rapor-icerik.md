@@ -431,42 +431,6 @@ matrisi P2-16 kapsamında ayrıca değerlendirilecektir.
 
 ## 9. Bireysel Katkı Özeti
 
-## 9. Bireysel Katkı Özeti
-
-Projenin analist rolünde kullanıcı ihtiyaçlarının belirlenmesi,
-gereksinimlerin tanımlanması ve teknik dokümantasyon
-çalışmalarında görev aldım.
-
-Birinci hafta P2-01, P2-02 ve P2-03 (Issue #2) kapsamında
-kullanıcı senaryolarını, gereksinimleri, kabul kriterlerini
-ve veri sözlüğünü hazırladım.
-
-İkinci hafta P2-07 kapsamında veritabanı şemasını
-1NF, 2NF ve 3NF kurallarına göre değerlendirdim.
-
-P2-08 ve P2-09 kapsamında sentetik başlangıç verilerinin
-hazırlanması, seed.sql dosyası ve Yetkinlik CRUD
-işlemleri üzerinde çalıştım.
-
-DB-23 hata düzeltmesi kapsamında 1264 hata kodu
-desteğinin eklenmesine katkı sağladım.
-
-Üçüncü hafta P2-11 (Issue #27) kapsamında JOIN sorguları,
-staj filtreleme ve yetkinlik talep raporu üzerinde
-çalıştım.
-
-Filtreleme testlerinin sonuçlarını ve ilgili güvenlik
-kurallarını sorgu-ornekleri.md dosyasında belgeledim.
-
-Dördüncü hafta P2-18a (Issue #34) kapsamında analiz,
-veri modeli, normalizasyon, sorgu örnekleri ve tasarım
-kararlarını teknik rapor içeriğinde bir araya getirdim.
-
-### 9.1. Bireysel katkı kanıtları
-
-
-## 9. Bireysel Katkı Özeti
-
 Projenin analist rolünde kullanıcı ihtiyaçlarının belirlenmesi,
 gereksinimlerin tanımlanması ve teknik dokümantasyon
 çalışmalarında görev aldım.

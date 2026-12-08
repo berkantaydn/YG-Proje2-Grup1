@@ -84,7 +84,6 @@ Ayrıntılar: [`test-plani.md`](test-plani.md) Bölüm 6.6, 6.11, 6.12, 6.14, 6.
 - **`baglanti-testi.php` teknik bilgi gösterir** (sunucu sürümü, tablo adları, bağlantı hatası). Kurulum için bilinçli olarak böyle; uygulama dışarıya açılırsa bu sayfa kaldırılmalıdır.
 - **XAMPP'ın `root` kullanıcısı şifresizdir.** Yalnızca yerel geliştirme içindir; `.env` ile başka kullanıcı ve şifre verilebilir.
 - **Türkçe ı/I karşılaştırması** (`utf8mb4_unicode_ci`): "YAZILIM" ve "Yazılım" farklı sayılır (DB-14, UY-20, UY-51b). Güvenlik değil, veri tutarlılığı sınırıdır; `docs/sema-v1.md` karar 3.
-- **#31:** `staj-filtre.php` başındaki boş satır, çıktı tamponu kapalı sunucularda oturum ve karakter seti başlığını bozar.
 
 ## 6. Kaynaklar
 
