@@ -3,7 +3,7 @@
 ## P2-10 — Kullanım Akışı
 
 **Görev:** Issue #14, Issue #29 · **Rol:** Dokümantasyon/Sunum · **Hazırlayan:** Çağrı Aydemir
-**Sürüm:** 1.2 — Hafta 4, teslim sürümü
+**Sürüm:** 1.3 — Hafta 4, teslim sürümü
 
 ## 1. Amaç ve ön koşul
 
@@ -27,13 +27,13 @@ http://localhost/YG-Proje2-Grup1/public/
 
 Tarayıcıda uygulamanın adresini açın.
 
-Ana sayfada projenin kısa açıklaması ve beş bölüm görünür: Öğrenciler, Yetkinlikler, Sektörler, Firmalar ve Stajlar. Her kartta o bölümdeki kayıt sayısı ve bölüme giden bir düğme vardır. Üst menüde bu beş bölümün yanında eşleştirme ve rapor ekranları da yer alır.
+Ana sayfada projenin kısa açıklaması ve üç hat görünür: **Kayıtlar** (Öğrenciler, Yetkinlikler, Sektörler, Firmalar, Stajlar; her durağın altında kayıt sayısı), **Atamalar** ve **Raporlar**. Soldaki menüde aynı üç hat yer alır; bir durağa tıklamak o ekranı açar.
 
 ![Ana sayfa](ekran-goruntuleri/akis-01-ana-sayfa.png)
 
 ### Adım 2 — Staj listesine geçin
 
-Üst menüden veya Stajlar kartındaki **Stajlar sayfasına git** düğmesinden staj listesini açın.
+Menüden ya da ana sayfadaki **Stajlar** durağından staj listesini açın.
 
 Listede her stajın başlığı, firması, alanı, tarih aralığı ve durumu görünür. Deniz, **Alan** sütununda `backend` yazan ve **Durum** sütununda **Açık** olan stajlara bakar:
 
@@ -67,7 +67,7 @@ Deniz şimdi bu beklentileri kendi yetkinlikleriyle karşılaştırmak ister. Bu
 
 ### Adım 5 — Öğrenci listesinden eşleştirmeyi başlatın
 
-Üst menüden **Öğrenciler** sayfasını açın.
+Menüden **Öğrenciler** sayfasını açın.
 
 Listede her öğrencinin numarası, adı soyadı, e-postası, bölümü, sınıfı ve kaç yetkinlik kaydı olduğu görünür. **Deniz Örnek (S0001)** satırındaki **Eşleştir** düğmesine basın.
 
@@ -77,7 +77,7 @@ Listede her öğrencinin numarası, adı soyadı, e-postası, bölümü, sınıf
 
 **Öğrenci – staj eşleştirme** ekranı açılır; **Öğrenci** listesinde Deniz Örnek seçili gelir. **Staj** listesinden **Backend Stajyeri**'ni seçin ve **Karşılaştır**'a basın.
 
-> Ekrana üst menüdeki **Öğrenci–staj eşleştirme** bağlantısından da gelinebilir; o zaman öğrenci de listeden seçilir.
+> Ekrana menüdeki **Öğrenci–staj eşleştirme** bağlantısından da gelinebilir; o zaman öğrenci de listeden seçilir.
 
 Ekranın üstünde özet görünür: **Karşılanan 1 · Yetersiz 1 · Bulunmayan 1**. Altındaki tabloda her beklenti için stajın istediği düzey, Deniz'in düzeyi ve durum yazar:
 
@@ -134,7 +134,7 @@ Stajlar listesine dönülür. Üstte yeşil kutuda **Staj eklendi.** yazar ve ye
 
 ### Adım 1 — Sektör listesinden karşılaştırmayı başlatın
 
-Üst menüden **Sektörler** sayfasını açın.
+Menüden **Sektörler** sayfasını açın.
 
 Listede her sektörün adı, açıklaması ve kaç firması olduğu görünür. **Yazılım** satırındaki **Karşılaştır** düğmesine basın.
 
@@ -220,3 +220,4 @@ Yeni bir öğrencinin eklenmesinden boşluk raporuna kadar bütün döngünün c
 | 1.0 | İlk sürüm: öğrenci senaryosu (ana sayfa → staj listesi → staj detayı → beklenen yetkinlikler) ve firma temsilcisi senaryosu (staj ekleme, form hataları). |
 | 1.1 | Senaryo A, öğrenci listesinden başlayan **öğrenci–staj eşleştirme** adımlarıyla tamamlandı (elle karşılaştırma kaldırıldı). Senaryo C (öğrenci–sektör karşılaştırma) ve Senaryo D (yeni öğrenci, tekrar eden numara/e-posta) eklendi. Ana sayfa görüntüsü Hafta 3 menüsüyle yenilendi. |
 | 1.2 | Hafta 4: "Henüz kapsanmayan adımlar" bölümü "Diğer ekranlar" olarak güncellendi; yetkinlik atama, boşluk raporu, filtre ve talep raporu kılavuza ve demo akışına bağlandı. |
+| 1.3 | Ana sayfa ve menü anlatımı yeni arayüze (hat haritası, PR #45) göre güncellendi. Bu belgedeki ekran görüntüleri Hafta 2–3 arayüzündendir; güncel ekranlar için [kullanıcı kılavuzu](kullanici-kilavuzu.md). |

@@ -237,7 +237,7 @@ Ekranlarda görülen bütün mesajların anlamı ve ne yapılması gerektiği: [
 
 ## Uygulama ekranları
 
-Uygulamada 20 ekran vardır. Hepsi üst menüden açılır; her birinin amacı, kullanımı ve ekran görüntüsü [kullanıcı kılavuzunda](docs/kullanici-kilavuzu.md) ([PDF](docs/teslim/kullanici-kilavuzu.pdf)) anlatılır.
+Uygulamada 20 ekran vardır. Hepsi soldaki menüden (telefonda üstte) açılır; her birinin amacı, kullanımı ve ekran görüntüsü [kullanıcı kılavuzunda](docs/kullanici-kilavuzu.md) ([PDF](docs/teslim/kullanici-kilavuzu.pdf)) anlatılır.
 
 | Grup | Ekranlar | Ne işe yarar? |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 **Proje:** Yazılım Geliştirme — Proje 2 · Grup 1  
 **Görev:** P2-18 (Issue #36) · **Hazırlayan:** Çağrı Aydemir (Dokümantasyon/Sunum)  
-**Sürüm:** 1.0 — Hafta 4, uygulamanın teslim sürümü
+**Sürüm:** 1.1 — Hafta 4, uygulamanın teslim sürümü (hat haritası arayüzü)
 
 ---
 
@@ -38,13 +38,21 @@ http://localhost/YG-Proje2-Grup1/public/
 
 ### 3.2. Ana sayfa
 
-Uygulamanın giriş sayfasıdır. Projenin kısa açıklaması ve beş temel bölüm (Öğrenciler, Yetkinlikler, Sektörler, Firmalar, Stajlar) kartlar hâlinde görünür. Her kartta o bölümdeki **kayıt sayısı** ve bölüme giden bir düğme vardır.
+Uygulamanın giriş sayfasıdır. Uygulama bir toplu taşıma ağı gibi üç **hat** olarak çizilir; kullanım sırası da budur:
+
+1. **Kayıtlar** (mavi): Öğrenciler, Yetkinlikler, Sektörler, Firmalar, Stajlar. Her durağın altında o bölümdeki **kayıt sayısı** yazar.
+2. **Atamalar** (hardal): Staj beklentileri ve Öğrenci yetkinlikleri.
+3. **Raporlar** (mor): Eşleştirme, Sektör karşılaştırma, Boşluk raporu, Staj filtre, Talep raporu.
+
+Bir durağa tıklamak o ekranı açar.
 
 ![Ana sayfa](ekran-goruntuleri/kilavuz/k01-ana-sayfa.png)
 
-### 3.3. Üst menü
+### 3.3. Menü ve görünüm
 
-Her sayfanın üstünde aynı menü vardır; bulunduğunuz sayfanın adı altı çizili görünür.
+Her sayfanın solunda aynı menü vardır: üç hat dikey çizilir, bulunduğunuz sayfa **büyük ve dolu bir durak** olarak görünür. Her sayfa kendi hattının rengini alır. Telefonda menü sayfanın üstüne geçer.
+
+Menünün üstündeki **Gündüz / Gece** düğmesi açık ve koyu görünüm arasında geçiş yapar. Seçiminiz tarayıcıda hatırlanır; ilk açılışta işletim sisteminizin açık/koyu ayarı kullanılır. Menünün altındaki **Bağlantı testi** bağlantısı kurulum sorunlarında kullanılır (bkz. 6).
 
 | Menü | Ne işe yarar? | Bölüm |
 |---|---|---|
@@ -66,8 +74,8 @@ Her sayfanın üstünde aynı menü vardır; bulunduğunuz sayfanın adı altı 
 
 | Görünüm | Anlamı |
 |---|---|
-| **Yeşil kutu** (sayfanın üstünde) | İşlem başarılı: "Öğrenci eklendi.", "Sektör silindi." gibi. Sayfa yenilenince kaybolur. |
-| **Kırmızı kutu** | İşlem yapılmadı. Neden yapılmadığı ve ne yapmanız gerektiği yazar. Formdaysanız girdiğiniz bilgiler silinmez; yalnızca hatalı alanı düzeltin. |
+| **Yeşil kenarlı kutu** (sayfanın üstünde) | İşlem başarılı: "Öğrenci eklendi.", "Sektör silindi." gibi. Sayfa yenilenince kaybolur. |
+| **Kırmızı kenarlı kutu** | İşlem yapılmadı. Neden yapılmadığı ve ne yapmanız gerektiği yazar. Formdaysanız girdiğiniz bilgiler silinmez; yalnızca hatalı alanı düzeltin. |
 | **Onay penceresi** (Tamam / İptal) | Silme düğmesine bastığınızda, kayıt silinmeden önce çıkar. Emin değilseniz **İptal**'e basın. |
 
 Bütün mesajların listesi: [Hata mesajları](hata-mesajlari.md).
@@ -93,6 +101,7 @@ Bu ekranların hepsi aynı düzende çalışır:
 
 **Öğrenci formu.** Numara, ad, soyad ve e-posta zorunludur; bölüm ve sınıf isteğe bağlıdır.
 
+- **Ad** ve **soyad** harfle başlamalı; yalnızca harf, boşluk, tire, kesme işareti ve nokta içerebilir (ör. Ayşe Nur, Öztürk-Kaya, O'Brien). **Bölüm** rakam içeremez; harflerin yanında `- . ' & / ( ) ,` işaretleri kullanılabilir (ör. Elektrik-Elektronik Mühendisliği (İngilizce)).
 - **Numara** ve **e-posta** başka bir öğrencide kayıtlıysa kayıt yapılmaz. Büyük/küçük harf farkı aynı sayılır ("s0001" = "S0001").
 - **Sınıf** 1 ile 6 arasında bir tam sayı olmalıdır ya da boş bırakılır.
 - Formun üstündeki not hatırlatır: yalnızca **sentetik** (kurgusal) veri girin; gerçek bir kişinin bilgilerini girmeyin.
@@ -153,7 +162,7 @@ Firmaların açtığı staj pozisyonları: başlık, firma, alan, tarih aralığ
 
 ![Staj formu](ekran-goruntuleri/kilavuz/k12-staj-formu.png)
 
-**Staj detayı.** Stajın firmasını, firmanın sektörünü ve şehrini, tarihleri, durumu ve **beklenen yetkinlikleri** (en yüksek düzeyden başlayarak) tek sayfada gösterir. **Beklentileri düzenle** düğmesi 4.7'deki ekranı açar.
+**Staj detayı.** Stajın firmasını, firmanın sektörünü ve şehrini, tarihleri, durumu ve **beklenen yetkinlikleri** (en yüksek düzeyden başlayarak, her biri beş duraklı küçük bir düzey hattıyla) tek sayfada gösterir. **Beklentileri düzenle** düğmesi 4.7'deki ekranı açar.
 
 ![Staj detayı](ekran-goruntuleri/kilavuz/k13-staj-detay.png)
 
@@ -187,7 +196,8 @@ Bir öğrencinin yetkinliklerini seçilen stajın beklentileriyle karşılaştı
 
 1. **Öğrenci** ve **Staj** listelerinden seçim yapın ve **Karşılaştır**'a basın. (Öğrenciler sayfasındaki **Eşleştir** düğmesiyle gelirseniz öğrenci seçili gelir.)
 2. Üstteki özet kutuları kaç beklentinin **karşılandığını**, kaçının **yetersiz** kaldığını ve kaçının öğrencide **bulunmadığını** gösterir.
-3. Tabloda her beklenti için stajın istediği düzey, öğrencinin düzeyi ve sonuç yazar.
+3. Tabloda her beklenti için stajın istediği düzey, öğrencinin düzeyi ve sonuç yazar. **Düzey hattı** sütunu aynı bilgiyi çizer: dolu duraklar öğrencinin düzeyini, halkalı durak stajın beklediği düzeyi gösterir; aradaki eksik duraklar renkli halkadır.
+4. Sonuç işaretleri renk görmeden de ayırt edilir: **Karşılanan** dolu durak, **Yetersiz** yarım dolu, **Bulunmayan** boş halka.
 
 Örnekte Deniz, Backend Stajyeri için PHP'de yeterli; SQL'i 2'den 4'e çıkarmalı ve Docker öğrenmelidir.
 
@@ -223,7 +233,7 @@ Yetkinlikleri, onları isteyen **staj sayısına** göre çoktan aza sıralar; e
 
 ## 6. Kurulum kontrolü: bağlantı testi
 
-Sayfalarda "Veritabanı işlemi tamamlanamadı" mesajı çıkıyorsa ana sayfanın altındaki **veritabanı bağlantı testi** bağlantısını açın. Kurulum doğruysa yeşil kutuda "Veritabanı bağlantısı başarılı." yazar ve 7 tablo listelenir. Kırmızı kutu çıkarsa içindeki metni README'deki [Sık karşılaşılan hatalar](../README.md#sık-karşılaşılan-hatalar) tablosunda arayın.
+Sayfalarda "Veritabanı işlemi tamamlanamadı" mesajı çıkıyorsa ana sayfanın altındaki **veritabanı bağlantı testi** bağlantısını açın. Kurulum doğruysa yeşil kenarlı kutuda "Veritabanı bağlantısı başarılı." yazar ve 7 tablo listelenir. Kırmızı kutu çıkarsa içindeki metni README'deki [Sık karşılaşılan hatalar](../README.md#sık-karşılaşılan-hatalar) tablosunda arayın.
 
 ![Bağlantı testi](ekran-goruntuleri/kilavuz/k20-baglanti-testi.png)
 
@@ -232,3 +242,4 @@ Sayfalarda "Veritabanı işlemi tamamlanamadı" mesajı çıkıyorsa ana sayfan�
 | Sürüm | Değişiklik |
 |---|---|
 | 1.0 | İlk sürüm: teslim sürümündeki 20 ekranın amacı, kullanımı ve kuralları; ekran görüntüleriyle. |
+| 1.1 | Yeni arayüze (hat haritası, gündüz/gece; PR #45) göre ana sayfa, menü, mesaj kutuları, düzey hattı ve 20 ekran görüntüsü güncellendi. Öğrenci ad, soyad ve bölüm kuralı eklendi (PR #44, #43). |
