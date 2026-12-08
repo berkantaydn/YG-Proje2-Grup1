@@ -3,7 +3,7 @@
 ## P2-10 — Hata Mesajları
 
 **Görev:** Issue #14 · **Rol:** Dokümantasyon/Sunum · **Hazırlayan:** Çağrı Aydemir
-**Sürüm:** 1.1 — Hafta 3: bütün CRUD ekranları (staj, firma, sektör, öğrenci, yetkinlik), eşleştirme ve rapor ekranları
+**Sürüm:** 1.2 — Hafta 3: bütün CRUD ekranları (staj, firma, sektör, öğrenci, yetkinlik), yetkinlik atama, eşleştirme, filtre ve rapor ekranları
 
 ## 1. Amaç
 
@@ -20,7 +20,7 @@ Yeni bir ekran veya mesaj eklendiğinde bu belge de güncellenmelidir.
 | Onay penceresi | Tarayıcının açılır penceresi (Tamam / İptal) | Silme düğmesine basıldığında, kayıt silinmeden önce. |
 | Bilgi | Düz metin | Liste boşsa veya bir bölüm henüz hazır değilse. |
 
-**Güvenlik notu:** Veritabanının teknik hata metni (tablo adı, SQL ayrıntısı) kullanıcıya gösterilmez. `src/hata.php` teknik ayrıntıyı sunucu günlüğüne yazar (XAMPP: `C:\xampp\apache\logs\error.log`), kullanıcıya ise aşağıdaki anlaşılır mesajı verir. Tek istisna, kurulum aracı olan bağlantı testi sayfasıdır (Bölüm 10).
+**Güvenlik notu:** Veritabanının teknik hata metni (tablo adı, SQL ayrıntısı) kullanıcıya gösterilmez. `src/hata.php` teknik ayrıntıyı sunucu günlüğüne yazar (XAMPP: `C:\xampp\apache\logs\error.log`), kullanıcıya ise aşağıdaki anlaşılır mesajı verir. Tek istisna, kurulum aracı olan bağlantı testi sayfasıdır (Bölüm 11).
 
 ## 3. Veritabanı hata mesajları (`src/hata.php`)
 
@@ -34,7 +34,7 @@ Bu mesajlar bütün ekranlarda ortaktır. Uygulamanın kendi denetimleri (Bölü
 | 1048 / 1364 | Zorunlu bir alan boş bırakılamaz. | `*` işaretli zorunlu bir alan boş gönderildi. | `*` işaretli bütün alanları doldurun. |
 | 1406 | Girilen değer alan için çok uzun. | Bir metin, alanın izin verdiği uzunluğu aştı. | Metni kısaltın. Sınırlar Bölüm 4'teki tabloda ve [veri sözlüğünde](veri-sozlugu.md) yazılıdır. |
 | 1264 / 3819 / 4025 | Girilen değer izin verilen aralığın dışında. | Bir kısıt kuralı bozuldu: düzey 1–5 dışında, sınıf 1–6 dışında, durum açık/kapalı dışında ya da bitiş tarihi başlangıçtan önce (3819 MySQL'in, 4025 MariaDB'nin CHECK kodudur). 1264 ise sayının sütun tipinin sınırını aşmasıdır (ör. sınıfa 300 ya da eksi bir sayı yazılması). Formlar bu değerleri veritabanına gitmeden yakalar. | Değeri izin verilen aralıkta girin. |
-| Diğer | Veritabanı işlemi tamamlanamadı. Bilgileri kontrol edip tekrar deneyin. | Yukarıdakilerin dışındaki her durum. En sık nedeni **veritabanına hiç bağlanılamamasıdır**: MySQL çalışmıyor, şema içe aktarılmamış ya da `.env` bilgileri yanlış. | Önce sayfayı yenileyin. Hata sürerse ana sayfadaki **bağlantı testi** sayfasını açın (Bölüm 10) ve README'deki [Sık karşılaşılan hatalar](../README.md#sık-karşılaşılan-hatalar) bölümüne bakın. |
+| Diğer | Veritabanı işlemi tamamlanamadı. Bilgileri kontrol edip tekrar deneyin. | Yukarıdakilerin dışındaki her durum. En sık nedeni **veritabanına hiç bağlanılamamasıdır**: MySQL çalışmıyor, şema içe aktarılmamış ya da `.env` bilgileri yanlış. | Önce sayfayı yenileyin. Hata sürerse ana sayfadaki **bağlantı testi** sayfasını açın (Bölüm 11) ve README'deki [Sık karşılaşılan hatalar](../README.md#sık-karşılaşılan-hatalar) bölümüne bakın. |
 
 ## 4. Staj ekranları
 
@@ -91,7 +91,6 @@ Firma ekranları Selin Özbay'ın PR #18'iyle (Issue #13) eklenmiştir. Kaynak: 
 | Firma adı en fazla 150 karakter olabilir. | Ad 150 karakteri aştı. | Adı kısaltın. |
 | Sektör seçmelisiniz. | Sektör seçilmedi. | Listeden bir sektör seçin. |
 | Şehir en fazla 80 karakter olabilir. | Şehir 80 karakteri aştı. | Şehir adını kısaltın. |
-| Şehir yalnızca harflerden oluşmalıdır (boşluk, nokta, kesme işareti ve tire kullanılabilir). | Şehir alanına rakam veya başka işaret yazıldı (ör. `12345`, `06 Ankara`). | Şehir adını harflerle yazın (ör. İstanbul, Afyon-Karahisar). |
 | Web sitesi en fazla 200 karakter olabilir. | Adres 200 karakteri aştı. | Daha kısa bir adres girin. |
 | Web sitesi http:// veya https:// ile başlayan geçerli bir adres olmalıdır. | Adres `http://` veya `https://` ile başlamıyor ya da geçersiz. | Adresi `https://` ile başlayacak şekilde yazın. |
 | Firma eklemek için önce bir sektör eklemelisiniz. *(Sektörler sayfasına git)* | Veritabanında hiç sektör yok. | Önce bir sektör ekleyin. |
@@ -184,27 +183,9 @@ Kaynak: `src/eslestirme.php`, `public/eslestirme.php`, `public/sektor-karsilasti
 | Staj filtreleme | Geçersiz alan. | Adresteki alan değeri listede olmayan bir değer (ör. `' OR 1=1`). | Alanı listeden seçin. |
 | Staj filtreleme, talep raporu | Sonuç bulunamadı. | Seçilen filtrelere uyan staj ya da raporda gösterilecek yetkinlik yok (ör. Yazılım sektörü + oyun alanı). Hata değil, bilgidir. | Filtrelerin bir kısmını kaldırın. |
 
-## 10. Ana sayfa, menü ve bağlantı testi
+## 10. Yetkinlik atama ekranları (FR-02, FR-08)
 
-| Ekran | Mesaj | Hangi durumda çıkar? | Kullanıcı ne yapmalı? |
-|---|---|---|---|
-| Ana sayfa | Veritabanı işlemi tamamlanamadı... Kurulumu kontrol etmek için bağlantı testi sayfasını açın. | Kayıt sayıları okunamadı; genellikle veritabanına bağlanılamıyor. | Bağlantıya tıklayıp bağlantı testini açın. |
-| Ana sayfa | Bu bölüm hazırlanıyor. | Bölümün sayfası henüz yazılmamış. Hata değil, bilgidir. Hafta 3 itibarıyla beş bölümün de sayfası olduğundan görünmez. | — |
-| Üst menü | *(hazırlanıyor)* etiketi | Menüdeki bir sayfa henüz yok. Hafta 3 itibarıyla görünmez. | — |
-| Bağlantı testi | Bağlantı hatası: *(teknik metin)* | Veritabanına bağlanılamadı. Bu sayfa kurulum aracı olduğu için teknik metni gösterir. | Metne göre README'deki [Sık karşılaşılan hatalar](../README.md#sık-karşılaşılan-hatalar) tablosuna bakın. |
-| Bağlantı testi | Henüz tablo yok. `sql/schema.sql` dosyasını phpMyAdmin'den içe aktarın. | Bağlantı var ama şema kurulmamış. | README'deki kurulum adımı 4'ü uygulayın. |
-
-## 11. Sürüm geçmişi
-
-
-| Sürüm | Değişiklik |
-|---|---|
-| 1.0 | İlk sürüm: ortak veritabanı mesajları, staj ekranları, staj detay, firma ekranları, ana sayfa ve bağlantı testi. |
-
-| 1.1 | Sektör ve öğrenci ekranları (#29), yetkinlik ekranları (#12), eşleştirme ve rapor ekranları (#25), staj filtreleme ve talep raporu (P2-11) eklendi. 1264 hata kodu (DB-23) eklendi. Ana sayfa ve menü bölümü güncellendi. |
-
-
-## 12. Yetkinlik atama ekranları (FR-02, FR-08)
+Kaynak: `src/yetkinlik_atama.php` (Issue #33, Berkant Aydın).
 
 Ekranlar: `public/staj-yetkinlik.php` (stajın beklediği yetkinlikler) ve `public/ogrenci-yetkinlik.php` (öğrencinin yetkinlikleri). Bunlar projedeki çoktan çoğa ilişkilerin (staj_yetkinlik, ogrenci_yetkinlik) uygulama içinden yönetildiği yerlerdir.
 
@@ -220,3 +201,21 @@ Ekranlar: `public/staj-yetkinlik.php` (stajın beklediği yetkinlikler) ve `publ
 
 Değişiklikler yalnızca POST ile yapılır, işlemden sonra sayfa yeniden açılır (PRG). Testler: 64 otomatik kontrol, AC-02.1–02.4 ve AC-08.1–08.4 dahil.
 
+## 11. Ana sayfa, menü ve bağlantı testi
+
+| Ekran | Mesaj | Hangi durumda çıkar? | Kullanıcı ne yapmalı? |
+|---|---|---|---|
+| Ana sayfa | Veritabanı işlemi tamamlanamadı... Kurulumu kontrol etmek için bağlantı testi sayfasını açın. | Kayıt sayıları okunamadı; genellikle veritabanına bağlanılamıyor. | Bağlantıya tıklayıp bağlantı testini açın. |
+| Ana sayfa | Bu bölüm hazırlanıyor. | Bölümün sayfası henüz yazılmamış. Hata değil, bilgidir. Hafta 3 itibarıyla beş bölümün de sayfası olduğundan görünmez. | — |
+| Üst menü | *(hazırlanıyor)* etiketi | Menüdeki bir sayfa henüz yok. Hafta 3 itibarıyla görünmez. | — |
+| Bağlantı testi | Bağlantı hatası: *(teknik metin)* | Veritabanına bağlanılamadı. Bu sayfa kurulum aracı olduğu için teknik metni gösterir. | Metne göre README'deki [Sık karşılaşılan hatalar](../README.md#sık-karşılaşılan-hatalar) tablosuna bakın. |
+| Bağlantı testi | Henüz tablo yok. `sql/schema.sql` dosyasını phpMyAdmin'den içe aktarın. | Bağlantı var ama şema kurulmamış. | README'deki kurulum adımı 4'ü uygulayın. |
+
+## 12. Sürüm geçmişi
+
+
+| Sürüm | Değişiklik |
+|---|---|
+| 1.0 | İlk sürüm: ortak veritabanı mesajları, staj ekranları, staj detay, firma ekranları, ana sayfa ve bağlantı testi. |
+| 1.1 | Sektör ve öğrenci ekranları (#29), yetkinlik ekranları (#12), eşleştirme ve rapor ekranları (#25), staj filtreleme ve talep raporu (P2-11) eklendi. 1264 hata kodu (DB-23) eklendi. Ana sayfa ve menü bölümü güncellendi. |
+| 1.2 | Yetkinlik atama ekranları (#33, Berkant Aydın) Bölüm 10 olarak eklendi; PR #29 ile birleştirme sırasında bölümler yeniden numaralandı. |

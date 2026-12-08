@@ -3,7 +3,7 @@
 ## P2-10 — Kullanım Akışı
 
 **Görev:** Issue #14, Issue #29 · **Rol:** Dokümantasyon/Sunum · **Hazırlayan:** Çağrı Aydemir
-**Sürüm:** 1.1 — Hafta 3 ekranları (öğrenci, sektör, öğrenci–staj eşleştirme, sektör karşılaştırma)
+**Sürüm:** 1.2 — Hafta 4, teslim sürümü
 
 ## 1. Amaç ve ön koşul
 
@@ -200,16 +200,18 @@ Numarayı `S0010`, e-postayı `ece.ornekoglu@example.com`, bölümü `Yazılım 
 
 **Sonuç:** Öğrenci kaydedilir. Aynı numara veya e-postayla ikinci kayıt açılamaz; kullanıcı nedenini açık bir mesajla görür.
 
-## 6. Henüz kapsanmayan adımlar
+## 6. Diğer ekranlar
 
-Aşağıdaki adımlar ilgili ekranlar hazırlandığında bu belgeye eklenecektir:
+Bu belgedeki senaryoların dışında kalan adımlar, teslim sürümünde hazır olan ekranlarla yapılır. Her birinin kullanımı ve ekran görüntüsü [kullanıcı kılavuzundadır](kullanici-kilavuzu.md):
 
-| Adım | Görev |
-|---|---|
-| Öğrencinin yetkinliklerini ve düzeylerini girmesi (KS-01, US-02) | Öğrenci–yetkinlik ekranı (öğrenci kayıt ekranı hazır, yetkinlik girme ekranı henüz yok) |
-| Stajın beklediği yetkinlikleri tanımlama (KS-02, adım 3) | Staj–yetkinlik ekranı |
-| Koordinatörün staj boşluk raporu (KS-04) | Ekran hazır (`bosluk-raporu.php`, #25); senaryosu Hafta 4'te eklenecek |
-| Staj filtreleme ve talep raporu (KS-03, KS-04) | Ekranlar hazır (`staj-filtre.php`, `talep-raporu.php`, P2-11); senaryosu Hafta 4'te eklenecek |
+| Adım | Ekran | Kılavuz |
+|---|---|---|
+| Öğrencinin yetkinliklerini ve düzeylerini girmesi (KS-01, US-02) | Öğrenci yetkinlikleri | 4.2 |
+| Stajın beklediği yetkinlikleri tanımlama (KS-02, adım 3) | Staj beklentileri | 4.7 |
+| Koordinatörün staj boşluk raporu (KS-04) | Boşluk raporu | 5.3 |
+| Staj filtreleme ve talep raporu (KS-03, KS-04) | Staj filtre, Talep raporu | 5.4, 5.5 |
+
+Yeni bir öğrencinin eklenmesinden boşluk raporuna kadar bütün döngünün canlı demo hâli: [sunum ve demo akışı](sunum-ve-demo.md), Bölüm 3.
 
 ## 7. Sürüm geçmişi
 
@@ -217,3 +219,4 @@ Aşağıdaki adımlar ilgili ekranlar hazırlandığında bu belgeye eklenecekti
 |---|---|
 | 1.0 | İlk sürüm: öğrenci senaryosu (ana sayfa → staj listesi → staj detayı → beklenen yetkinlikler) ve firma temsilcisi senaryosu (staj ekleme, form hataları). |
 | 1.1 | Senaryo A, öğrenci listesinden başlayan **öğrenci–staj eşleştirme** adımlarıyla tamamlandı (elle karşılaştırma kaldırıldı). Senaryo C (öğrenci–sektör karşılaştırma) ve Senaryo D (yeni öğrenci, tekrar eden numara/e-posta) eklendi. Ana sayfa görüntüsü Hafta 3 menüsüyle yenilendi. |
+| 1.2 | Hafta 4: "Henüz kapsanmayan adımlar" bölümü "Diğer ekranlar" olarak güncellendi; yetkinlik atama, boşluk raporu, filtre ve talep raporu kılavuza ve demo akışına bağlandı. |
