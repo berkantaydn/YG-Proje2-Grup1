@@ -12,6 +12,11 @@
 
 require_once __DIR__ . '/db.php';
 
+/** Ad ve soyad: harfle başlar; harf, boşluk, tire, kesme işareti ve nokta içerebilir (rakam ve diğer işaretler yok). */
+const OGRENCI_ISIM_DESENI = '/^\p{L}[\p{L} \'’.\-]*$/u';
+/** Bölüm: ad gibi, ek olarak & / ( ) , işaretleri (ör. "Elektrik-Elektronik Mühendisliği (İngilizce)"); rakam yok. */
+const OGRENCI_BOLUM_DESENI = '/^\p{L}[\p{L} \'’.\-&\/(),]*$/u';
+
 /** Tüm öğrenciler; yetkinlik kaydı sayısıyla birlikte (numaraya göre). */
 function ogrenci_listele(): array
 {
@@ -137,11 +142,15 @@ function ogrenci_dogrula(array $girdi): array
         $hatalar[] = 'Ad boş bırakılamaz.';
     } elseif (mb_strlen($ad) > 50) {
         $hatalar[] = 'Ad en fazla 50 karakter olabilir.';
+    } elseif (preg_match(OGRENCI_ISIM_DESENI, $ad) !== 1) {
+        $hatalar[] = 'Ad yalnızca harf, boşluk, tire, kesme işareti ve nokta içerebilir; rakam ve diğer işaretler kullanılamaz.';
     }
     if ($soyad === '') {
         $hatalar[] = 'Soyad boş bırakılamaz.';
     } elseif (mb_strlen($soyad) > 50) {
         $hatalar[] = 'Soyad en fazla 50 karakter olabilir.';
+    } elseif (preg_match(OGRENCI_ISIM_DESENI, $soyad) !== 1) {
+        $hatalar[] = 'Soyad yalnızca harf, boşluk, tire, kesme işareti ve nokta içerebilir; rakam ve diğer işaretler kullanılamaz.';
     }
     if ($email === '') {
         $hatalar[] = 'E-posta boş bırakılamaz.';
@@ -152,6 +161,8 @@ function ogrenci_dogrula(array $girdi): array
     }
     if (mb_strlen($bolum) > 100) {
         $hatalar[] = 'Bölüm en fazla 100 karakter olabilir.';
+    } elseif ($bolum !== '' && preg_match(OGRENCI_BOLUM_DESENI, $bolum) !== 1) {
+        $hatalar[] = 'Bölüm yalnızca harf, boşluk ve - . \' & / ( ) , işaretlerini içerebilir; rakam kullanılamaz.';
     }
 
     $sinif = null;

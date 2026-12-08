@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Staj filtreleme sorguları — P2-11 (Issue #27).
