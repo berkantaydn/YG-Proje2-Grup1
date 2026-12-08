@@ -383,7 +383,7 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 | #21 | KR-01: README 5. adım `seed.sql`'den söz etmiyor | Düzeltildi (PR #26), doğrulandı (KR-01 yeniden test); PR #26 birleşti, kapandı |
 | #22 | UY-31: menüdeki Öğrenciler ve Sektörler bağlantıları 404 | Düzeltildi (PR #26), doğrulandı (UY-31 yeniden test); PR #26 birleşti, kapandı |
 | #31 | UY-41: `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | Açık; 08.12.2026 final testinde yeniden denendi, hâlâ aynı |
-| (yeni) | `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış (belge incelemesi, Hafta 4) | Kayıt önerildi; Issue #34 kapsamında düzeltilebilir |
+| #40 | `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış (belge incelemesi, Hafta 4) | Açık; Issue #34 kapsamında düzeltilebilir |
 
 ## 8. İzlenebilirlik matrisi (P2-16)
 
@@ -430,7 +430,7 @@ Kabul kriteri düzeyindeki tam matris, kanıtlar ve bireysel katkı özeti ayrı
 
 - Proje 2 Teknik Proje Dokümanı, bölüm 5, 8, 12.
 - Dört Haftalık Eylem Planı, P2-13, P2-14, P2-15, P2-16 ve Bölüm 5 (izlenebilirlik örneği).
-- `sql/schema.sql` (şema v1), [`sema-v1.md`](sema-v1.md), `sql/test-kisit.sql`, [`gereksinimler.md`](gereksinimler.md) ve [`veri-sozlugu.md`](veri-sozlugu.md) (sürüm 1.1), `sql/seed.sql`, README "Kurulum", [`eslestirme-raporlari.md`](eslestirme-raporlari.md) (PR #26), [`sorgu-ornekleri.md`](sorgu-ornekleri.md), [`veri-guvenligi.md`](veri-guvenligi.md), [`izlenebilirlik-matrisi.md`](izlenebilirlik-matrisi.md), [`normalizasyon.md`](normalizasyon.md), GitHub Issue #1, #13, #15, #16, #17, #21, #22, #28, #29, #31, #33, #35.
+- `sql/schema.sql` (şema v1), [`sema-v1.md`](sema-v1.md), `sql/test-kisit.sql`, [`gereksinimler.md`](gereksinimler.md) ve [`veri-sozlugu.md`](veri-sozlugu.md) (sürüm 1.1), `sql/seed.sql`, README "Kurulum", [`eslestirme-raporlari.md`](eslestirme-raporlari.md) (PR #26), [`sorgu-ornekleri.md`](sorgu-ornekleri.md), [`veri-guvenligi.md`](veri-guvenligi.md), [`izlenebilirlik-matrisi.md`](izlenebilirlik-matrisi.md), [`normalizasyon.md`](normalizasyon.md), GitHub Issue #1, #13, #15, #16, #17, #21, #22, #28, #29, #31, #33, #35, #40.
 
 ## 11. Sürüm geçmişi
 

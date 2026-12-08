@@ -7,7 +7,7 @@
 
 Bu belge her gereksinimin hangi testle doğrulandığını ve sonucun ne olduğunu gösterir. Satırlar [`gereksinimler.md`](gereksinimler.md) sürüm 1.1'deki kabul kriterleridir (AC). Test kimlikleri ve ayrıntıları [`test-plani.md`](test-plani.md) belgesindedir; Hafta 4'te eklenen testler Bölüm 6.14 – 6.16'dadır.
 
-**Sonuç kısaca:** 13 FR'nin 42 kabul kriterinin **42'si de geçti**. 9 NFR'nin 7'si geçti, 2'si kısmen geçti (NFR-01 ve NFR-09; ikisinin nedeni de aynı Türkçe ı/I sınırı). Açık tek hata kaydı #31'dir (UY-41, kritik değil).
+**Sonuç kısaca:** 13 FR'nin 42 kabul kriterinin **42'si de geçti**. 9 NFR'nin 7'si geçti, 2'si kısmen geçti (NFR-01 ve NFR-09; ikisinin nedeni de aynı Türkçe ı/I sınırı). Açık hata kayıtları #31 (UY-41, kritik değil) ve #40'tır (teknik rapor belgesinde tekrar eden bölüm; uygulamayı etkilemez).
 
 ## 1. Final test çalıştırması
 
@@ -101,7 +101,7 @@ Bu belge her gereksinimin hangi testle doğrulandığını ve sonucun ne olduğu
 |---|---|---|
 | `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | UY-41 | **Açık: #31.** 08.12.2026'da yeniden denendi, hâlâ aynı. XAMPP'ta görünmüyor; çıktı tamponu kapalı sunucuda uyarı çıkıyor. |
 | Türkçe ı/I büyük harf karşılaştırması | DB-14, UY-20, UY-51b | Bilinen sınır; ekip kararıyla issue açılmadı (`sema-v1.md` karar 3). Hafta 4'te sektör ekranında da aynı sonuç görüldü. |
-| `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış | Belge incelemesi | Yeni hata kaydı önerildi (Hilal, Issue #34 kapsamı). |
+| `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış | Belge incelemesi | **Açık: #40** (Issue #34 kapsamında düzeltilebilir). |
 | `docs/ekran-goruntuleri/yetkinlik ekleme.png` adında boşluk var ve hiçbir belgede kullanılmıyor | Belge incelemesi | Öneri: yeniden adlandırılıp kullanım akışına bağlanması ya da silinmesi. Hata değil. |
 | `veri-guvenligi.md` "e-posta hiçbir ekranda gösterilmez" diyordu; öğrenci listesi artık e-postayı gösteriyor | GV-05 yeniden | Bu PR'da düzeltildi (`veri-guvenligi.md` sürüm 1.1). Yönetim ekranında göstermek FR-01 için gerekli; raporlarda gösterilmiyor. |
 
@@ -109,14 +109,14 @@ Bu belge her gereksinimin hangi testle doğrulandığını ve sonucun ne olduğu
 
 ## 5. Bireysel katkı özeti — Selin Özbay (Test/Kalite)
 
-Projede test ve kalite sorumlusu olarak çalıştım. Hafta 1'de test planının iskeletini ve ilk negatif test fikirlerini hazırladım (Issue #1). Hafta 2'de 28 veri tabanı kısıt testini phpMyAdmin'de tek tıkla çalışan bir betiğe (`sql/test-kisit.sql`) dönüştürüp iki SQL modunda çalıştırdım, Firma ekranlarını yazdım ve bütün ekranları test ettim (Issue #13, #16, PR #18, #23). Hafta 3'te ekibin rapor ve filtre ekranlarını, onların sorgularını kullanmadan bağımsız olarak doğruladım (324 rapor kontrolü, 19.110 filtre kombinasyonu) ve 28 PHP dosyasını güvenli sorgu açısından inceleyip veri güvenliği notunu yazdım (Issue #28, PR #32). Hafta 4'te uygulamayı sıfırdan kurup bütün ekranları yeniden test ettim, performansı hedef veri hacmiyle ölçtüm ve bu izlenebilirlik matrisini hazırladım (Issue #35). Bulduğum hataları issue olarak açtım (#15, #16, #17, #21, #22, #31) ve düzeltildikten sonra yeniden test ederek kapattım. Ekip arkadaşlarımın PR'larını test sonuçlarıyla birlikte inceledim.
+Projede test ve kalite sorumlusu olarak çalıştım. Hafta 1'de test planının iskeletini ve ilk negatif test fikirlerini hazırladım (Issue #1). Hafta 2'de 28 veri tabanı kısıt testini phpMyAdmin'de tek tıkla çalışan bir betiğe (`sql/test-kisit.sql`) dönüştürüp iki SQL modunda çalıştırdım, Firma ekranlarını yazdım ve bütün ekranları test ettim (Issue #13, #16, PR #18, #23). Hafta 3'te ekibin rapor ve filtre ekranlarını, onların sorgularını kullanmadan bağımsız olarak doğruladım (324 rapor kontrolü, 19.110 filtre kombinasyonu) ve 28 PHP dosyasını güvenli sorgu açısından inceleyip veri güvenliği notunu yazdım (Issue #28, PR #32). Hafta 4'te uygulamayı sıfırdan kurup bütün ekranları yeniden test ettim, performansı hedef veri hacmiyle ölçtüm ve bu izlenebilirlik matrisini hazırladım (Issue #35). Bulduğum hataları issue olarak açtım (#15, #16, #17, #21, #22, #31, #40) ve düzeltildikten sonra yeniden test ederek kapattım. Ekip arkadaşlarımın PR'larını test sonuçlarıyla birlikte inceledim.
 
 | Kanıt | Katkı |
 |---|---|
 | [PR #18](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/18) | Şema kısıt testleri (`sql/test-kisit.sql`) ve Firma CRUD |
 | [PR #23](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/23) | Hafta 2 doğrulaması: kurulum, örnek veri, Yetkinlik ve staj detay testleri |
 | [PR #32](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/32) | Hafta 3: eşleştirme, filtre ve rapor testleri, veri güvenliği notu |
-| Issue #15, #16, #17, #21, #22, #31 | Testlerde bulunan hatalar |
+| Issue #15, #16, #17, #21, #22, #31, #40 | Testlerde ve incelemelerde bulunan hatalar |
 | Bu belge (Issue #35) | Final testleri ve izlenebilirlik matrisi |
 
 ## 6. Kaynaklar
