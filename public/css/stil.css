@@ -45,17 +45,17 @@
 
 /*
  * Gece seferi: aynı harita, ışıklı bir istasyon panosuna dönüşür.
- * Zemin koyu, sıcak bir antrasit; hat renkleri sokak lambası ışığındaki gibi
- * aydınlanır, duraklar hafifçe parlar.
+ * Zemin koyu gece mavisi bir camdır; hat renkleri sokak lambası ışığı gibi
+ * sıcak aydınlanır, duraklar hafifçe parlar.
  * Tema <html data-tema="gece"> ile açılır (src/layout.php; tercih tarayıcıda saklanır).
  */
 :root[data-tema="gece"] {
     color-scheme: dark;
-    --zemin:   #1a1d19;
-    --yuzey:   #222620;
-    --murekkep:#e7e5db;
-    --soluk:   #a2a598;
-    --cizgi:   #383e33;
+    --zemin:   #121d26;
+    --yuzey:   #192833;
+    --murekkep:#e2eae6;
+    --soluk:   #93a6ac;
+    --cizgi:   #2c3f4c;
 
     --hat-kayit: #a8b866;
     --hat-atama: #e2ae48;
@@ -66,9 +66,9 @@
     --eksik: var(--hat-rapor);
     --yok:   var(--murekkep);
 
-    --girdi:    #151813;
-    --hat-yazi: #1a1d19;
-    --izgara:   rgba(231, 222, 190, .045);
+    --girdi:    #0f1820;
+    --hat-yazi: #0f1820;
+    --izgara:   rgba(160, 200, 220, .05);
     --isik:     0 0 10px color-mix(in srgb, var(--c, var(--hat)) 50%, transparent);
 }
 
