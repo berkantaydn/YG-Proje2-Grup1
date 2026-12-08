@@ -70,7 +70,7 @@ Kişisel veri yalnızca `ogrenci` tablosunda ve öğrenciye bağlı `ogrenci_yet
 |---|---|---|
 | GV-01 Filtrede SQL enjeksiyonu | `alan=' OR '1'='1`, `sektor_id=1 OR 1=1`, `yetkinlik_id=1;DROP TABLE staj`, `firma_id=1' --` | Hepsi "Geçersiz filtre değeri / Geçersiz alan." ile reddedildi; `staj` tablosu 8 satır, değişmedi |
 | GV-01 Raporlarda SQL enjeksiyonu | `ogrenci_id=1 OR 1=1`, `staj_id=1' OR '1'='1`, `1;DROP TABLE staj` | Hepsi "Geçersiz seçim." ile reddedildi |
-| GV-02 Formda SQL enjeksiyonu | Firma, yetkinlik ve (Hafta 4) öğrenci adı `'; DROP TABLE ogrenci; --` | Düz metin olarak saklandı; tablolar yerinde |
+| GV-02 Formda SQL enjeksiyonu | Firma, yetkinlik ve (Hafta 4) öğrenci adı `'; DROP TABLE ogrenci; --` | Düz metin olarak saklandı; tablolar yerinde. PR #44'ten (#43) sonra öğrenci adında bu girdi doğrulamada reddediliyor |
 | Atama ekranlarında enjeksiyon (Hafta 4) | `ogrenci_id=1 OR 1=1`, `staj_id=1;DROP TABLE staj`, listede olmayan yetkinlik, bilinmeyen işlem | Hepsi anlaşılır mesajla reddedildi; 7 tablo yerinde (UY-58, UY-63) |
 | GV-03 HTML/JS girdisi | Firma, yetkinlik, staj başlığı, staj alanı ve (Hafta 4) öğrenci soyadında `<script>`, `<b>`, `<i>` | Hepsi düz metin olarak göründü, çalışmadı |
 | GV-05 Veri gizliliği | Örnek veri ve ekran görüntüleri | Gerçek kişi verisi yok (Bölüm 2) |

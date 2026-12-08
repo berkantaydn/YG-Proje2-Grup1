@@ -3,11 +3,11 @@
 ## P2-16 — Gereksinim–Test İzlenebilirlik Matrisi ve Final Testleri
 
 **Görev:** Issue #35 (P2-16) · **Rol:** Test/Kalite · **Hazırlayan:** Selin Özbay  
-**Sürüm:** 1.0 (Hafta 4, 08.12.2026)
+**Sürüm:** 1.1 (Hafta 4, 08.12.2026: PR #44 düzeltmeleri doğrulandı)
 
 Bu belge her gereksinimin hangi testle doğrulandığını ve sonucun ne olduğunu gösterir. Satırlar [`gereksinimler.md`](gereksinimler.md) sürüm 1.1'deki kabul kriterleridir (AC). Test kimlikleri ve ayrıntıları [`test-plani.md`](test-plani.md) belgesindedir; Hafta 4'te eklenen testler Bölüm 6.14 – 6.16'dadır.
 
-**Sonuç kısaca:** 13 FR'nin 42 kabul kriterinin **42'si de geçti**. 9 NFR'nin 7'si geçti, 2'si kısmen geçti (NFR-01 ve NFR-09; ikisinin nedeni de aynı Türkçe ı/I sınırı). Açık hata kayıtları #31 (UY-41, kritik değil), #40 (teknik rapor belgesinde tekrar eden bölüm) ve #43'tür (öğrenci adında rakam kabul ediliyor; veri kalitesi). Firma şehrindeki aynı sorun (UY-67) PR #42 ile düzeltildi.
+**Sonuç kısaca:** 13 FR'nin 42 kabul kriterinin **42'si de geçti**. 9 NFR'nin 7'si geçti, 2'si kısmen geçti (NFR-01 ve NFR-09; ikisinin nedeni de aynı Türkçe ı/I sınırı). Testlerde bulunan son üç hata (#31 sayfa başındaki boş satır, #40 teknik raporda tekrar eden bölüm, #43 öğrenci adında rakam) PR #44 ile düzeltildi ve yeniden test edilerek doğrulandı; PR #44 birleşince kapanır. Firma şehrindeki aynı sorun (UY-67) PR #42 ile düzeltildi. Geriye yalnızca bilinen Türkçe ı/I sınırı kalıyor.
 
 ## 1. Final test çalıştırması
 
@@ -88,7 +88,7 @@ Bu belge her gereksinimin hangi testle doğrulandığını ve sonucun ne olduğu
 | NFR-01 Veri bütünlüğü | DB-01 – DB-24, UY-11, UY-21, UY-44, VB-01 | Kısmen geçti | Uygulama modunda 30 kontrolden 29'u geçti. Kalan DB-14: "YAZILIM" ile "Yazılım" farklı sayılıyor (bilinen ı/I sınırı, `sema-v1.md` karar 3). |
 | NFR-02 İlişkisel silme | DB-25 – DB-28, UY-06, UY-15, UY-24, UY-46, UY-66 | Geçti | Bağlı kaydı olan sektör ve yetkinlik silinmiyor; öğrenci, firma ve staj silinince bağlı kayıtlar da siliniyor. |
 | NFR-03 Performans ve doğruluk | PF-01, PF-02 | Geçti | Hedef veri hacmiyle (100/50/30/1000) 9 sayfanın her biri 5 denemede en çok 0,04 sn. Sonuçlar bağımsız hesapla aynı. |
-| NFR-04 Girdi doğrulama | UY-01 – UY-05, UY-07 – UY-68 | Geçti (UY-41 ve UY-68 hariç) | Boş alan, hatalı e-posta, geçersiz düzey ve sınıf, ters tarih, geçersiz kimlik: hepsinde anlaşılır mesaj, kayıt yok. UY-41: #31 açık. Şehirde rakam (UY-67) PR #42 ile düzeldi; öğrenci adında rakam (UY-68): #43 açık. |
+| NFR-04 Girdi doğrulama | UY-01 – UY-05, UY-07 – UY-68 | Geçti | Boş alan, hatalı e-posta, geçersiz düzey ve sınıf, ters tarih, geçersiz kimlik: hepsinde anlaşılır mesaj, kayıt yok. Şehirde rakam (UY-67) PR #42 ile; sayfa başı (UY-41, #31) ve öğrenci adında rakam (UY-68, #43) PR #44 ile düzeldi ve yeniden test edildi. |
 | NFR-05 Veri gizliliği | GV-05 | Geçti | Bütün örnek veri sentetik. E-posta yalnızca öğrenci yönetim ekranında görünüyor, raporlarda yok ([`veri-guvenligi.md`](veri-guvenligi.md)). |
 | NFR-06 Güvenli sorgu | GV-01 – GV-04, GV-02b, UY-58, UY-63 | Geçti | 39 dosyanın kod incelemesi; formlara ve adres çubuğuna yazılan SQL enjeksiyonu denemelerinin hepsi reddedildi ya da düz metin olarak saklandı. |
 | NFR-07 Kurulabilirlik | KR-01 – KR-04 | Geçti | Boş veri tabanında `schema.sql` + `seed.sql` hatasız; README adımlarıyla temiz klondan uygulama çalıştı. |
@@ -99,11 +99,11 @@ Bu belge her gereksinimin hangi testle doğrulandığını ve sonucun ne olduğu
 
 | Bulgu | Test | Durum |
 |---|---|---|
-| `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | UY-41 | **Açık: #31.** 08.12.2026'da yeniden denendi, hâlâ aynı. XAMPP'ta görünmüyor; çıktı tamponu kapalı sunucuda uyarı çıkıyor. |
+| `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | UY-41 | **Düzeltildi: PR #44** (#31). Tampon kapalı sunucuda yeniden test edildi: yanıt `<!DOCTYPE` ile başlıyor, uyarı yok. |
 | Türkçe ı/I büyük harf karşılaştırması | DB-14, UY-20, UY-51b | Bilinen sınır; ekip kararıyla issue açılmadı (`sema-v1.md` karar 3). Hafta 4'te sektör ekranında da aynı sonuç görüldü. |
-| `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış | Belge incelemesi | **Açık: #40** (Issue #34 kapsamında düzeltilebilir). |
+| `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış | Belge incelemesi | **Düzeltildi: PR #44** (#40). Bölüm 9 ve 9.1 birer kez kaldı, PR tablosu yerinde. |
 | Firma şehri `12345` gibi rakam ve işaretleri kabul ediyordu | UY-67 | **Düzeltildi: PR #42** (Firma ekranı Test/Kalite rolünün kodu). Dalında yeniden test edildi, geçti; `main`'e birleşince geçerli. |
-| Öğrenci ad, soyad ve bölüm alanları rakam ve işaret kabul ediyor (`12345`, `!!!`) | UY-68 | **Açık: #43.** Güvenlik değil, veri kalitesi sorunu. |
+| Öğrenci ad, soyad ve bölüm alanları rakam ve işaret kabul ediyor (`12345`, `!!!`) | UY-68 | **Düzeltildi: PR #44** (#43). 12 hatalı girdi reddedildi, 14 geçerli girdi (Türkçe adlar dahil) kabul edildi; örnek verideki 9 öğrenci yeni kurala uyuyor. |
 | `docs/ekran-goruntuleri/yetkinlik ekleme.png` adında boşluk var ve hiçbir belgede kullanılmıyor | Belge incelemesi | Öneri: yeniden adlandırılıp kullanım akışına bağlanması ya da silinmesi. Hata değil. |
 | `veri-guvenligi.md` "e-posta hiçbir ekranda gösterilmez" diyordu; öğrenci listesi artık e-postayı gösteriyor | GV-05 yeniden | Bu PR'da düzeltildi (`veri-guvenligi.md` sürüm 1.1). Yönetim ekranında göstermek FR-01 için gerekli; raporlarda gösterilmiyor. |
 
@@ -120,6 +120,7 @@ Projede test ve kalite sorumlusu olarak çalıştım. Hafta 1'de test planının
 | [PR #32](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/32) | Hafta 3: eşleştirme, filtre ve rapor testleri, veri güvenliği notu |
 | Issue #15, #16, #17, #21, #22, #31, #40, #43 | Testlerde ve incelemelerde bulunan hatalar |
 | [PR #42](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/42) | Firma şehri doğrulaması (UY-67) |
+| [PR #44](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/44) incelemesi | #31, #40, #43 düzeltmelerinin yeniden testi |
 | Bu belge (Issue #35) | Final testleri ve izlenebilirlik matrisi |
 
 ## 6. Kaynaklar
