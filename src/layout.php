@@ -23,6 +23,31 @@ function mesaj_ayarla(string $tur, string $metin): void
     $_SESSION['mesaj'] = ['tur' => $tur, 'metin' => $metin];
 }
 
+/**
+ * Düzey hattı: 1–5 düzeyini beş duraklı küçük bir hat olarak çizer (görsel; sayı ayrıca yazılır).
+ *   $duzey    dolu durak sayısı (öğrencinin ya da stajın düzeyi; null = kayıt yok)
+ *   $beklenen varsa o durak halkayla işaretlenir (stajın beklediği en az düzey);
+ *             öğrencinin düzeyi ile beklenen düzey arasındaki duraklar "eksik" (renkli halka) çizilir
+ *   $durum    'karsilanan' | 'yetersiz' | 'bulunmayan' | null — dolu durakların rengi
+ */
+function duzey_hatti(?int $duzey, ?int $beklenen = null, ?string $durum = null): string
+{
+    $etiket = $duzey === null ? 'Kayıt yok' : "Düzey {$duzey}";
+    if ($beklenen !== null) {
+        $etiket .= ", beklenen {$beklenen}";
+    }
+    $sinif = 'dh' . ($durum !== null ? ' dh-' . $durum : '');
+    $html = '<span class="' . e($sinif) . '" role="img" aria-label="' . e($etiket . ' (1–5)') . '">';
+    for ($k = 1; $k <= 5; $k++) {
+        $s = [];
+        if ($duzey !== null && $k <= $duzey) { $s[] = 'dolu'; }
+        if ($beklenen !== null && $k > (int)$duzey && $k <= $beklenen) { $s[] = 'eksik'; }
+        if ($beklenen !== null && $k === $beklenen) { $s[] = 'hedef'; }
+        $html .= '<i' . ($s ? ' class="' . implode(' ', $s) . '"' : '') . '></i>';
+    }
+    return $html . '</span>';
+}
+
 /** Başka sayfaya yönlendirir ve çalışmayı bitirir. */
 function yonlendir(string $sayfa): void
 {
@@ -30,27 +55,74 @@ function yonlendir(string $sayfa): void
     exit;
 }
 
+/**
+ * Menü: üç hat ve durakları. Arayüz bir "hat haritası" gibi çizilir
+ * (bkz. public/css/stil.css): her bölüm bir hat, her sayfa bir duraktır.
+ */
+function menu_hatlari(): array
+{
+    return [
+        'kayit' => ['Kayıtlar', [
+            'ogrenci.php'   => 'Öğrenciler',
+            'yetkinlik.php' => 'Yetkinlikler',
+            'sektor.php'    => 'Sektörler',
+            'firma.php'     => 'Firmalar',
+            'staj.php'      => 'Stajlar',
+        ]],
+        'atama' => ['Atamalar', [
+            'staj-yetkinlik.php'    => 'Staj beklentileri',
+            'ogrenci-yetkinlik.php' => 'Öğrenci yetkinlikleri',
+        ]],
+        'rapor' => ['Raporlar', [
+            'eslestirme.php'           => 'Öğrenci–staj eşleştirme',
+            'sektor-karsilastirma.php' => 'Sektör karşılaştırma',
+            'bosluk-raporu.php'        => 'Boşluk raporu',
+            'staj-filtre.php'          => 'Staj filtre',
+            'talep-raporu.php'         => 'Talep raporu',
+        ]],
+    ];
+}
+
+/**
+ * Açık sayfanın menüdeki durağını ve hattını bulur.
+ * Form, silme ve detay sayfaları ait oldukları listenin durağında sayılır
+ * (ör. ogrenci-form.php → ogrenci.php).
+ * @return array{0: string, 1: ?string} [durak dosyası, hat anahtarı]
+ */
+function aktif_durak(string $dosya): array
+{
+    $hatlar = menu_hatlari();
+    $adaylar = [$dosya, preg_replace('/-(form|sil|detay)\.php$/', '.php', $dosya)];
+    foreach ($adaylar as $aday) {
+        foreach ($hatlar as $anahtar => [, $duraklar]) {
+            if (isset($duraklar[$aday])) {
+                return [$aday, $anahtar];
+            }
+        }
+    }
+    return [$dosya, null];
+}
+
+/**
+ * Gündüz / gece teması. Sayfa çizilmeden önce çalışır ki açılışta renk sıçraması olmasın.
+ * Tercih tarayıcıda (localStorage) saklanır; hiç seçilmemişse işletim sisteminin
+ * açık/koyu ayarı kullanılır. Sunucuya hiçbir bilgi gönderilmez.
+ */
+function tema_betigi(): string
+{
+    return "<script>(function(){var t;try{t=localStorage.getItem('tema');}catch(e){}"
+         . "if(t!=='gece'&&t!=='gunduz'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'gece':'gunduz';}"
+         . "document.documentElement.dataset.tema=t;})();</script>";
+}
+
 /** Sayfanın üst kısmını (başlık, menü, varsa mesaj) yazar. */
 function sayfa_basi(string $baslik): void
 {
     header('Content-Type: text/html; charset=UTF-8');
 
-    $menu = [
-        'index.php'     => 'Ana sayfa',
-        'ogrenci.php'   => 'Öğrenciler',
-        'yetkinlik.php' => 'Yetkinlikler',
-        'sektor.php'    => 'Sektörler',
-        'firma.php'     => 'Firmalar',
-        'staj.php'      => 'Stajlar',
-        'eslestirme.php'          => 'Öğrenci–staj eşleştirme',
-        'sektor-karsilastirma.php' => 'Sektör karşılaştırma',
-        'bosluk-raporu.php'       => 'Boşluk raporu',
-        'staj-filtre.php'         => 'Staj filtre',
-        'talep-raporu.php'        => 'Talep raporu',
-        'staj-yetkinlik.php'      => 'Staj beklentileri',
-        'ogrenci-yetkinlik.php'   => 'Öğrenci yetkinlikleri',
-    ];
-    $aktif = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    $hatlar = menu_hatlari();
+    [$aktif, $aktifHat] = aktif_durak(basename($_SERVER['SCRIPT_NAME'] ?? ''));
+    $hatSirasi = array_flip(array_keys($hatlar));
 
     $mesaj = $_SESSION['mesaj'] ?? null;
     unset($_SESSION['mesaj']);
@@ -61,41 +133,49 @@ function sayfa_basi(string $baslik): void
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($baslik) ?> — Staj ve Sektör Yetkinlik Haritası</title>
-    <style>
-        /* Geçici temel stil; Dokümantasyon/Sunum görevi bunu css/stil.css ile değiştirebilir. */
-        body { font-family: Arial, sans-serif; margin: 0; color: #222; background: #f6f7f9; }
-        nav { background: #1f3a5f; padding: 10px 24px; }
-        nav a { color: #fff; text-decoration: none; margin-right: 18px; }
-        nav a.aktif { font-weight: bold; text-decoration: underline; }
-        nav .hazirlaniyor { color: #aab4c3; margin-right: 18px; cursor: default; }
-        main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
-        table { border-collapse: collapse; width: 100%; background: #fff; }
-        th, td { border: 1px solid #d5d9e0; padding: 8px 10px; text-align: left; }
-        th { background: #e8ecf2; }
-        .dugme { display: inline-block; background: #0b5ed7; color: #fff; padding: 7px 14px;
-                 border: 0; border-radius: 4px; text-decoration: none; cursor: pointer; font-size: 14px; }
-        .dugme.ikincil { background: #6c757d; }
-        .dugme.tehlike { background: #c82333; }
-        .mesaj { padding: 10px 14px; border-radius: 4px; margin: 12px 0; }
-        .mesaj.basari { background: #d1e7dd; }
-        .mesaj.hata { background: #f8d7da; }
-        form.satir { display: inline; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input[type=text], input[type=date], input[type=email], input[type=number], select, textarea {
-            width: 100%; max-width: 480px; padding: 7px; box-sizing: border-box; }
-    </style>
+    <?= tema_betigi() ?>
+    <link rel="stylesheet" href="css/stil.css">
 </head>
-<body>
-<nav>
-    <?php foreach ($menu as $dosya => $etiket): ?>
-        <?php if (is_file(__DIR__ . '/../public/' . $dosya)): ?>
-            <a href="<?= e($dosya) ?>"<?= $aktif === $dosya ? ' class="aktif"' : '' ?>><?= e($etiket) ?></a>
-        <?php else: ?>
-            <span class="hazirlaniyor" title="Bu bölüm hazırlanıyor"><?= e($etiket) ?> (hazırlanıyor)</span>
-        <?php endif; ?>
+<body class="hat-<?= e($aktifHat ?? 'yok') ?>">
+<nav class="ray" aria-label="Ana menü">
+    <a class="ray-baslik<?= $aktif === 'index.php' ? ' aktif' : '' ?>" href="index.php">Staj ve Sektör Yetkinlik Haritası</a>
+    <button class="tema-dugme" type="button" aria-pressed="false" title="Gündüz ve gece görünümü arasında geçer">
+        <span class="gunduz">Gündüz</span><span class="tema-hat" aria-hidden="true"><i></i></span><span class="gece">Gece</span>
+    </button>
+    <?php foreach ($hatlar as $anahtar => [$hatAdi, $duraklar]): ?>
+        <div class="hat hat-<?= e($anahtar) ?>-grup">
+            <p class="hat-adi"><span class="hat-no"><?= $hatSirasi[$anahtar] + 1 ?></span><?= e($hatAdi) ?></p>
+            <ol>
+                <?php foreach ($duraklar as $dosya => $etiket): ?>
+                    <li>
+                        <?php if (is_file(__DIR__ . '/../public/' . $dosya)): ?>
+                            <a href="<?= e($dosya) ?>"<?= $aktif === $dosya ? ' class="aktif" aria-current="page"' : '' ?>><?= e($etiket) ?></a>
+                        <?php else: ?>
+                            <span class="hazirlaniyor" title="Bu bölüm hazırlanıyor"><?= e($etiket) ?> (hazırlanıyor)</span>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+        </div>
     <?php endforeach; ?>
+    <p class="ray-alt">Kurulum sorunu mu var? <a href="baglanti-testi.php">Bağlantı testi</a></p>
+    <script>
+        (function () {
+            var kok = document.documentElement, dugme = document.querySelector('.tema-dugme');
+            dugme.setAttribute('aria-pressed', kok.dataset.tema === 'gece');
+            dugme.addEventListener('click', function () {
+                var yeni = kok.dataset.tema === 'gece' ? 'gunduz' : 'gece';
+                kok.dataset.tema = yeni;
+                dugme.setAttribute('aria-pressed', yeni === 'gece');
+                try { localStorage.setItem('tema', yeni); } catch (e) {}
+            });
+        })();
+    </script>
 </nav>
 <main>
+    <?php if ($aktifHat !== null): ?>
+        <p class="hat-tabela"><?= e($hatlar[$aktifHat][0]) ?> hattı</p>
+    <?php endif; ?>
     <?php if ($mesaj): ?>
         <div class="mesaj <?= e($mesaj['tur']) ?>"><?= e($mesaj['metin']) ?></div>
     <?php endif; ?>

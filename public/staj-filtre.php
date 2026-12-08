@@ -112,38 +112,6 @@ try {
 sayfa_basi('Staj filtreleme');
 ?>
 
-<style>
-    .filtre-form {
-        background: #fff;
-        border: 1px solid #d5d9e0;
-        border-radius: 6px;
-        padding: 16px;
-        margin-bottom: 20px;
-    }
-
-    .filtre-alanlari {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 15px;
-    }
-
-    .filtre-alanlari label {
-        display: block;
-        font-weight: bold;
-        margin-bottom: 5px;
-    }
-
-    .filtre-alanlari select {
-        width: 100%;
-        padding: 8px;
-        box-sizing: border-box;
-    }
-
-    .filtre-butonlari {
-        margin-top: 16px;
-    }
-</style>
-
 <p><a href="staj.php">← Stajlar</a></p>
 
 <h1>Staj filtreleme</h1>
@@ -228,8 +196,8 @@ sayfa_basi('Staj filtreleme');
     </div>
 
     <div class="filtre-butonlari">
-        <button type="submit">Filtrele</button>
-        <a href="staj-filtre.php">Filtreleri temizle</a>
+        <button class="dugme" type="submit">Filtrele</button>
+        <a class="dugme ikincil" href="staj-filtre.php">Filtreleri temizle</a>
     </div>
 
 </form>
