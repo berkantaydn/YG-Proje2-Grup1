@@ -203,21 +203,23 @@
 
 ## 5. İzlenebilirlik özeti
 
-| FR | İlgili hikâye | Kabul kriterleri | Test (P2-16'da eşleştirilecek) |
+Test sütunu P2-16'da (Issue #35) Test/Kalite rolü tarafından dolduruldu. Kabul kriteri düzeyindeki ayrıntı ve kanıtlar: [`izlenebilirlik-matrisi.md`](izlenebilirlik-matrisi.md).
+
+| FR | İlgili hikâye | Kabul kriterleri | Test ve sonuç (P2-16, 08.12.2026) |
 |----|---------------|------------------|--------------------------------|
-| FR-01 | US-01 | AC-01.1 – AC-01.4 | Test/Kalite rolü dolduracak |
-| FR-02 | US-02 | AC-02.1 – AC-02.4 | Test/Kalite rolü dolduracak |
-| FR-03 | US-02 | AC-03.1 – AC-03.2 | Test/Kalite rolü dolduracak |
-| FR-04 | US-10 | AC-04.1 – AC-04.4 | Test/Kalite rolü dolduracak |
-| FR-05 | US-03 | AC-05.1 – AC-05.3 | Test/Kalite rolü dolduracak |
-| FR-06 | US-03 | AC-06.1 – AC-06.4 | Test/Kalite rolü dolduracak |
-| FR-07 | US-04 | AC-07.1 – AC-07.4 | Test/Kalite rolü dolduracak |
-| FR-08 | US-05 | AC-08.1 – AC-08.4 | Test/Kalite rolü dolduracak |
-| FR-09 | US-06 | AC-09.1 – AC-09.3 | Test/Kalite rolü dolduracak |
-| FR-10 | US-07 | AC-10.1 – AC-10.4 | Test/Kalite rolü dolduracak |
-| FR-11 | US-08 | AC-11.1 – AC-11.2 | Test/Kalite rolü dolduracak |
-| FR-12 | US-09 | AC-12.1 – AC-12.2 | Test/Kalite rolü dolduracak |
-| FR-13 | US-06 (doğrulanacak) | AC-13.1 – AC-13.2 | Test/Kalite rolü dolduracak |
+| FR-01 | US-01 | AC-01.1 – AC-01.4 | UY-01, UY-02, UY-05, UY-42 – UY-48 · Geçti |
+| FR-02 | US-02 | AC-02.1 – AC-02.4 | UY-03, UY-53 – UY-55, UY-58 · Geçti |
+| FR-03 | US-02 | AC-03.1 – AC-03.2 | UY-56, UY-57 · Geçti |
+| FR-04 | US-10 | AC-04.1 – AC-04.4 | UY-18 – UY-27 · Geçti (UY-20: ı/I sınırı) |
+| FR-05 | US-03 | AC-05.1 – AC-05.3 | UY-06, UY-49 – UY-52 · Geçti (UY-51b: ı/I sınırı) |
+| FR-06 | US-03 | AC-06.1 – AC-06.4 | UY-07 – UY-17 · Geçti |
+| FR-07 | US-04 | AC-07.1 – AC-07.4 | UY-04, UY-64 – UY-66 · Geçti |
+| FR-08 | US-05 | AC-08.1 – AC-08.4 | UY-59 – UY-63 · Geçti |
+| FR-09 | US-06 | AC-09.1 – AC-09.3 | RP-01, RP-02, UY-32 – UY-34 · Geçti |
+| FR-10 | US-07 | AC-10.1 – AC-10.4 | RP-10, UY-38, UY-39 · Geçti |
+| FR-11 | US-08 | AC-11.1 – AC-11.2 | RP-11, UY-40 · Geçti |
+| FR-12 | US-09 | AC-12.1 – AC-12.2 | RP-05, UY-37 · Geçti |
+| FR-13 | US-06 (doğrulanacak) | AC-13.1 – AC-13.2 | RP-03, RP-04, UY-35, UY-36 · Geçti |
 
 ## 6. Kanıt (Issue #2)
 
