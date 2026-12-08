@@ -263,7 +263,7 @@ README "Kurulum" adımları izlenerek boş veri tabanında yapıldı. Tarih: 01.
 
 ### 6.11 Eşleştirme ve boşluk raporları (PR #26, Issue #28)
 
-Ekranlar: `public/eslestirme.php` (FR-09), `public/sektor-karsilastirma.php` (FR-13), `public/bosluk-raporu.php` (FR-12); sorgular `src/eslestirme.php` (Berkant Aydın). PR #26'nın dalı güncel `main` ile birleştirilerek test edildi (çakışma yok); `schema.sql` + `seed.sql` kurulu. Tarih: 08.12.2026.
+Ekranlar: `public/eslestirme.php` (FR-09), `public/sektor-karsilastirma.php` (FR-13), `public/bosluk-raporu.php` (FR-12); sorgular `src/eslestirme.php` (Berkant Aydın). PR #26'nın dalı güncel `main` ile birleştirilerek test edildi (çakışma yok; PR #26 08.12.2026'da birleşti); `schema.sql` + `seed.sql` kurulu. Tarih: 08.12.2026.
 
 **RP kayıtlarının bağımsız doğrulaması.** `docs/eslestirme-raporlari.md` Bölüm 5'teki sonuçlar, rapor fonksiyonları kullanılmadan, ham tablolardan (her tablo ayrı `SELECT`, JOIN yok) PHP'de yeniden hesaplanıp karşılaştırıldı. **324 kontrol, 0 fark.**
 
@@ -322,8 +322,8 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 | #15 | DB-23: `src/hata.php` 1264 kodunu tanımıyor | Düzeltildi (PR #24, Hilal); 1264 ve diğer 8 hata kodunun mesajı karşılaştırılarak doğrulandı (regresyon yok); kapatıldı |
 | #16 | DB-02/DB-24: `seed.sql` katı mod olmadan yükleniyordu | Düzeltildi (PR #19), doğrulandı (KR-03), kapatıldı |
 | #17 | README ve bağlantı testi silinen şema dosyasını gösteriyordu | Düzeltildi (PR #20), doğrulandı (KR-01), kapandı |
-| #21 | KR-01: README 5. adım `seed.sql`'den söz etmiyor | Düzeltildi (PR #26), doğrulandı (KR-01 yeniden test); PR #26 birleşince kapanır |
-| #22 | UY-31: menüdeki Öğrenciler ve Sektörler bağlantıları 404 | Düzeltildi (PR #26), doğrulandı (UY-31 yeniden test); PR #26 birleşince kapanır |
+| #21 | KR-01: README 5. adım `seed.sql`'den söz etmiyor | Düzeltildi (PR #26), doğrulandı (KR-01 yeniden test); PR #26 birleşti, kapandı |
+| #22 | UY-31: menüdeki Öğrenciler ve Sektörler bağlantıları 404 | Düzeltildi (PR #26), doğrulandı (UY-31 yeniden test); PR #26 birleşti, kapandı |
 | #31 | UY-41: `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | Açık |
 
 ## 8. İzlenebilirlik matrisi (P2-16'da tamamlanacak)
@@ -338,11 +338,11 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 | FR-06 Firma | DB-04, DB-06, DB-13, DB-28, UY-07 – UY-17 | Hepsi geçti (01.12.2026) |
 | FR-07 Staj | DB-05, DB-07, DB-21, DB-22, UY-04, UY-28, UY-29 | Hepsi geçti |
 | FR-08 Staj yetkinlik | DB-09, DB-16, DB-19, UY-28, UY-30 | Hepsi geçti (yetkinlik beklentisi ekleme ekranı henüz yok) |
-| FR-09 Öğrenci–staj boşluk analizi | RP-01, RP-02, UY-32 – UY-34 | Hepsi geçti (PR #26 üzerinde) |
+| FR-09 Öğrenci–staj boşluk analizi | RP-01, RP-02, UY-32 – UY-34 | Hepsi geçti |
 | FR-10 Filtreleme | RP-10, UY-38, UY-39, UY-41 | UY-41 dışında geçti (#31) |
 | FR-11 Talep raporu | RP-11, UY-40 | Hepsi geçti |
-| FR-12 Staj boşluk raporu | RP-05, UY-34, UY-37 | Hepsi geçti (PR #26 üzerinde) |
-| FR-13 Sektör karşılaştırma | RP-03, RP-04, UY-35, UY-36 | Hepsi geçti (PR #26 üzerinde) |
+| FR-12 Staj boşluk raporu | RP-05, UY-34, UY-37 | Hepsi geçti |
+| FR-13 Sektör karşılaştırma | RP-03, RP-04, UY-35, UY-36 | Hepsi geçti |
 | NFR-01 Veri bütünlüğü | DB-01 – DB-24, UY-11, UY-21 | Uygulama modunda DB-14 dışında geçti |
 | NFR-02 İlişkisel silme | DB-25 – DB-28, UY-15, UY-24 | Hepsi geçti |
 | NFR-04 Girdi doğrulama | DB-03, UY-01 – UY-05, UY-07 – UY-41 | Mevcut bütün ekranlarda geçti (UY-31 PR #26 ile düzeldi); UY-41 kaldı (#31); öğrenci ve sektör ekranları bekleniyor (#29) |
@@ -358,7 +358,7 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 - **DB-14 (Türkçe ı/I):** `utf8mb4_unicode_ci` "YAZILIM" ile "Yazılım"ı farklı sayıyor; aynı sektör iki kez eklenebiliyor. Ekip bunu bilinen sınır olarak kabul etti (`docs/sema-v1.md` karar 3); bu yüzden Bölüm 4'teki "kalan her test için issue" ölçütüne istisna olarak ayrı issue açılmadı. Aynı sınır Yetkinlik ekranında da görüldü: "TAKIM ÇALIŞMASI" ikinci kayıt olarak eklenebiliyor (UY-20). Sektör ve yetkinlik formlarında uygulama katmanında Türkçe kurala göre küçük harfe çevirerek kontrol yapılabilir.
 - **Yinelenen kayıt mesajı:** Firma formu aynı ad için "… adıyla kayıtlı bir firma zaten var" diyor; Yetkinlik formu `src/hata.php`'nin genel "Bu kayıt zaten var" mesajını gösteriyor. İkisi de anlaşılır (AC-04.4 karşılanıyor); ekranlar arasında birlik için yetkinlik mesajı da ada özel yapılabilir. Hata değil, öneri.
 - Boş metin ve e-posta biçimi veri tabanında yakalanmadığı için uygulama katmanı doğrulaması (UY-01, UY-02) zorunludur.
-- **Kurulum ve menü:** #17 düzeltildi; #21 (README 5. adım) ve #22 (menüde 404) PR #26 ile düzeltildi ve doğrulandı, PR birleşince kapanacak.
+- **Kurulum ve menü:** #17 düzeltildi; #21 (README 5. adım) ve #22 (menüde 404) PR #26 ile düzeltildi, doğrulandı ve kapandı.
 - **Baştaki boş satır (UY-41):** `staj-filtre.php` ve `src/staj_filtre.php` → Issue #31.
 - **Güvenlik sınırları:** Kimlik doğrulama ve CSRF koruması yok; `baglanti-testi.php` teknik bilgi gösteriyor. Ders kapsamında bilinçli; ayrıntı ve öneriler [`veri-guvenligi.md`](veri-guvenligi.md) Bölüm 5.
 - Öğrenci ve sektör ekranları (#29) yazılınca UY-01, UY-02, UY-05, UY-06 ve FR-03 testleri çalıştırılacak; öğrenci–yetkinlik atama ekranı gelince UY-03.
