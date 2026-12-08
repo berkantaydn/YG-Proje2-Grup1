@@ -1,12 +1,12 @@
 
 # Staj ve Sektör Yetkinlik Haritası — Teknik Rapor
 
-**Proje:** Yazılım Geliştirme 1 – Proje 2 / Grup 1
-**Hazırlayan:** Hilal Akça
-**Rol:** Analist
-**Görev:** P2-18a (Issue #34)
-**Hafta:** 4
-**Belge durumu:** Teknik rapor taslağı
+**Proje:** Yazılım Geliştirme 1 – Proje 2 / Grup 1  
+**Ekip:** Berkant Aydın (Lider), Hilal Akça (Analist), Selin Özbay (Test/Kalite), Çağrı Aydemir (Dokümantasyon/Sunum)  
+**İçerik:** Hilal Akça — P2-18a (Issue #34)  
+**Düzenleme ve PDF:** Çağrı Aydemir — P2-18 (Issue #36)  
+**Hafta:** 4  
+**Belge durumu:** Teslim sürümü
 
 ## 1. Projenin Amacı ve Kapsamı
 
@@ -122,6 +122,11 @@ oluşmaktadır.
 | Toplam | 33 | |
 
 ### 4.2. Tablo ilişkileri
+
+Şekil 1, varlıkları ve ilişkileri kavramsal düzeyde (Chen gösterimi) gösterir. Tablo, anahtar ve kardinalite düzeyindeki mantıksal diyagram `docs/er/er-diyagrami-v1.md` belgesindedir.
+
+![Şekil 1 — Kavramsal ER diyagramı](er/er-kavramsal-chen.drawio.svg)
+
 
 - Sektör – Firma: Bire çok (1:N)
 - Firma – Staj: Bire çok (1:N)
@@ -426,86 +431,68 @@ Bu sonuçlar ilgili görev kapsamında gerçekleştirilen
 testlere aittir ve projenin bütün işlevlerinin nihai
 olarak doğrulandığı anlamına gelmemektedir.
 
-Final testleri ve gereksinim-test izlenebilirlik
-matrisi P2-16 kapsamında ayrıca değerlendirilecektir.
+### 8.1. Diğer test sonuçları
 
-## 9. Bireysel Katkı Özeti
+Filtreleme dışındaki testler `test-plani.md` belgesinde ayrıntılı olarak kayıtlıdır. Özet:
 
-## 9. Bireysel Katkı Özeti
-
-Projenin analist rolünde kullanıcı ihtiyaçlarının belirlenmesi,
-gereksinimlerin tanımlanması ve teknik dokümantasyon
-çalışmalarında görev aldım.
-
-Birinci hafta P2-01, P2-02 ve P2-03 (Issue #2) kapsamında
-kullanıcı senaryolarını, gereksinimleri, kabul kriterlerini
-ve veri sözlüğünü hazırladım.
-
-İkinci hafta P2-07 kapsamında veritabanı şemasını
-1NF, 2NF ve 3NF kurallarına göre değerlendirdim.
-
-P2-08 ve P2-09 kapsamında sentetik başlangıç verilerinin
-hazırlanması, seed.sql dosyası ve Yetkinlik CRUD
-işlemleri üzerinde çalıştım.
-
-DB-23 hata düzeltmesi kapsamında 1264 hata kodu
-desteğinin eklenmesine katkı sağladım.
-
-Üçüncü hafta P2-11 (Issue #27) kapsamında JOIN sorguları,
-staj filtreleme ve yetkinlik talep raporu üzerinde
-çalıştım.
-
-Filtreleme testlerinin sonuçlarını ve ilgili güvenlik
-kurallarını sorgu-ornekleri.md dosyasında belgeledim.
-
-Dördüncü hafta P2-18a (Issue #34) kapsamında analiz,
-veri modeli, normalizasyon, sorgu örnekleri ve tasarım
-kararlarını teknik rapor içeriğinde bir araya getirdim.
-
-### 9.1. Bireysel katkı kanıtları
-
-
-## 9. Bireysel Katkı Özeti
-
-Projenin analist rolünde kullanıcı ihtiyaçlarının belirlenmesi,
-gereksinimlerin tanımlanması ve teknik dokümantasyon
-çalışmalarında görev aldım.
-
-Birinci hafta P2-01, P2-02 ve P2-03 (Issue #2) kapsamında
-kullanıcı senaryolarını, gereksinimleri, kabul kriterlerini
-ve veri sözlüğünü hazırladım.
-
-İkinci hafta P2-07 kapsamında veritabanı şemasını
-1NF, 2NF ve 3NF kurallarına göre değerlendirdim.
-
-P2-08 ve P2-09 kapsamında sentetik başlangıç verilerinin
-hazırlanması, seed.sql dosyası ve Yetkinlik CRUD
-işlemleri üzerinde çalıştım.
-
-DB-23 hata düzeltmesi kapsamında 1264 hata kodu
-desteğinin eklenmesine katkı sağladım.
-
-Üçüncü hafta P2-11 (Issue #27) kapsamında JOIN sorguları,
-staj filtreleme ve yetkinlik talep raporu üzerinde
-çalıştım.
-
-Filtreleme testlerinin sonuçlarını ve ilgili güvenlik
-kurallarını sorgu-ornekleri.md dosyasında belgeledim.
-
-Dördüncü hafta P2-18a (Issue #34) kapsamında analiz,
-veri modeli, normalizasyon, sorgu örnekleri ve tasarım
-kararlarını teknik rapor içeriğinde bir araya getirdim.
-
-### 9.1. Bireysel katkı kanıtları
-
-| Pull Request | Katkı | Durum |
+| Test grubu | Kapsam | Sonuç |
 |---|---|---|
-| [PR #6](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/6) | P2-01, P2-02, P2-03: Kullanıcı senaryoları, gereksinimler ve veri sözlüğü | Onaylandı ve birleştirildi |
-| [PR #19](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/19) | P2-07, P2-08, P2-09: Normalizasyon, seed.sql ve Yetkinlik CRUD | Onaylandı ve birleştirildi |
-| [PR #24](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/24) | DB-23: 1264 hata kodu desteği | Onaylandı ve birleştirildi |
-| [PR #30](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/30) | P2-11: JOIN sorguları, staj filtreleme ve yetkinlik talep raporu | Onaylandı ve birleştirildi |
+| Veritabanı kısıt testleri (`sql/test-kisit.sql`) | Boş zorunlu alan, geçersiz yabancı anahtar, tekrar kayıt, değer aralığı, silme davranışı (30 kontrol) | Uygulama modunda **29 / 30** geçti; phpMyAdmin varsayılan modunda 27 / 30 |
+| Kurulum testleri (KR-01 – KR-03) | README ile sıfırdan kurulum, `seed.sql` ile CSV verisinin aynılığı, katı modun yarım veri bırakmaması | Hepsi geçti |
+| Ekran testleri (UY) | Firma, yetkinlik, staj detay, ana sayfa, eşleştirme, filtre ve rapor ekranları; geçersiz kimlik ve parametre denemeleri (41 test) | UY-20 ve UY-41 dışında geçti |
+| Öğrenci ve sektör ekranları (PR #38) | Ekleme, düzenleme, silme, tekrar numara/e-posta, firması olan sektörü silme, aralık dışı sınıf, SQL ve HTML enjeksiyonu (45 kontrol) | Hepsi geçti |
+| Yetkinlik atama ekranları (PR #37) | Ekleme, tekrar ekleme, düzey sınırları, güncelleme, kaldırma (64 kontrol) | Hepsi geçti |
 
-## 10. Sonuç ve Nihai Kontrol
+**Bilinen sınır:** DB-14 ve UY-20 aynı nedene dayanır. `utf8mb4_unicode_ci` harmanlaması Türkçe "ı" ile "I" harflerini aynı saymaz; bu yüzden "Yazılım" varken "YAZILIM" ayrı kayıt olarak eklenebilir. Diğer büyük/küçük harf ve ç/c, ş/s, ö/o farkları doğru biçimde aynı sayılır.
+
+**Açık bulgu:** UY-41 (Issue #31): `public/staj-filtre.php` ve `src/staj_filtre.php` dosyaları `<?php` etiketinden önce boş satırla başlıyor. XAMPP'ın varsayılan ayarlarında görünmez; çıktı tamponu kapalı bir sunucuda "headers already sent" uyarısına yol açar. Düzeltmesi, iki dosyanın ilk boş satırının silinmesidir.
+
+Gereksinim-test izlenebilirlik matrisi `test-plani.md` belgesinin 8. bölümündedir (P2-16).
+
+## 9. Bireysel Katkılar
+
+Her üye esas rolünün yanında geliştirici olarak kod ve SQL katkısı vermiştir. Bütün katkılar GitHub'da issue, commit ve onaylı pull request (PR) olarak izlenebilir; `main` dalına yalnızca en az bir onay almış PR'lar birleştirilmiştir.
+
+### 9.1. Berkant Aydın — Lider
+
+Ekibin lideri olarak görevleri issue'lara böldüm, depoyu ve "her değişiklik PR ile, en az bir onayla" kuralını kurdum ve PR'ları inceleyip birleştirdim. Birinci hafta P2-05 kapsamında proje iskeletini, teknoloji kararını ve şema taslağını hazırladım. İkinci hafta P2-06 (Issue #10) kapsamında şema v1'i ve karar belgesini yazdım; bütün sayfaların kullandığı ortak şablonu, veritabanı hatalarını anlaşılır mesaja çeviren `src/hata.php` dosyasını ve katı SQL modunu ekledim, staj CRUD sayfalarını kodladım. Üçüncü hafta P2-12 (Issue #25) kapsamında öğrenci–staj eşleştirme, öğrenci–sektör karşılaştırma ve staj boşluk raporu ekranlarını yazdım; test sırasında bulunan menü ve README sorunlarını (Issue #21, #22) giderdim. P2-20 (Issue #33) kapsamında stajların beklediği ve öğrencilerin sahip olduğu yetkinliklerin uygulama içinden yönetildiği atama ekranlarını geliştirip 64 otomatik kontrolle test ettim. Birleştirme sırasında çıkan belge çakışmalarını iki tarafın içeriğini koruyarak çözdüm.
+
+### 9.2. Hilal Akça — Analist
+
+Projenin analist rolünde kullanıcı ihtiyaçlarının belirlenmesi, gereksinimlerin tanımlanması ve teknik dokümantasyon çalışmalarında görev aldım. Birinci hafta P2-01, P2-02 ve P2-03 (Issue #2) kapsamında kullanıcı senaryolarını, gereksinimleri, kabul kriterlerini ve veri sözlüğünü hazırladım. İkinci hafta P2-07 kapsamında veritabanı şemasını 1NF, 2NF ve 3NF kurallarına göre değerlendirdim; P2-08 ve P2-09 kapsamında `seed.sql` dosyası ve Yetkinlik CRUD işlemleri üzerinde çalıştım. DB-23 hata düzeltmesi kapsamında 1264 hata kodu desteğinin eklenmesine katkı sağladım. Üçüncü hafta P2-11 (Issue #27) kapsamında JOIN sorguları, staj filtreleme ve yetkinlik talep raporu üzerinde çalıştım; filtreleme testlerinin sonuçlarını ve ilgili güvenlik kurallarını `sorgu-ornekleri.md` dosyasında belgeledim. Dördüncü hafta P2-18a (Issue #34) kapsamında analiz, veri modeli, normalizasyon, sorgu örnekleri ve tasarım kararlarını bu raporun içeriğinde bir araya getirdim.
+
+### 9.3. Selin Özbay — Test/Kalite
+
+Test ve kalite rolünde sistemin veri bütünlüğünü ve ekranlarını sistematik olarak sınadım. Birinci hafta P2-04 kapsamında kavramsal (Chen) ve mantıksal (kaz ayağı) ER diyagramı v1'i ve test planı iskeletini hazırladım; ikinci hafta ER diyagramını şema v1 ile karşılaştırarak güncelledim. P2-08 kapsamında 30 kontrol içeren `sql/test-kisit.sql` betiğini yazıp phpMyAdmin ve uygulama modlarında çalıştırdım; sonuçları test planına işledim. P2-09 (Issue #13) kapsamında firma CRUD sayfalarını geliştirdim. Hafta 2 ekranlarını, örnek veriyi ve README kurulumunu test ederek bulduğum sorunları issue olarak açtım (Issue #16, #21, #22). Üçüncü hafta P2-13 (Issue #28) kapsamında eşleştirme, filtre ve rapor ekranlarını test ettim; P2-14 kapsamında bütün kodu güvenli sorgu açısından inceleyip veri güvenliği ve veri minimizasyonu notunu yazdım.
+
+### 9.4. Çağrı Aydemir — Dokümantasyon/Sunum
+
+Dokümantasyon ve sunum rolünde belgelerin yanı sıra kod ve test katkısı da verdim. Birinci hafta (Issue #3) README'yi ve kurulum bölümünü yazdım; tablo başına yedi CSV'den oluşan sentetik örnek veriyi şemanın kısıtlarına karşı test ederek hazırladım, bu veri daha sonra `seed.sql`'in temeli oldu. İkinci hafta (Issue #14, #17) ana sayfayı ve stajın firmasını, sektörünü ve beklenen yetkinliklerini gösteren staj detay sayfasını kodladım; kullanım akışı ve hata mesajları belgelerini yazdım ve kurulumu README'yi izleyerek sıfırdan XAMPP üzerinde doğruladım. Üçüncü hafta (Issue #29) sektör ve öğrenci CRUD sayfalarını yazdım; firması olan sektörün silinememesini ve tekrar eden öğrenci numarası ile e-postanın anlaşılır mesajla engellenmesini sağladım, bu ekranları 45 otomatik kontrolle test ettim. Öğrenci ve sektör listelerine eşleştirme ekranlarına giden kısayollar ekleyerek ekranları birbirine bağladım (P2-15). Dördüncü hafta (Issue #36) README'nin son hâlini, 20 ekranı kapsayan kullanıcı kılavuzunu, bu raporun PDF sürümünü ve sunumu hazırladım. Ayrıca ekip arkadaşlarımın PR'larını yerelde deneyerek inceledim ve onayladım.
+
+### 9.5. Katkı kanıtları (birleştirilmiş PR'lar)
+
+| Üye | Pull Request | Katkı |
+|---|---|---|
+| Berkant Aydın | — (doğrudan, Hafta 1) | P2-05: Proje iskeleti, teknoloji kararı, şema taslağı |
+| | [PR #11](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/11) | P2-06, P2-09: Şema v1, ortak şablon, hata mesajları, staj CRUD |
+| | [PR #26](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/26) | P2-12: Eşleştirme, sektör karşılaştırma, boşluk raporu; menü ve README düzeltmeleri |
+| | [PR #37](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/37) | P2-20: Staj ve öğrenci yetkinlik atama ekranları |
+| Hilal Akça | [PR #6](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/6) | P2-01, P2-02, P2-03: Kullanıcı senaryoları, gereksinimler, veri sözlüğü |
+| | [PR #19](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/19) | P2-07, P2-08, P2-09: Normalizasyon, `seed.sql`, Yetkinlik CRUD |
+| | [PR #24](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/24) | DB-23: 1264 hata kodu desteği |
+| | [PR #30](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/30) | P2-11: JOIN sorguları, staj filtreleme, talep raporu |
+| | [PR #39](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/39) | P2-18a: Teknik rapor içeriği |
+| Selin Özbay | [PR #7](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/7) | P2-04: Test planı iskeleti |
+| | [PR #8](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/8) | P2-04: Kavramsal ve mantıksal ER diyagramı v1 |
+| | [PR #18](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/18) | P2-08, P2-09: Şema kısıt testleri, Firma CRUD |
+| | [PR #23](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/23) | P2-13: Hafta 2 ekran, örnek veri ve kurulum testleri |
+| | [PR #32](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/32) | P2-13, P2-14: Eşleştirme, filtre, rapor testleri; veri güvenliği notu |
+| Çağrı Aydemir | [PR #5](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/5) | P2-17: README ve kurulum bölümü |
+| | [PR #9](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/9) | README'ye ER ve belge bağlantıları; sentetik örnek veri (7 CSV) |
+| | [PR #20](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/20) | P2-10: Ana sayfa, staj detay, kullanım akışı, hata mesajları, kurulum düzeltmesi |
+| | [PR #38](https://github.com/berkantaydn/YG-Proje2-Grup1/pull/38) | P2-10, P2-15: Öğrenci ve sektör CRUD, entegrasyon, belge güncellemeleri |
+
+## 10. Sonuç
 
 Proje kapsamında öğrenci yetkinlikleri ile staj ve
 sektör beklentilerinin karşılaştırılmasını destekleyen
@@ -515,16 +502,11 @@ Yedi tablodan oluşan veritabanı şeması normalizasyon,
 ilişkisel bütünlük ve veri kısıtları açısından
 değerlendirilmiştir.
 
-Staj filtreleme ve yetkinlik talep raporuna ilişkin
-belgelenmiş test sonuçları başarılıdır.
+Uygulama; beş temel kayıt türü için CRUD ekranlarını, öğrenci ve staj yetkinliklerinin atanmasını, öğrenci–staj eşleştirmeyi, öğrenci–sektör karşılaştırmayı, staj boşluk raporunu, staj filtrelemeyi ve yetkinlik talep raporunu içermektedir. Bütün sorgular PDO hazırlanmış sorgularıyla çalışmakta, kullanıcı girdisi SQL metnine eklenmemektedir.
 
-Projenin geliştirme süreci devam ettiğinden bu belge
-mevcut analiz, tasarım ve test belgelerine dayanan
-teknik rapor taslağıdır.
+Veritabanı kısıt testleri, kurulum testleri ve ekran testleri büyük ölçüde başarılıdır. Bölüm 8.1'de iki konu açıklanmıştır: Türkçe "ı/I" karşılaştırmasıyla ilgili bilinen sınır ve iki dosyanın başındaki boş satır (Issue #31).
 
-Nihai teslim öncesinde gereksinimlerin güncel uygulama
-ile uyumu, ekip onayına sunulan öneriler, final testleri
-ve bireysel katkı bağlantıları kontrol edilmelidir.
+Uygulamanın kurulumu README'de, ekranların kullanımı kullanıcı kılavuzunda (`docs/kullanici-kilavuzu.md`, PDF sürümü `docs/teslim/kullanici-kilavuzu.pdf`) anlatılmıştır.
 
 ## 11. Kaynaklar
 
@@ -535,6 +517,10 @@ ve bireysel katkı bağlantıları kontrol edilmelidir.
 - docs/sorgu-ornekleri.md
 - docs/teknoloji-karari.md
 - sql/schema.sql
-- GitHub Issue #2
-- GitHub Issue #27
-- GitHub Issue #34
+- docs/test-plani.md
+- docs/veri-guvenligi.md
+- docs/eslestirme-raporlari.md
+- docs/hata-mesajlari.md
+- docs/kullanici-kilavuzu.md
+- docs/er/er-diyagrami-v1.md
+- GitHub Issue #2, #10, #13, #25, #27, #28, #29, #33, #34, #36
