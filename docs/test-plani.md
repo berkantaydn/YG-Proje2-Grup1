@@ -2,12 +2,12 @@
 
 ## Test Planı
 
-**Görev:** Issue #1 (iskelet), Issue #13 (şema testleri) · **Rol:** Test/Kalite · **Hazırlayan:** Selin Özbay  
-**Sürüm:** 1.2 — Hafta 2 sonu: şema, örnek veri, kurulum ve tüm Hafta 2 ekranları test edildi
+**Görev:** Issue #1 (iskelet), Issue #13 (şema testleri), Issue #28 (P2-13, P2-14) · **Rol:** Test/Kalite · **Hazırlayan:** Selin Özbay  
+**Sürüm:** 1.3 — Hafta 3: eşleştirme, filtre ve rapor ekranları, P2-13 özeti, P2-14 kod incelemesi
 
 ## 1. Amaç ve kapsam
 
-Bu belge, sistemin veri bütünlüğünü, CRUD işlevlerini, raporlarını ve güvenli sorgu kullanımını nasıl test edeceğimizi tanımlar. Hafta 1'de iskelet ve ilk negatif test fikirleri hazırlanmıştır. Hafta 2'de DB testleri `sql/schema.sql` (şema v1) üzerinde çalıştırılmış, sonuçlar Bölüm 6'ya işlenmiş; Firma (Bölüm 6.7), Yetkinlik (6.8), staj detay ve ana sayfa (6.9) ekranları ile kurulum adımları (6.10) test edilmiştir.
+Bu belge, sistemin veri bütünlüğünü, CRUD işlevlerini, raporlarını ve güvenli sorgu kullanımını nasıl test edeceğimizi tanımlar. Hafta 1'de iskelet ve ilk negatif test fikirleri hazırlanmıştır. Hafta 2'de DB testleri `sql/schema.sql` (şema v1) üzerinde çalıştırılmış, sonuçlar Bölüm 6'ya işlenmiş; Firma (Bölüm 6.7), Yetkinlik (6.8), staj detay ve ana sayfa (6.9) ekranları ile kurulum adımları (6.10) test edilmiştir. Hafta 3'te eşleştirme ve boşluk raporları (6.11), staj filtresi ve talep raporu (6.12) test edilmiş; geçersiz FK, boş zorunlu alan ve tekrar veri testleri bir arada özetlenmiş (6.13) ve bütün kod güvenli sorgu açısından incelenmiştir ([`veri-guvenligi.md`](veri-guvenligi.md)).
 
 Belge ileride şu görevlerin temelini oluşturur:
 
@@ -190,17 +190,17 @@ Kanıt: [phpMyAdmin sonuç tablosu](ekran-goruntuleri/test-kisit-phpmyadmin.png)
 
 | Kimlik | Test | Girdi | Beklenen sonuç | İlgili | Durum |
 |---|---|---|---|---|---|
-| UY-01 | Boş zorunlu alan | Öğrenci formunda ad alanı boş veya yalnızca boşluk | Kayıt yapılmaz; hangi alanın eksik olduğu anlaşılır biçimde yazılır | NFR-04 | Ekran yok |
-| UY-02 | Hatalı e-posta | `ada.example.com` | Kayıt yapılmaz; e-posta biçim hatası gösterilir | NFR-04 | Ekran yok |
-| UY-03 | Formdan geçersiz düzey | Düzey alanına 6 (veya tarayıcı aracıyla gönderilen 6) | Kayıt yapılmaz; 1–5 aralığı hatırlatılır | AC-02.4, NFR-04 | Ekran yok |
+| UY-01 | Boş zorunlu alan | Öğrenci formunda ad alanı boş veya yalnızca boşluk | Kayıt yapılmaz; hangi alanın eksik olduğu anlaşılır biçimde yazılır | NFR-04 | Bekliyor: öğrenci ekranı (#29). Firma (UY-07) ve Yetkinlik (UY-18) için geçti |
+| UY-02 | Hatalı e-posta | `ada.example.com` | Kayıt yapılmaz; e-posta biçim hatası gösterilir | NFR-04 | Bekliyor: öğrenci ekranı (#29) |
+| UY-03 | Formdan geçersiz düzey | Düzey alanına 6 (veya tarayıcı aracıyla gönderilen 6) | Kayıt yapılmaz; 1–5 aralığı hatırlatılır | AC-02.4, NFR-04 | Bekliyor: öğrenci–yetkinlik atama ekranı yok. Veri tabanı katmanı geçti (DB-17, DB-23); 1264 için anlaşılır mesaj PR #24 ile geldi |
 | UY-04 | Formdan ters tarih | Bitiş tarihi başlangıçtan önce | Kayıt yapılmaz; açıklayıcı mesaj gösterilir | AC-07.3, NFR-04 | Geçti (Staj formu, 28.11.2026): "Bitiş tarihi başlangıç tarihinden önce olamaz." |
-| UY-05 | Tekrar kayıt mesajı | Var olan öğrenci numarasıyla kayıt | Teknik hata (SQLSTATE, tablo adı) yerine kullanıcı dostu mesaj | AC-01.4, NFR-04 | Öğrenci ekranı yok. Firma için UY-09: Geçti |
-| UY-06 | Bağlı kaydı silme mesajı | Firması olan sektörü ekrandan silme | Silinmez; neden silinemediği açıklanır | AC-05.2 | Ekran yok |
-| GV-01 | SQL enjeksiyonu (arama/filtre) | `' OR '1'='1` | Tüm kayıtlar dönmez; sorgu yapısı bozulmaz | NFR-06 | Ekran yok |
+| UY-05 | Tekrar kayıt mesajı | Var olan öğrenci numarasıyla kayıt | Teknik hata (SQLSTATE, tablo adı) yerine kullanıcı dostu mesaj | AC-01.4, NFR-04 | Bekliyor: öğrenci ekranı (#29). Firma (UY-09) ve Yetkinlik (UY-19) için geçti |
+| UY-06 | Bağlı kaydı silme mesajı | Firması olan sektörü ekrandan silme | Silinmez; neden silinemediği açıklanır | AC-05.2 | Bekliyor: sektör ekranı (#29). Veri tabanı katmanı geçti (DB-25); aynı davranış Yetkinlik ekranında geçti (UY-24) |
+| GV-01 | SQL enjeksiyonu (arama/filtre) | `' OR '1'='1` | Tüm kayıtlar dönmez; sorgu yapısı bozulmaz | NFR-06 | Geçti (08.12.2026, staj filtresi ve üç rapor ekranı): `' OR '1'='1`, `1 OR 1=1`, `1;DROP TABLE staj`, `1' --` reddedildi, tablolar değişmedi (Bölüm 6.11, 6.12) |
 | GV-02 | SQL enjeksiyonu (form) | `'; DROP TABLE ogrenci; --` | Metin olduğu gibi saklanır veya reddedilir; tablo silinmez | NFR-06 | Geçti (Firma ve Yetkinlik formları): metin olduğu gibi saklandı, `ogrenci` ve `staj` tabloları yerinde |
-| GV-03 | HTML/JS girdisi | Firma adı: `<script>alert(1)</script>` | Listede metin olarak görünür, betik çalışmaz (`htmlspecialchars`) | NFR-06 | Geçti (Firma, Yetkinlik, Staj listeleri ve staj detay başlığı): metin olarak göründü, betik çalışmadı |
-| GV-04 | Kod incelemesi | `src/` ve `public/` altındaki tüm SQL'ler | Kullanıcı girdisi SQL metnine birleştirilmemiş; `prepare()` + `execute()` kullanılmış | NFR-06 | Geçti (Hafta 2 sonu): `src/staj.php`, `src/firma.php`, `src/yetkinlik.php`, `src/staj_detay.php` tüm sorgularda `prepare()` + `execute()`; `public/index.php` sayımında tablo adı koddaki sabit listeden gelir, kullanıcıdan gelmez. Yeni ekranlar yazıldıkça tekrarlanacak |
-| GV-05 | Veri gizliliği | Seed ve demo verileri | Gerçek ad, öğrenci no veya kişisel e-posta yok | NFR-05 | Geçti (`data/seed-taslak/` ve aynı veriyi taşıyan `sql/seed.sql`): e-postalar yalnızca `@example.com`, web adresleri `.example`; adlar sentetik |
+| GV-03 | HTML/JS girdisi | Firma adı: `<script>alert(1)</script>` | Listede metin olarak görünür, betik çalışmaz (`htmlspecialchars`) | NFR-06 | Geçti (Firma, Yetkinlik, Staj listeleri, staj detay, eşleştirme ve boşluk raporu başlıkları, filtre alan değeri): metin olarak göründü, betik çalışmadı |
+| GV-04 | Kod incelemesi | `src/` ve `public/` altındaki tüm SQL'ler | Kullanıcı girdisi SQL metnine birleştirilmemiş; `prepare()` + `execute()` kullanılmış | NFR-06 | Geçti (08.12.2026, P2-14): 28 PHP dosyasının hepsi incelendi (PR #26 dahil). Kullanıcı girdisi her yerde doğrulanıp parametre olarak bağlanıyor; SQL'e değişken giren yerlerin hepsi koddaki sabitler. Dosya dosya tablo: [`veri-guvenligi.md`](veri-guvenligi.md) Bölüm 3 |
+| GV-05 | Veri gizliliği | Seed ve demo verileri | Gerçek ad, öğrenci no veya kişisel e-posta yok | NFR-05 | Geçti (`data/seed-taslak/` ve aynı veriyi taşıyan `sql/seed.sql`): e-postalar yalnızca `@example.com`, web adresleri `.example`; adlar sentetik. E-posta hiçbir ekranda gösterilmiyor. Ayrıntı: [`veri-guvenligi.md`](veri-guvenligi.md) |
 | TR-01 | Türkçe karakter | `Işık Ölçüm Çözümleri` ekle, listele, güncelle, ara | Karakterler bozulmaz; aramada bulunur | NFR-09 | Kısmen (Firma): ekle, listele, güncelle bozulmadan çalıştı: Geçti. `seed.sql`'deki Türkçe adlar da doğru yükleniyor. Arama ekranı henüz yok |
 
 ### 6.7 Firma ekranı testleri (Issue #13)
@@ -249,7 +249,7 @@ Ekranlar: `public/staj-detay.php`, `public/index.php` (Çağrı Aydemir). Tarih:
 | UY-28 | Staj detayı | `staj-detay.php?id=1` | Başlık, firma, sektör ve beklenen yetkinlikler doğru | FR-07, FR-08 | Geçti: Backend Stajyeri, Örnek Yazılım A.Ş., Yazılım; SQL 4, PHP 3, Docker 2 (örnek verideki KS-03 senaryosuyla aynı) |
 | UY-29 | Geçersiz kimlik | `?id=abc`, `?id=999999`, kimliksiz | Hata sayfası yerine listeye dönüş ve mesaj | NFR-04 | Geçti: "Geçersiz kayıt." / "Staj kaydı bulunamadı." |
 | UY-30 | Beklentisi olmayan staj | Yeni staj, başlığı `<b>Beklentisiz</b> Staj` | "Henüz beklenen yetkinlik tanımlanmamış"; başlık düz metin | FR-08, NFR-06 | Geçti |
-| UY-31 | Ana sayfa ve menü | `index.php`, üst menü | Kayıt sayıları doğru; sayfası olmayan bölüm kırık bağlantı vermez | NFR-04 | Ana sayfa geçti (9/12/4/6/8, eksik iki bölümde "hazırlanıyor"). **Kaldı:** üst menüdeki Öğrenciler ve Sektörler bağlantıları 404 veriyor → Issue #22 |
+| UY-31 | Ana sayfa ve menü | `index.php`, üst menü | Kayıt sayıları doğru; sayfası olmayan bölüm kırık bağlantı vermez | NFR-04 | Ana sayfa geçti (9/12/4/6/8, eksik iki bölümde "hazırlanıyor"). **Kaldı:** üst menüdeki Öğrenciler ve Sektörler bağlantıları 404 veriyor → Issue #22. **Yeniden test (08.12.2026, PR #26):** kırık bağlantı kalmadı; iki bölüm "(hazırlanıyor)" yazıyor, diğer 7 bağlantı 200 döndü |
 
 ### 6.10 Kurulum testleri (KR)
 
@@ -257,23 +257,74 @@ README "Kurulum" adımları izlenerek boş veri tabanında yapıldı. Tarih: 01.
 
 | Kimlik | Test | Beklenen sonuç | İlgili | Durum |
 |---|---|---|---|---|
-| KR-01 | README ile kurulum: `schema.sql`, örnek veri, bağlantı testi, ana sayfa | Her adım hatasız; bağlantı testinde 7 tablo | NFR-07 | Geçti (`schema.sql` + `seed.sql` hatasız, bağlantı testi başarılı). **Not:** README 5. adım hâlâ CSV yüklemeyi anlatıyor, `seed.sql`'den söz etmiyor → Issue #21 |
+| KR-01 | README ile kurulum: `schema.sql`, örnek veri, bağlantı testi, ana sayfa | Her adım hatasız; bağlantı testinde 7 tablo | NFR-07 | Geçti (`schema.sql` + `seed.sql` hatasız, bağlantı testi başarılı). **Not:** README 5. adım hâlâ CSV yüklemeyi anlatıyor, `seed.sql`'den söz etmiyor → Issue #21. **Yeniden test (08.12.2026, PR #26):** 5. adım artık `sql/seed.sql`'i anlatıyor |
 | KR-02 | `seed.sql` verisi CSV'lerle aynı mı? | 7 tabloda satır satır aynı | P2-08 | Geçti: 4/12/9/6/8/31/27, fark yok |
 | KR-03 | `seed.sql` katı modu (Issue #16 doğrulaması) | Hatalı bir değer içe aktarmayı durdurur, yarım veri kalmaz | Issue #16 | Geçti: 21 karakterlik öğrenci no ile 1406 hatası, 7 tabloda 0 satır. Katı mod satırı silinince aynı değer sessizce 20 karaktere kesildi; yani satır gerçekten işe yarıyor. Issue #16 kapatıldı |
+
+### 6.11 Eşleştirme ve boşluk raporları (PR #26, Issue #28)
+
+Ekranlar: `public/eslestirme.php` (FR-09), `public/sektor-karsilastirma.php` (FR-13), `public/bosluk-raporu.php` (FR-12); sorgular `src/eslestirme.php` (Berkant Aydın). PR #26'nın dalı güncel `main` ile birleştirilerek test edildi (çakışma yok; PR #26 08.12.2026'da birleşti); `schema.sql` + `seed.sql` kurulu. Tarih: 08.12.2026.
+
+**RP kayıtlarının bağımsız doğrulaması.** `docs/eslestirme-raporlari.md` Bölüm 5'teki sonuçlar, rapor fonksiyonları kullanılmadan, ham tablolardan (her tablo ayrı `SELECT`, JOIN yok) PHP'de yeniden hesaplanıp karşılaştırıldı. **324 kontrol, 0 fark.**
+
+| Kimlik | Ne doğrulandı | İlgili | Durum |
+|---|---|---|---|
+| RP-01 | S0001 × Backend Stajyeri: SQL (min 4, öğrenci 2) yetersiz, PHP (3, 3) karşılanan, Docker (2, kayıt yok) bulunmayan | AC-09.1, KS-03 | Geçti |
+| RP-02 | 9 öğrenci × 8 staj = 72 eşleşmenin her satırı (min düzey, öğrenci düzeyi, durum), min düzeye göre azalan sıra, durum sayıları | FR-09, AC-09.2 | Geçti |
+| RP-03 | 9 öğrenci × 4 sektör = 36 karşılaştırma: talep eden staj sayısı, sektör beklentisi (en yüksek minimum), durum | FR-13, AC-13.1 | Geçti |
+| RP-04 | Sektör karşılaştırmasında talep sayısına göre azalan sıralama | FR-13 | Geçti |
+| RP-05 | 8 stajın boşluk raporu: her yetkinlikte eksik öğrenci listesi; sayı = listedeki öğrenci sayısı; SQL ≥ 4 olan öğrenci eksik görünmez | FR-12, AC-12.1, AC-12.2 | Geçti |
+
+**Ekran testleri (HTTP isteğiyle).**
+
+| Kimlik | Test | Girdi | Beklenen sonuç | İlgili | Durum |
+|---|---|---|---|---|---|
+| UY-32 | Eşleştirme (pozitif) | `eslestirme.php?ogrenci_id=1&staj_id=1` | SQL yetersiz, PHP karşılanan, Docker bulunmayan | AC-09.1 | Geçti |
+| UY-33 | Eşleştirmede geçersiz seçim (negatif) | `ogrenci_id` = `abc`, `0`, `-5`, `1 OR 1=1`, `1;DROP TABLE staj`, `999999`; staj seçilmemiş | Hata sayfası yerine anlaşılır mesaj | NFR-04, NFR-06 | Geçti: "Geçersiz seçim…", "Seçilen öğrenci bulunamadı.", "…hem öğrenci hem staj seçmelisiniz." |
+| UY-34 | Beklentisiz staj | Başlığı `<b>Beklentisiz</b> Staj` olan yeni staj; eşleştirme ve boşluk raporu | Açıklayıcı mesaj, tablo yok; başlık düz metin | AC-09.3, NFR-06 | Geçti |
+| UY-35 | Sektör karşılaştırma (pozitif) | `sektor-karsilastirma.php?ogrenci_id=1&sektor_id=1` | 7 yetkinlik, talep sayısına göre sıralı, doğru durumlar | AC-13.1 | Geçti (RP-03 ile aynı değerler) |
+| UY-36 | Stajsız sektör ve geçersiz sektör (negatif) | Stajı olmayan yeni sektör; `sektor_id=abc` | Açıklayıcı mesaj; "Geçersiz seçim…" | AC-13.2, NFR-04 | Geçti |
+| UY-37 | Boşluk raporu | `bosluk-raporu.php?staj_id=1`; `staj_id=1' OR '1'='1` | Rapor açılır; enjeksiyon denemesi reddedilir | FR-12, NFR-06 | Geçti |
+
+### 6.12 Staj filtresi ve talep raporu (PR #30, Issue #28)
+
+Ekranlar: `public/staj-filtre.php` (FR-10), `public/talep-raporu.php` (FR-11); sorgular `src/staj_filtre.php`, `src/yetkinlik_raporu.php` (Hilal Akça). `main` üzerinde, `schema.sql` + `seed.sql` ile. Tarih: 08.12.2026.
+
+| Kimlik | Test | Girdi | Beklenen sonuç | İlgili | Durum |
+|---|---|---|---|---|---|
+| RP-10 | Filtrenin bütün kombinasyonları (bağımsız doğrulama) | 13 yetkinlik × 7 alan × 7 firma × 5 sektör × 6 düzey seçeneği = 19.110 kombinasyon | Her kombinasyonda sonuç, ham tablolardan hesaplananla aynı | FR-10, AC-10.1, AC-10.3 | Geçti: 0 fark |
+| RP-11 | Talep raporu (bağımsız doğrulama) | 12 yetkinlik | Staj sayıları doğru; azalan sıra; eşitlikte ada göre | FR-11, AC-11.1, AC-11.2 | Geçti: SQL 5, Git 4, PHP 4, HTML/CSS 3, … |
+| UY-38 | Filtre (pozitif) | Filtresiz; Yazılım; SQL + düzey ≥ 3; beş filtre birlikte | 8, 4, 4, 1 staj; "Filtreleri temizle" 8'e döner | AC-10.1 – AC-10.3 | Geçti |
+| UY-39 | Filtre (negatif) | Uyumsuz firma + sektör; `firma_id=abc`; `min_duzey` 0 ve 6; listede olmayan alan; `alan[]=x` | "Sonuç bulunamadı."; "Geçersiz filtre değeri." / "Geçersiz alan." | AC-10.4, NFR-04 | Geçti |
+| UY-40 | Talep raporu ekranı | `talep-raporu.php` | 12 satır, ilk sırada SQL 5 | FR-11 | Geçti |
+| UY-41 | Sayfa çıktısının başı | `staj-filtre.php` yanıtının ilk baytları; çıktı tamponu kapalı sunucu | `<!DOCTYPE html>` ile başlar, PHP uyarısı yok | NFR-04 | **Kaldı:** iki dosya `<?php`'den önce boş satırla başlıyor; yanıt `\r\n\r\n<!DOCTYPE` ile başlıyor. XAMPP'ta (tampon açık) görünmüyor; tampon kapalıyken "headers already sent" uyarıları → Issue #31 |
+
+### 6.13 P2-13 özeti: geçersiz FK, boş zorunlu alan, tekrar veri
+
+Eylem planındaki P2-13 ölçütü üç durumun kontrol edilmesini ister. Her durum hem veri tabanı katmanında (DB) hem ekranlarda (UY) pozitif ve negatif testlerle sınanmıştır; beklenen ve gerçek sonuçlar ilgili bölümdeki tablolardadır.
+
+| Durum | Negatif testler (reddedilmeli) | Pozitif testler (kabul edilmeli) | Sonuç |
+|---|---|---|---|
+| Geçersiz yabancı anahtar | DB-06 – DB-09 (1452); UY-08 (olmayan sektör); UY-29, UY-33 (olmayan staj / öğrenci kimliği) | UY-13 (geçerli sektörle firma); UY-22 (yeni yetkinlik); DB-27, DB-28 (CASCADE ile silme) | Hepsi geçti |
+| Boş zorunlu alan | DB-01, DB-04, DB-05 (1048); DB-02 (1364, uygulama modunda); UY-07, UY-18 (boş ad, seçilmemiş sektör) | DB-03 (veri tabanı boş metni kabul eder, uygulama reddeder → UY-07, UY-18) | Hepsi geçti; DB-02 yalnızca phpMyAdmin'in katı olmayan modunda kalır (Bölüm 2) |
+| Tekrar veri | DB-10 – DB-16 (1062); UY-09, UY-10, UY-19 (aynı ad, büyük/küçük harf farkı dahil) | UY-13, UY-22 (farklı adla ekleme) | DB-14 ve UY-20 dışında geçti (Türkçe ı/I bilinen sınırı) |
+
+Öğrenci ve sektör ekranları (#29) gelince UY-01, UY-02, UY-05, UY-06 aynı tabloya eklenecek.
 
 ## 7. Hata kaydı
 
 Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx: kısa açıklama`. Issue gövdesinde test kimliği, adımlar, beklenen ve gerçekleşen sonuç, hata kodu veya ekran görüntüsü yer alır. Düzeltme PR'ı ilgili issue'ya bağlanır ve test yeniden çalıştırılır.
 
-**Hafta 2'de açılanlar:**
+**Açılan hata kayıtları:**
 
-| Issue | Bulgu | Durum (01.12.2026) |
+| Issue | Bulgu | Durum (08.12.2026) |
 |---|---|---|
-| #15 | DB-23: `src/hata.php` 1264 kodunu tanımıyor | Açık |
+| #15 | DB-23: `src/hata.php` 1264 kodunu tanımıyor | Düzeltildi (PR #24, Hilal); 1264 ve diğer 8 hata kodunun mesajı karşılaştırılarak doğrulandı (regresyon yok); kapatıldı |
 | #16 | DB-02/DB-24: `seed.sql` katı mod olmadan yükleniyordu | Düzeltildi (PR #19), doğrulandı (KR-03), kapatıldı |
 | #17 | README ve bağlantı testi silinen şema dosyasını gösteriyordu | Düzeltildi (PR #20), doğrulandı (KR-01), kapandı |
-| #21 | KR-01: README 5. adım `seed.sql`'den söz etmiyor | Açık |
-| #22 | UY-31: menüdeki Öğrenciler ve Sektörler bağlantıları 404 | Açık |
+| #21 | KR-01: README 5. adım `seed.sql`'den söz etmiyor | Düzeltildi (PR #26), doğrulandı (KR-01 yeniden test); PR #26 birleşti, kapandı |
+| #22 | UY-31: menüdeki Öğrenciler ve Sektörler bağlantıları 404 | Düzeltildi (PR #26), doğrulandı (UY-31 yeniden test); PR #26 birleşti, kapandı |
+| #31 | UY-41: `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | Açık |
 
 ## 8. İzlenebilirlik matrisi (P2-16'da tamamlanacak)
 
@@ -281,37 +332,42 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 |---|---|---|
 | FR-01 Öğrenci profili | DB-01, DB-02, DB-10, DB-11, UY-01, UY-02, UY-05 | — |
 | FR-02 Öğrenci yetkinlik | DB-08, DB-15, DB-17, DB-18, DB-23, UY-03 | — |
-| FR-03 Profil özeti | (RP testleri eklenecek) | — |
+| FR-03 Profil özeti | (öğrenci ekranı gelince eklenecek, #29) | — |
 | FR-04 Yetkinlik sözlüğü | DB-12, DB-26, UY-18 – UY-27 | UY-20 dışında geçti (UY-20: ı/I bilinen sınırı) |
 | FR-05 Sektör | DB-14, DB-25, UY-06 | — |
 | FR-06 Firma | DB-04, DB-06, DB-13, DB-28, UY-07 – UY-17 | Hepsi geçti (01.12.2026) |
 | FR-07 Staj | DB-05, DB-07, DB-21, DB-22, UY-04, UY-28, UY-29 | Hepsi geçti |
 | FR-08 Staj yetkinlik | DB-09, DB-16, DB-19, UY-28, UY-30 | Hepsi geçti (yetkinlik beklentisi ekleme ekranı henüz yok) |
-| FR-09 – FR-13 Karşılaştırma, filtre, raporlar | (RP testleri P2-11 / P2-12 sonrası eklenecek) | — |
+| FR-09 Öğrenci–staj boşluk analizi | RP-01, RP-02, UY-32 – UY-34 | Hepsi geçti |
+| FR-10 Filtreleme | RP-10, UY-38, UY-39, UY-41 | UY-41 dışında geçti (#31) |
+| FR-11 Talep raporu | RP-11, UY-40 | Hepsi geçti |
+| FR-12 Staj boşluk raporu | RP-05, UY-34, UY-37 | Hepsi geçti |
+| FR-13 Sektör karşılaştırma | RP-03, RP-04, UY-35, UY-36 | Hepsi geçti |
 | NFR-01 Veri bütünlüğü | DB-01 – DB-24, UY-11, UY-21 | Uygulama modunda DB-14 dışında geçti |
 | NFR-02 İlişkisel silme | DB-25 – DB-28, UY-15, UY-24 | Hepsi geçti |
-| NFR-04 Girdi doğrulama | DB-03, UY-01 – UY-05, UY-07 – UY-31 | Staj, Firma, Yetkinlik ve staj detay ekranlarında geçti; UY-31 menü bağlantısı kaldı (#22); öğrenci ekranı yok |
-| NFR-05 Gizlilik | GV-05 | Geçti |
-| NFR-06 Güvenli sorgu | GV-01 – GV-04, UY-12, UY-16, UY-25 | GV-01 dışında geçti (arama ekranı yok) |
-| NFR-07 Kurulabilirlik | KR-01 – KR-03 | Geçti; README 5. adım güncellenmeli (#21) |
+| NFR-04 Girdi doğrulama | DB-03, UY-01 – UY-05, UY-07 – UY-41 | Mevcut bütün ekranlarda geçti (UY-31 PR #26 ile düzeldi); UY-41 kaldı (#31); öğrenci ve sektör ekranları bekleniyor (#29) |
+| NFR-05 Gizlilik | GV-05 | Geçti ([`veri-guvenligi.md`](veri-guvenligi.md)) |
+| NFR-06 Güvenli sorgu | GV-01 – GV-04, UY-12, UY-16, UY-25, UY-33, UY-37, UY-39 | Hepsi geçti; 28 dosyanın kod incelemesi [`veri-guvenligi.md`](veri-guvenligi.md) |
+| NFR-07 Kurulabilirlik | KR-01 – KR-03 | Geçti; README 5. adım PR #26 ile düzeldi (#21) |
 | NFR-09 Karakter kodlaması | DB-14, TR-01, UY-20 | Kısmen: Türkçe karakterler bozulmuyor; ı/I karşılaştırması bilinen sınır |
 
 ## 9. Açık noktalar
 
 - **Katı mod (DB-02, DB-24):** Uygulama için çözüldü (`src/db.php`, PR #11); örnek veri için de çözüldü (`seed.sql` başındaki katı mod satırı, PR #19, Issue #16 kapatıldı, KR-03). phpMyAdmin'den elle yazılan SQL hâlâ varsayılan modla çalışır; bu yüzden DB-02 ve DB-24 o modda "Kaldı" olarak kalır.
-- **DB-23:** Negatif düzey iki modda da 1264 koduyla reddedildi (Bölüm 2'deki "önce 0'a çekilir" tahmini gerçekleşmedi; kayıt saklanmıyor). Ancak `src/hata.php` 1264 kodunu tanımıyor ve kullanıcıya genel mesaj gösteriyor. Öğrenci ve yetkinlik formlarında düzey/sınıf alanları için anlaşılır mesaj gerekir. → Issue #15
+- **DB-23:** Negatif düzey iki modda da 1264 koduyla reddedildi (Bölüm 2'deki "önce 0'a çekilir" tahmini gerçekleşmedi; kayıt saklanmıyor). `src/hata.php` 1264 kodunu tanımıyordu (Issue #15); PR #24 ile düzeltildi ve doğrulandı.
 - **DB-14 (Türkçe ı/I):** `utf8mb4_unicode_ci` "YAZILIM" ile "Yazılım"ı farklı sayıyor; aynı sektör iki kez eklenebiliyor. Ekip bunu bilinen sınır olarak kabul etti (`docs/sema-v1.md` karar 3); bu yüzden Bölüm 4'teki "kalan her test için issue" ölçütüne istisna olarak ayrı issue açılmadı. Aynı sınır Yetkinlik ekranında da görüldü: "TAKIM ÇALIŞMASI" ikinci kayıt olarak eklenebiliyor (UY-20). Sektör ve yetkinlik formlarında uygulama katmanında Türkçe kurala göre küçük harfe çevirerek kontrol yapılabilir.
 - **Yinelenen kayıt mesajı:** Firma formu aynı ad için "… adıyla kayıtlı bir firma zaten var" diyor; Yetkinlik formu `src/hata.php`'nin genel "Bu kayıt zaten var" mesajını gösteriyor. İkisi de anlaşılır (AC-04.4 karşılanıyor); ekranlar arasında birlik için yetkinlik mesajı da ada özel yapılabilir. Hata değil, öneri.
 - Boş metin ve e-posta biçimi veri tabanında yakalanmadığı için uygulama katmanı doğrulaması (UY-01, UY-02) zorunludur.
-- **Kurulum:** #17 düzeltildi (README ve bağlantı testi artık `schema.sql`'i gösteriyor). README 5. adım `seed.sql`'den söz etmiyor → Issue #21.
-- **Menü:** Öğrenciler ve Sektörler sayfaları yok, menü bağlantıları 404 veriyor → Issue #22.
-- Öğrenci ve sektör ekranları ile öğrenci–yetkinlik / staj–yetkinlik atama ekranları yazıldıkça UY-01 – UY-03, UY-05, UY-06 ve GV-01 çalıştırılacaktır (Hafta 3).
+- **Kurulum ve menü:** #17 düzeltildi; #21 (README 5. adım) ve #22 (menüde 404) PR #26 ile düzeltildi, doğrulandı ve kapandı.
+- **Baştaki boş satır (UY-41):** `staj-filtre.php` ve `src/staj_filtre.php` → Issue #31.
+- **Güvenlik sınırları:** Kimlik doğrulama ve CSRF koruması yok; `baglanti-testi.php` teknik bilgi gösteriyor. Ders kapsamında bilinçli; ayrıntı ve öneriler [`veri-guvenligi.md`](veri-guvenligi.md) Bölüm 5.
+- Öğrenci ve sektör ekranları (#29) yazılınca UY-01, UY-02, UY-05, UY-06 ve FR-03 testleri çalıştırılacak; öğrenci–yetkinlik atama ekranı gelince UY-03.
 
 ## 10. Kaynaklar
 
 - Proje 2 Teknik Proje Dokümanı, bölüm 5, 8, 12.
 - Dört Haftalık Eylem Planı, P2-13, P2-14, P2-15, P2-16 ve Bölüm 5 (izlenebilirlik örneği).
-- `sql/schema.sql` (şema v1), [`sema-v1.md`](sema-v1.md), `sql/test-kisit.sql`, [`gereksinimler.md`](gereksinimler.md) ve [`veri-sozlugu.md`](veri-sozlugu.md) (sürüm 1.1), `sql/seed.sql`, README "Kurulum", GitHub Issue #1, #13, #15, #16, #17, #21, #22.
+- `sql/schema.sql` (şema v1), [`sema-v1.md`](sema-v1.md), `sql/test-kisit.sql`, [`gereksinimler.md`](gereksinimler.md) ve [`veri-sozlugu.md`](veri-sozlugu.md) (sürüm 1.1), `sql/seed.sql`, README "Kurulum", [`eslestirme-raporlari.md`](eslestirme-raporlari.md) (PR #26), [`sorgu-ornekleri.md`](sorgu-ornekleri.md), [`veri-guvenligi.md`](veri-guvenligi.md), GitHub Issue #1, #13, #15, #16, #17, #21, #22, #28, #31.
 
 ## 11. Sürüm geçmişi
 
@@ -320,3 +376,4 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 | 1.0 | İlk iskelet: test ortamı, test türleri, giriş/çıkış ölçütleri, ön veri, 28 DB testi ve 12 uygulama/güvenlik test fikri, izlenebilirlik matrisi taslağı. |
 | 1.1 | DB-01 – DB-28 `sql/schema.sql` üzerinde iki modda çalıştırıldı (Bölüm 6.0; `sql/test-kisit.sql`). Firma ekranı testleri UY-07 – UY-17 eklendi ve çalıştırıldı. UY-04, GV-02 – GV-05, TR-01 sonuçları yazıldı. Bulgular için #15, #16, #17 açıldı; açık noktalar güncellendi. |
 | 1.2 | `schema.sql` + `seed.sql` ile DB testleri yeniden çalıştırıldı (sonuç aynı). Yetkinlik ekranı (UY-18 – UY-27), staj detay ve ana sayfa (UY-28 – UY-31), kurulum (KR-01 – KR-03) testleri eklendi ve çalıştırıldı. #16 ve #17 doğrulandı; yeni bulgular için #21 ve #22 açıldı. GV-04 Hafta 2 ekranlarının tümünü kapsıyor. İzlenebilirlik matrisine sonuçlar ve NFR-07 eklendi. |
+| 1.3 | Hafta 3 (Issue #28): eşleştirme ve boşluk raporları (RP-01 – RP-05 bağımsız doğrulama, UY-32 – UY-37), staj filtresi ve talep raporu (RP-10, RP-11, UY-38 – UY-41) eklendi ve çalıştırıldı. GV-01 ve GV-04 tamamlandı (28 dosya; `veri-guvenligi.md`). P2-13 özeti (6.13). #15 kapandı; #21 ve #22 PR #26'da doğrulandı; #31 açıldı. İzlenebilirlik matrisine FR-09 – FR-13 eklendi. |
