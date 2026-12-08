@@ -3,7 +3,7 @@
 ## P2-10 — Kullanım Akışı
 
 **Görev:** Issue #14, Issue #29 · **Rol:** Dokümantasyon/Sunum · **Hazırlayan:** Çağrı Aydemir
-**Sürüm:** 1.2 — Hafta 4, teslim sürümü
+**Sürüm:** 1.3 — Hafta 4, teslim sürümü (yeni arayüzle güncellendi)
 
 ## 1. Amaç ve ön koşul
 
@@ -27,13 +27,13 @@ http://localhost/YG-Proje2-Grup1/public/
 
 Tarayıcıda uygulamanın adresini açın.
 
-Ana sayfada projenin kısa açıklaması ve beş bölüm görünür: Öğrenciler, Yetkinlikler, Sektörler, Firmalar ve Stajlar. Her kartta o bölümdeki kayıt sayısı ve bölüme giden bir düğme vardır. Üst menüde bu beş bölümün yanında eşleştirme ve rapor ekranları da yer alır.
+Ana sayfada bütün ekranlar üç hat üzerinde görünür: **Kayıtlar** (Öğrenciler, Yetkinlikler, Sektörler, Firmalar, Stajlar; durakların altında kayıt sayıları), **Atamalar** ve **Raporlar**. Her durak bir sayfadır. Soldaki menü aynı üç hattı her sayfada gösterir.
 
 ![Ana sayfa](ekran-goruntuleri/akis-01-ana-sayfa.png)
 
 ### Adım 2 — Staj listesine geçin
 
-Üst menüden veya Stajlar kartındaki **Stajlar sayfasına git** düğmesinden staj listesini açın.
+Soldaki menüden ya da ana sayfadaki **Stajlar** durağından staj listesini açın.
 
 Listede her stajın başlığı, firması, alanı, tarih aralığı ve durumu görünür. Deniz, **Alan** sütununda `backend` yazan ve **Durum** sütununda **Açık** olan stajlara bakar:
 
@@ -67,7 +67,7 @@ Deniz şimdi bu beklentileri kendi yetkinlikleriyle karşılaştırmak ister. Bu
 
 ### Adım 5 — Öğrenci listesinden eşleştirmeyi başlatın
 
-Üst menüden **Öğrenciler** sayfasını açın.
+Soldaki menüden **Öğrenciler** sayfasını açın.
 
 Listede her öğrencinin numarası, adı soyadı, e-postası, bölümü, sınıfı ve kaç yetkinlik kaydı olduğu görünür. **Deniz Örnek (S0001)** satırındaki **Eşleştir** düğmesine basın.
 
@@ -77,9 +77,9 @@ Listede her öğrencinin numarası, adı soyadı, e-postası, bölümü, sınıf
 
 **Öğrenci – staj eşleştirme** ekranı açılır; **Öğrenci** listesinde Deniz Örnek seçili gelir. **Staj** listesinden **Backend Stajyeri**'ni seçin ve **Karşılaştır**'a basın.
 
-> Ekrana üst menüdeki **Öğrenci–staj eşleştirme** bağlantısından da gelinebilir; o zaman öğrenci de listeden seçilir.
+> Ekrana menüdeki **Öğrenci–staj eşleştirme** bağlantısından da gelinebilir; o zaman öğrenci de listeden seçilir.
 
-Ekranın üstünde özet görünür: **Karşılanan 1 · Yetersiz 1 · Bulunmayan 1**. Altındaki tabloda her beklenti için stajın istediği düzey, Deniz'in düzeyi ve durum yazar:
+Ekranın üstünde özet görünür: **Karşılanan 1 · Yetersiz 1 · Bulunmayan 1**. Altındaki tabloda her beklenti için stajın istediği düzey, Deniz'in düzeyi, **düzey hattı** ve durum yazar. Düzey hattında dolu duraklar Deniz'in düzeyini, kalın halkalı durak stajın beklediği düzeyi gösterir:
 
 | Yetkinlik | Staj bekliyor (min.) | Öğrencinin düzeyi | Durum |
 |---|---|---|---|
@@ -105,7 +105,7 @@ Stajlar sayfasında **+ Yeni staj** düğmesine basın.
 
 Firma olarak **Örnek Yazılım A.Ş.**'yi seçin. Başlığı boş bırakın. Başlangıç tarihine `2027-07-10`, bitiş tarihine `2027-07-01` girin ve **Kaydet**'e basın.
 
-Kayıt yapılmaz. Formun üstünde kırmızı kutuda iki hata görünür:
+Kayıt yapılmaz. Formun üstünde, solunda kırmızı şerit olan kutuda iki hata görünür:
 
 - Başlık boş bırakılamaz.
 - Bitiş tarihi başlangıç tarihinden önce olamaz.
@@ -118,11 +118,11 @@ Girilen diğer bilgiler formda kalır; yalnızca hatalı alanlar düzeltilir. Me
 
 Başlığa `Mobil Uygulama Stajyeri`, alana `mobil` yazın. Bitiş tarihini `2027-08-29` yapın ve **Kaydet**'e basın.
 
-Stajlar listesine dönülür. Üstte yeşil kutuda **Staj eklendi.** yazar ve yeni staj listenin en üstünde görünür.
+Stajlar listesine dönülür. Üstte, solunda yeşil şerit olan kutuda **Staj eklendi.** yazar ve yeni staj listenin en üstünde görünür.
 
 ![Staj eklendi](ekran-goruntuleri/akis-05-staj-eklendi.png)
 
-> Yeni stajın beklediği yetkinlikleri tanımlama ekranı henüz yoktur; detay sayfasında "Bu staj için henüz beklenen yetkinlik tanımlanmamış." yazar.
+> Yeni stajın beklediği yetkinlikler **Staj beklentileri** ekranından (listede stajın satırındaki **Yetkinlikler** düğmesi) tanımlanır; tanımlanana kadar detay sayfasında "Bu staj için henüz beklenen yetkinlik tanımlanmamış." yazar.
 
 **Sonuç:** Pozisyon veritabanına kaydedilir. Kurallara uymayan bilgi kaydedilmeden önce anlaşılır bir mesajla engellenir.
 
@@ -134,7 +134,7 @@ Stajlar listesine dönülür. Üstte yeşil kutuda **Staj eklendi.** yazar ve ye
 
 ### Adım 1 — Sektör listesinden karşılaştırmayı başlatın
 
-Üst menüden **Sektörler** sayfasını açın.
+Soldaki menüden **Sektörler** sayfasını açın.
 
 Listede her sektörün adı, açıklaması ve kaç firması olduğu görünür. **Yazılım** satırındaki **Karşılaştır** düğmesine basın.
 
@@ -181,7 +181,7 @@ Formu şöyle doldurup **Kaydet**'e basın:
 | E-posta | `deniz.ornek@example.com` |
 | Sınıf | `2` |
 
-Kayıt yapılmaz. Numara ve e-posta Deniz Örnek'e ait olduğu için kırmızı kutuda iki hata birlikte görünür:
+Kayıt yapılmaz. Numara ve e-posta Deniz Örnek'e ait olduğu için kırmızı şeritli kutuda iki hata birlikte görünür:
 
 - "S0001" numaralı bir öğrenci zaten var. Farklı bir numara girin.
 - "deniz.ornek@example.com" e-posta adresi başka bir öğrencide kayıtlı. Farklı bir adres girin.
@@ -194,7 +194,7 @@ Girilen bilgiler formda kalır. Mesajların anlamı için: [hata mesajları](hat
 
 Numarayı `S0010`, e-postayı `ece.ornekoglu@example.com`, bölümü `Yazılım Geliştirme` yapın ve **Kaydet**'e basın.
 
-Öğrenciler listesine dönülür ve sayfanın üstünde yeşil kutuda **Öğrenci eklendi.** yazar. Sayfa aşağı kaydırıldığında S0010 numaralı Ece Örnekoğlu listenin sonunda görünür; henüz yetkinlik kaydı olmadığı için **Yetkinlik** sütununda 0 yazar.
+Öğrenciler listesine dönülür ve sayfanın üstünde yeşil şeritli kutuda **Öğrenci eklendi.** yazar. Sayfa aşağı kaydırıldığında S0010 numaralı Ece Örnekoğlu listenin sonunda görünür; henüz yetkinlik kaydı olmadığı için **Yetkinlik** sütununda 0 yazar.
 
 ![Öğrenci eklendi](ekran-goruntuleri/akis-11-ogrenci-eklendi.png)
 
@@ -220,3 +220,4 @@ Yeni bir öğrencinin eklenmesinden boşluk raporuna kadar bütün döngünün c
 | 1.0 | İlk sürüm: öğrenci senaryosu (ana sayfa → staj listesi → staj detayı → beklenen yetkinlikler) ve firma temsilcisi senaryosu (staj ekleme, form hataları). |
 | 1.1 | Senaryo A, öğrenci listesinden başlayan **öğrenci–staj eşleştirme** adımlarıyla tamamlandı (elle karşılaştırma kaldırıldı). Senaryo C (öğrenci–sektör karşılaştırma) ve Senaryo D (yeni öğrenci, tekrar eden numara/e-posta) eklendi. Ana sayfa görüntüsü Hafta 3 menüsüyle yenilendi. |
 | 1.2 | Hafta 4: "Henüz kapsanmayan adımlar" bölümü "Diğer ekranlar" olarak güncellendi; yetkinlik atama, boşluk raporu, filtre ve talep raporu kılavuza ve demo akışına bağlandı. |
+| 1.3 | Yeni arayüz (PR #45, #49): 11 ekran görüntüsü yeniden alındı; ana sayfa, menü ve mesaj kutularının anlatımı güncellendi; Senaryo B'deki "beklenti ekranı henüz yok" notu düzeltildi (ekran PR #37 ile geldi) (Selin Özbay). |

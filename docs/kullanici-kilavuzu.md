@@ -2,7 +2,7 @@
 
 **Proje:** Yazılım Geliştirme — Proje 2 · Grup 1  
 **Görev:** P2-18 (Issue #36) · **Hazırlayan:** Çağrı Aydemir (Dokümantasyon/Sunum)  
-**Sürüm:** 1.0 — Hafta 4, uygulamanın teslim sürümü
+**Sürüm:** 1.1 — Hafta 4, uygulamanın teslim sürümü (yeni arayüzle güncellendi)
 
 ---
 
@@ -24,7 +24,8 @@ Kılavuzdaki ekran görüntüleri, uygulamanın örnek veriyle (`sql/seed.sql`) 
 | **Düzey** | Bir yetkinliğin ne kadar iyi bilindiği: **1** (başlangıç) ile **5** (ileri) arasında bir tam sayı. |
 | **Öğrencinin yetkinliği** | Öğrencinin sahip olduğu yetkinlik ve düzeyi (ör. Deniz: SQL 2, PHP 3). |
 | **Stajın beklentisi** | Bir staj pozisyonunun istediği yetkinlik ve **minimum** düzey (ör. Backend Stajyeri: SQL en az 4). |
-| **Karşılanan / Yetersiz / Bulunmayan** | Karşılaştırma sonucu. **Karşılanan:** öğrencinin düzeyi beklenene eşit ya da yüksek. **Yetersiz:** öğrencide var ama düzeyi düşük. **Bulunmayan:** öğrencide hiç kayıtlı değil. |
+| **Karşılanan / Yetersiz / Bulunmayan** | Karşılaştırma sonucu. **Karşılanan:** öğrencinin düzeyi beklenene eşit ya da yüksek. **Yetersiz:** öğrencide var ama düzeyi düşük. **Bulunmayan:** öğrencide hiç kayıtlı değil. Ekranda şekille de ayrılır: karşılanan **dolu daire**, yetersiz **yarım dolu daire**, bulunmayan **boş halka**. |
+| **Düzey hattı** | 1–5 düzeyinin beş duraklı küçük bir çizgi olarak gösterimi. Dolu duraklar öğrencinin düzeyini, kalın halkalı durak stajın beklediği düzeyi gösterir; aradaki renkli halkalar eksik kalan kısımdır. |
 
 ## 3. Başlarken
 
@@ -38,13 +39,13 @@ http://localhost/YG-Proje2-Grup1/public/
 
 ### 3.2. Ana sayfa
 
-Uygulamanın giriş sayfasıdır. Projenin kısa açıklaması ve beş temel bölüm (Öğrenciler, Yetkinlikler, Sektörler, Firmalar, Stajlar) kartlar hâlinde görünür. Her kartta o bölümdeki **kayıt sayısı** ve bölüme giden bir düğme vardır.
+Uygulamanın giriş sayfasıdır. Bütün sayfalar, bir toplu taşıma haritası gibi üç hat üzerinde gösterilir: **1 Kayıtlar**, **2 Atamalar** ve **3 Raporlar**. Her durak bir sayfadır; durağa tıklayınca o sayfa açılır. Kayıtlar hattındaki duraklarda o bölümdeki **kayıt sayısı** yazar. Hatların sırası kullanım sırasıdır: önce kayıtlar girilir, sonra kimin neyi bildiği ve hangi stajın ne beklediği yazılır; raporlar bu ikisinden beslenir.
 
 ![Ana sayfa](ekran-goruntuleri/kilavuz/k01-ana-sayfa.png)
 
-### 3.3. Üst menü
+### 3.3. Menü
 
-Her sayfanın üstünde aynı menü vardır; bulunduğunuz sayfanın adı altı çizili görünür.
+Her sayfanın solunda aynı menü vardır. Sayfalar üç hatta toplanır: Kayıtlar (zeytin yeşili), Atamalar (hardal) ve Raporlar (kiremit kırmızısı). Bulunduğunuz sayfa menüde büyük, dolu bir durakla gösterilir; sayfa başlığının üstünde de hangi hatta olduğunuz yazar (ör. "Raporlar hattı"). Telefonda menü sayfanın üstüne yerleşir. Menünün en altında **Bağlantı testi** bağlantısı vardır (bkz. 6).
 
 | Menü | Ne işe yarar? | Bölüm |
 |---|---|---|
@@ -66,11 +67,15 @@ Her sayfanın üstünde aynı menü vardır; bulunduğunuz sayfanın adı altı 
 
 | Görünüm | Anlamı |
 |---|---|
-| **Yeşil kutu** (sayfanın üstünde) | İşlem başarılı: "Öğrenci eklendi.", "Sektör silindi." gibi. Sayfa yenilenince kaybolur. |
-| **Kırmızı kutu** | İşlem yapılmadı. Neden yapılmadığı ve ne yapmanız gerektiği yazar. Formdaysanız girdiğiniz bilgiler silinmez; yalnızca hatalı alanı düzeltin. |
+| **Solunda yeşil şerit ve dolu nokta olan kutu** (sayfa başlığının üstünde) | İşlem başarılı: "Öğrenci eklendi.", "Sektör silindi." gibi. Sayfa yenilenince kaybolur. |
+| **Solunda kırmızı şerit ve boş halka olan kutu** | İşlem yapılmadı. Neden yapılmadığı ve ne yapmanız gerektiği yazar. Formdaysanız girdiğiniz bilgiler silinmez; yalnızca hatalı alanı düzeltin. |
 | **Onay penceresi** (Tamam / İptal) | Silme düğmesine bastığınızda, kayıt silinmeden önce çıkar. Emin değilseniz **İptal**'e basın. |
 
 Bütün mesajların listesi: [Hata mesajları](hata-mesajlari.md).
+
+### 3.5. Gündüz ve gece görünümü
+
+Menünün başındaki **Gündüz — Gece** düğmesiyle görünüm değiştirilir: gündüz açık renkli harita kâğıdı, gece koyu zeminli ışıklı pano. Seçim tarayıcıda saklanır; sayfa değişince ya da uygulama yeniden açılınca aynı kalır. Hiç seçim yapılmamışsa bilgisayarın açık/koyu ayarı kullanılır. Kılavuzdaki görüntüler gündüz görünümündedir.
 
 ## 4. Kayıt yönetimi ekranları
 
@@ -187,7 +192,7 @@ Bir öğrencinin yetkinliklerini seçilen stajın beklentileriyle karşılaştı
 
 1. **Öğrenci** ve **Staj** listelerinden seçim yapın ve **Karşılaştır**'a basın. (Öğrenciler sayfasındaki **Eşleştir** düğmesiyle gelirseniz öğrenci seçili gelir.)
 2. Üstteki özet kutuları kaç beklentinin **karşılandığını**, kaçının **yetersiz** kaldığını ve kaçının öğrencide **bulunmadığını** gösterir.
-3. Tabloda her beklenti için stajın istediği düzey, öğrencinin düzeyi ve sonuç yazar.
+3. Tabloda her beklenti için stajın istediği düzey, öğrencinin düzeyi, **düzey hattı** ve sonuç yazar. Düzey hattında dolu duraklar öğrencinin düzeyi, kalın halkalı durak stajın beklediği düzeydir; aradaki halkalar eksik kalan kısmı gösterir.
 
 Örnekte Deniz, Backend Stajyeri için PHP'de yeterli; SQL'i 2'den 4'e çıkarmalı ve Docker öğrenmelidir.
 
@@ -232,3 +237,4 @@ Sayfalarda "Veritabanı işlemi tamamlanamadı" mesajı çıkıyorsa ana sayfan�
 | Sürüm | Değişiklik |
 |---|---|
 | 1.0 | İlk sürüm: teslim sürümündeki 20 ekranın amacı, kullanımı ve kuralları; ekran görüntüleriyle. |
+| 1.1 | Yeni arayüz (PR #45, #49): 20 ekran görüntüsü yeniden alındı; ana sayfa, menü ve mesaj kutularının anlatımı güncellendi; düzey hattı, durum işaretleri ve gündüz/gece görünümü eklendi (Selin Özbay). |

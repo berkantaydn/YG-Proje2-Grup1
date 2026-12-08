@@ -2,7 +2,7 @@
 
 **Görev:** P2-19 (Issue #36) · **Hazırlayan:** Çağrı Aydemir (Dokümantasyon/Sunum)  
 **Süre:** 5–7 dakika sunum + canlı demo, ardından sorular  
-**Slaytlar:** `docs/teslim/sunum.pdf` (düzenlenebilir sürüm Claude slayt destesinde)
+**Slaytlar:** `docs/teslim/Sunum.pdf` (düzenlenebilir sürüm Claude slayt destesinde)
 
 ---
 
@@ -12,8 +12,8 @@ Demo, örnek verinin **temiz** hâliyle başlamalıdır; aşağıdaki sayılar a
 
 1. XAMPP'ta **Apache** ve **MySQL**'i başlatın (ikisi de yeşil).
 2. phpMyAdmin'de veritabanı seçmeden **İçe aktar** ile önce `sql/schema.sql`, sonra `sql/seed.sql` dosyasını yükleyin.
-3. Tarayıcıda `http://localhost/YG-Proje2-Grup1/public/` adresini açın. Kartlarda **9 / 12 / 4 / 6 / 8** görünmelidir.
-4. Tarayıcıyı tam ekran yapın, yakınlaştırmayı **%90** yapın (Ctrl −); menü tek satıra daha çok sığar.
+3. Tarayıcıda `http://localhost/YG-Proje2-Grup1/public/` adresini açın. Ana sayfadaki Kayıtlar hattında **9 / 12 / 4 / 6 / 8** görünmelidir. Menüdeki düğme **Gündüz**'de olsun (projektörde açık görünüm daha net okunur).
+4. Tarayıcıyı tam ekran yapın, yakınlaştırmayı **%90** yapın (Ctrl −); geniş tablolar (sektör karşılaştırma) tek ekrana sığar.
 5. Slaytları ikinci bir pencerede açık tutun.
 
 **Yedek plan:** Canlı demo çalışmazsa (XAMPP açılmaz, projektör sorunu) kullanıcı kılavuzundaki ekran görüntüleriyle (`docs/teslim/kullanici-kilavuzu.pdf`) aynı akış anlatılır.
