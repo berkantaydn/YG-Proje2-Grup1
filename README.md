@@ -14,9 +14,11 @@
 - [Klasör yapısı](#klasör-yapısı)
 - [Kurulum](#kurulum)
   - [Sık karşılaşılan hatalar](#sık-karşılaşılan-hatalar)
+- [Uygulama ekranları](#uygulama-ekranları)
 - [Veritabanı özeti](#veritabanı-özeti)
 - [ER diyagramı](#er-diyagramı)
 - [Örnek veri](#örnek-veri)
+- [Teslim belgeleri](#teslim-belgeleri)
 - [Belgeler](#belgeler)
 - [Çalışma kuralları](#çalışma-kuralları)
 
@@ -69,41 +71,62 @@ Seçimlerin gerekçesi için: [docs/teknoloji-karari.md](docs/teknoloji-karari.m
 ```
 .
 ├── docs/
+│   ├── teslim/                  Teslim edilen PDF'ler
+│   │   ├── kullanici-kilavuzu.pdf
+│   │   ├── teknik-rapor.pdf
+│   │   └── sunum.pdf
+│   ├── kullanici-kilavuzu.md    Her ekranın amacı ve kullanımı (PDF'in kaynağı)
+│   ├── teknik-rapor-icerik.md   Teknik rapor (PDF'in kaynağı)
+│   ├── sunum-ve-demo.md         Sunum akışı, canlı demo adımları, olası sorular
+│   ├── kullanim-akisi.md        Senaryolarla adım adım kullanım
+│   ├── hata-mesajlari.md        Ekranlardaki mesajlar ve çözümleri
 │   ├── teknoloji-karari.md      Teknoloji seçimi ve çalışma kuralları
 │   ├── kullanici-senaryolari.md Personalar, kullanıcı hikâyeleri, senaryolar
 │   ├── gereksinimler.md         Fonksiyonel / fonksiyonel olmayan gereksinimler
 │   ├── veri-sozlugu.md          Tablolar, alanlar, kısıtlar
+│   ├── normalizasyon.md         1NF, 2NF, 3NF analizi
 │   ├── sema-v1.md               Şema v1 karar kaydı
-│   ├── test-plani.md            Test planı ve test senaryoları
-│   ├── kullanim-akisi.md        Uygulamanın adım adım kullanımı
-│   ├── hata-mesajlari.md        Ekranlardaki hata mesajları ve çözümleri
-│   ├── ekran-goruntuleri/       Belgelerde kullanılan ekran görüntüleri
+│   ├── sorgu-ornekleri.md       JOIN sorguları ve filtre testleri
+│   ├── eslestirme-raporlari.md  Eşleştirme ve rapor ekranlarının kuralları
+│   ├── test-plani.md            Test planı ve test sonuçları
+│   ├── izlenebilirlik-matrisi.md Gereksinim–test matrisi, final testleri
+│   ├── veri-guvenligi.md        Güvenli sorgu incelemesi, veri minimizasyonu
+│   ├── ekran-goruntuleri/       Belgelerdeki ekran görüntüleri (kilavuz/ alt klasörü dahil)
 │   └── er/
 │       ├── er-diyagrami-v1.md           ER açıklaması + mantıksal ER (Mermaid)
 │       └── er-kavramsal-chen.drawio.svg Kavramsal ER (Chen) görseli
 ├── sql/
-│   ├── schema.sql           Veritabanı şeması v1
+│   ├── schema.sql           Veritabanı şeması (7 tablo)
+│   ├── seed.sql             Sentetik örnek veri
 │   └── test-kisit.sql       Şema kısıt testleri (test planı)
 ├── src/                     PHP kodları (tarayıcıdan doğrudan açılmaz)
 │   ├── config.php           Ayarları .env dosyasından okur
 │   ├── db.php               PDO bağlantısı: db() fonksiyonu, katı SQL modu
 │   ├── layout.php           Ortak sayfa şablonu, menü, mesaj kutuları
 │   ├── hata.php             Veritabanı hatalarını anlaşılır mesaja çevirir
+│   ├── ogrenci.php          Öğrenci CRUD sorguları ve form denetimi
+│   ├── yetkinlik.php        Yetkinlik CRUD sorguları ve form denetimi
+│   ├── sektor.php           Sektör CRUD sorguları ve form denetimi
 │   ├── firma.php            Firma CRUD sorguları ve form denetimi
 │   ├── staj.php             Staj CRUD sorguları ve form denetimi
-│   └── staj_detay.php       Staj detayı: firma, sektör, beklenen yetkinlikler
+│   ├── staj_detay.php       Staj detayı: firma, sektör, beklenen yetkinlikler
+│   ├── yetkinlik_atama.php  Öğrenci yetkinlikleri ve staj beklentileri
+│   ├── eslestirme.php       Eşleştirme, sektör karşılaştırma, boşluk raporu sorguları
+│   ├── staj_filtre.php      Staj filtreleme sorguları
+│   └── yetkinlik_raporu.php Yetkinlik talep raporu sorgusu
 ├── public/                  Tarayıcıdan erişilen sayfalar
 │   ├── index.php            Ana sayfa
-│   ├── firma.php            Firma listesi
-│   ├── firma-form.php       Firma ekleme / düzenleme
-│   ├── firma-sil.php        Firma silme
-│   ├── staj.php             Staj listesi
-│   ├── staj-form.php        Staj ekleme / düzenleme
-│   ├── staj-sil.php         Staj silme
-│   ├── staj-detay.php       Staj detayı
+│   ├── ogrenci.php, ogrenci-form.php, ogrenci-sil.php        Öğrenciler
+│   ├── yetkinlik.php, yetkinlik-form.php, yetkinlik-sil.php  Yetkinlikler
+│   ├── sektor.php, sektor-form.php, sektor-sil.php           Sektörler
+│   ├── firma.php, firma-form.php, firma-sil.php              Firmalar
+│   ├── staj.php, staj-form.php, staj-sil.php, staj-detay.php Stajlar
+│   ├── ogrenci-yetkinlik.php, staj-yetkinlik.php             Yetkinlik atama
+│   ├── eslestirme.php, sektor-karsilastirma.php, bosluk-raporu.php  Eşleştirme ve raporlar
+│   ├── staj-filtre.php, talep-raporu.php                     Filtre ve talep raporu
 │   └── baglanti-testi.php   Veritabanı bağlantı testi
 ├── data/
-│   └── seed-taslak/         Sentetik örnek veri (tablo başına bir CSV)
+│   └── seed-taslak/         Örnek verinin tablo başına CSV sürümü
 ├── .env.example             Ayar şablonu
 └── .gitignore
 ```
@@ -115,6 +138,7 @@ Adımları sırayla uygulayın. Toplam süre yaklaşık 10 dakikadır.
 ### Gereksinimler
 
 - [XAMPP](https://www.apachefriends.org/) (Apache, PHP 8 ve MariaDB içerir). Varsayılan yer olan `C:\xampp` klasörüne kurun.
+  Komut satırından kurmak için (yönetici PowerShell): `winget install --id ApacheFriends.Xampp.8.2 -e`. `C:\xampp` klasörü eski bir kurulumdan kalmışsa kurulumdan önce adını değiştirin (ör. `C:\xampp-eski`), içindeki projeyi kurulumdan sonra yeni `htdocs` klasörüne taşıyın.
 - Git veya GitHub Desktop
 
 ### 1. XAMPP'ı başlatın
@@ -205,10 +229,24 @@ Ana sayfada beş bölüm ve kayıt sayıları görünür (örnek veriyle: 9 öğ
 | Bağlantı testi yeşil ama tablo sayısı 0 | Bağlantı var, şema kurulmamış. | 4. adımı uygulayın. |
 | Tarayıcıda `Not Found` / `Object not found!` | Proje `htdocs` altında değil ya da adresteki klasör adı farklı. | `C:\xampp\htdocs` içindeki klasör adını kontrol edin ve adreste aynısını kullanın. |
 | **Türkçe karakterler bozuk:** listelerde `Ã¶`, `Ä±`, `Ã‡` gibi işaretler ya da `?` görünüyor | Dosya phpMyAdmin'e `utf-8` dışında bir karakter kümesiyle yüklenmiş ya da `seed.sql`/CSV dosyası Excel veya Not Defteri'nde açılıp başka bir kodlamayla kaydedilmiş. | Şemayı (4. adım) ve örnek veriyi (5. adım) yeniden yükleyin; yüklerken **Dosyanın karakter kümesi: utf-8** seçili olsun. Bu dosyaları Excel'de açıp kaydetmeyin; düzenlemek gerekirse VS Code kullanın ve sağ alttaki kodlamanın **UTF-8** olduğunu kontrol edin. |
+| phpMyAdmin içe aktarmada `#2006 - MySQL server has gone away` (çoğu zaman yeşil "… sorgu çalıştırıldı" mesajıyla birlikte) | phpMyAdmin uzun süre açık kaldı ya da MySQL arada yeniden başladı; eski bağlantı koptu. | XAMPP'ta MySQL'in yeşil olduğunu kontrol edin, phpMyAdmin'i yenileyin ve aynı dosyayı yeniden içe aktarın. Yalnızca yeşil mesaj çıkmalı. |
 | Sayfalarda `Veritabanı işlemi tamamlanamadı...` | Veritabanına bağlanılamıyor; uygulama güvenlik için teknik ayrıntıyı göstermez. | `baglanti-testi.php` sayfasını açın; oradaki teknik mesajı bu tabloda arayın. |
 | Ana sayfada bir bölümde "Bu bölüm hazırlanıyor." | Hata değil: o bölümün sayfası henüz yazılmadı. | — |
 
 Ekranlarda görülen bütün mesajların anlamı ve ne yapılması gerektiği: [docs/hata-mesajlari.md](docs/hata-mesajlari.md)
+
+## Uygulama ekranları
+
+Uygulamada 20 ekran vardır. Hepsi üst menüden açılır; her birinin amacı, kullanımı ve ekran görüntüsü [kullanıcı kılavuzunda](docs/kullanici-kilavuzu.md) ([PDF](docs/teslim/kullanici-kilavuzu.pdf)) anlatılır.
+
+| Grup | Ekranlar | Ne işe yarar? |
+|---|---|---|
+| Kayıt yönetimi | Öğrenciler, Yetkinlikler, Sektörler, Firmalar, Stajlar (liste, form), staj detayı | Kayıtları ekleme, düzenleme, silme; silme kurallarını uygular |
+| Yetkinlik atama | Öğrenci yetkinlikleri, Staj beklentileri | Öğrencinin yetkinliklerini ve stajın beklediği minimum düzeyleri (1–5) yönetir |
+| Analiz ve raporlar | Öğrenci–staj eşleştirme, Sektör karşılaştırma, Boşluk raporu, Staj filtre, Talep raporu | Karşılanan / yetersiz / bulunmayan yetkinlikleri ve talebi gösterir; veri değiştirmez |
+| Diğer | Ana sayfa, Bağlantı testi | Genel bakış ve kurulum kontrolü |
+
+Senaryolarla adım adım kullanım: [docs/kullanim-akisi.md](docs/kullanim-akisi.md)
 
 ## Veritabanı özeti
 
@@ -248,6 +286,14 @@ Verinin hangi durumları test ettiği ve CSV sürümü: [data/seed-taslak/README
 
 Kurulumda kullanılan tek dosyalık sürüm: `sql/seed.sql` (CSV'lerle birebir aynı veri).
 
+## Teslim belgeleri
+
+| Belge | Dosya | Kaynak |
+|---|---|---|
+| Kullanıcı kılavuzu | [docs/teslim/kullanici-kilavuzu.pdf](docs/teslim/kullanici-kilavuzu.pdf) | [kullanici-kilavuzu.md](docs/kullanici-kilavuzu.md) |
+| Teknik rapor | [docs/teslim/teknik-rapor.pdf](docs/teslim/teknik-rapor.pdf) | [teknik-rapor-icerik.md](docs/teknik-rapor-icerik.md) |
+| Sunum | [docs/teslim/sunum.pdf](docs/teslim/sunum.pdf) | Akış ve demo adımları: [sunum-ve-demo.md](docs/sunum-ve-demo.md) |
+
 ## Belgeler
 
 | Belge | İçerik | Görev |
@@ -259,9 +305,17 @@ Kurulumda kullanılan tek dosyalık sürüm: `sql/seed.sql` (CSV'lerle birebir a
 | [ER diyagramı v1](docs/er/er-diyagrami-v1.md) | Kavramsal ve mantıksal ER, kardinaliteler, anahtar adayları | P2-04 |
 | [Şema v1 kararları](docs/sema-v1.md) | Silme kuralları, kısıtlar, bilinen sınırlar | P2-06 |
 | [Test planı](docs/test-plani.md) | Test türleri, veri tabanı kısıt testleri, negatif testler | P2-04 |
-| [Kullanım akışı](docs/kullanim-akisi.md) | Öğrenci ve firma temsilcisi senaryoları, adım adım ekran görüntüleriyle | P2-10 |
+| [Kullanım akışı](docs/kullanim-akisi.md) | Öğrenci, firma temsilcisi ve koordinatör senaryoları, adım adım ekran görüntüleriyle | P2-10 |
+| [Kullanıcı kılavuzu](docs/kullanici-kilavuzu.md) | Her ekranın amacı, kullanımı ve kuralları | P2-18 |
+| [Teknik rapor](docs/teknik-rapor-icerik.md) | Gereksinimler, veri modeli, normalizasyon, sorgular, kararlar, testler, katkılar | P2-18 |
+| [Sunum ve demo](docs/sunum-ve-demo.md) | 5–7 dakikalık sunum akışı, canlı demo adımları | P2-19 |
 | [Hata mesajları](docs/hata-mesajlari.md) | Ekranlardaki mesajlar: ne zaman çıkar, kullanıcı ne yapmalı | P2-10 |
-| [Örnek veri](data/seed-taslak/README.md) | Sentetik veri, yükleme sırası, test edilen durumlar | #3 |
+| [Normalizasyon](docs/normalizasyon.md) | 1NF, 2NF, 3NF analizi | P2-07 |
+| [Sorgu örnekleri](docs/sorgu-ornekleri.md) | JOIN sorguları, filtreleme, talep raporu, testleri | P2-11 |
+| [Eşleştirme ve raporlar](docs/eslestirme-raporlari.md) | Eşleştirme, sektör karşılaştırma ve boşluk raporunun kuralları | P2-12 |
+| [Veri güvenliği](docs/veri-guvenligi.md) | Güvenli sorgu incelemesi, veri minimizasyonu | P2-14 |
+| [İzlenebilirlik matrisi](docs/izlenebilirlik-matrisi.md) | Her gereksinimin testleri, final test sonuçları, bulgular | P2-16 |
+| [Örnek veri](data/seed-taslak/README.md) | Sentetik veri, test edilen durumlar | #3 |
 
 ## Çalışma kuralları
 
