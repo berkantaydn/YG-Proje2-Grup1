@@ -3,7 +3,7 @@
 ## Veri Güvenliği ve Veri Minimizasyonu Notu
 
 **Görev:** Issue #28 (P2-14), Issue #35 (P2-16) · **Rol:** Test/Kalite · **Hazırlayan:** Selin Özbay  
-**Sürüm:** 1.1 (Hafta 4, 08.12.2026: öğrenci, sektör ve atama ekranlarıyla güncellendi)
+**Sürüm:** 1.2 (Hafta 4, 08.12.2026: öğrenci, sektör ve atama ekranları; yeni arayüz)
 
 Bu not üç soruyu cevaplar: sistem hangi kişisel verileri tutuyor ve neden, örnek verinin gerçek kişilere ait olmadığı nasıl biliniyor ve kullanıcı verisinin SQL metnine doğrudan birleştirilmediği nasıl doğrulandı. Kısa cevap: tek kişisel veri tablosu `ogrenci`'dir; tüm veriler sentetiktir; 39 PHP dosyasının hepsi incelendi ve kullanıcı verisinin SQL metnine eklendiği bir yer bulunmadı.
 
@@ -61,6 +61,8 @@ Kişisel veri yalnızca `ogrenci` tablosunda ve öğrenciye bağlı `ogrenci_yet
 **Çıktı kaçışlama (XSS):** Ekrana yazılan her metin `e()` (`htmlspecialchars`, `ENT_QUOTES`, UTF-8) ile kaçışlanır. Kaçışlanmadan yazılan ifadelerin hepsi sayı (`(int)`, `count()`) veya koddaki sabit metindir.
 
 **Hata mesajları:** Veri tabanı hataları kullanıcıya `src/hata.php` üzerinden anlaşılır bir cümle olarak gösterilir; teknik ayrıntı (tablo, sütun, SQL) yalnızca sunucu günlüğüne yazılır.
+
+**Yeni arayüz (PR #45, #49):** Yeni PHP dosyası eklenmedi ve SQL değişmedi. Ekrana kaçışlanmadan yazılan yeni ifadelerin hepsi sayıdır ya da kendi içinde `e()` ile kaçışlanmış HTML'dir (`duzey_hatti()`, talep çubuğunun oranı). Gündüz/gece tercihi yalnızca tarayıcıda (`localStorage`, değer `gunduz` ya da `gece`) saklanır; sunucuya gönderilmez ve kişisel veri değildir.
 
 **Gizli bilgiler:** Bağlantı bilgileri `.env` dosyasındadır ve `.gitignore` ile GitHub'a gönderilmez. `.env.example` şifre içermez.
 

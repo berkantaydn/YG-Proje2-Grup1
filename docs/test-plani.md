@@ -3,7 +3,7 @@
 ## Test Planı
 
 **Görev:** Issue #1 (iskelet), Issue #13 (şema testleri), Issue #28 (P2-13, P2-14), Issue #35 (P2-16) · **Rol:** Test/Kalite · **Hazırlayan:** Selin Özbay  
-**Sürüm:** 1.5 — Hafta 4: final testleri, izlenebilirlik matrisi ve #31, #40, #43 düzeltmelerinin doğrulanması (PR #44)
+**Sürüm:** 1.6 — Hafta 4: final testleri, izlenebilirlik matrisi, PR #44 doğrulaması ve yeni arayüz sonrası regresyon
 
 ## 1. Amaç ve kapsam
 
@@ -366,6 +366,7 @@ Ekranlar: `public/ogrenci-yetkinlik.php` (FR-02, FR-03), `public/staj-yetkinlik.
 | UY-66 | Beklentisi olan stajı silme | UY-64'teki staj, bir beklentiyle | "Staj silindi."; listede yok; `staj_yetkinlik` kaydı da silinir | AC-07.2, NFR-02 | Geçti |
 | RG-01 | Eski ekran testlerinin tekrarı | UY-04, UY-07, UY-08, UY-09, UY-19, UY-24, UY-29, UY-33, UY-39, RP-01 | Hafta 1–3 ile aynı sonuç | Regresyon | Geçti: 10/10 |
 | RG-02 | Rapor doğrulamalarının tekrarı | RP-01 – RP-05 (324 kontrol), RP-10 (19.110 kombinasyon), RP-11 | 0 fark | FR-09 – FR-13 | Geçti: 0 fark |
+| RG-03 | Arayüz değişikliği sonrası regresyon | Yeni arayüz (PR #45: ortak stil dosyası, menü, düzey hattı, gündüz/gece; PR #49: renkler) birleştikten sonra Hafta 4 final test seti ve bütün sayfalar | Sonuç değişmez; hiçbir sayfada PHP uyarısı yok | Regresyon | Geçti: 35/36 (kalan yine bilinen ı/I sınırı UY-51b); 25 sayfa açılıyor; tema geçişi iki yönde çalışıyor ve tercih korunuyor |
 | PF-01 | Performans | Ayrı bir veri tabanında 100 öğrenci, 50 staj, 30 yetkinlik, 12 firma, 1000 ilişki (700 öğrenci–yetkinlik, 300 staj–yetkinlik). 9 sayfa (öğrenci ve staj listesi, eşleştirme, sektör karşılaştırma, boşluk raporu, filtre üç biçimde, talep raporu) × 5 deneme | Her denemede 2 sn'nin altında | NFR-03 | Geçti: en yavaş deneme 0,037 sn; PHP uyarısı yok |
 | PF-02 | Büyük veride doğruluk | PF-01 verisinde bağımsız yeniden hesaplama | Kontrol hesabıyla aynı | NFR-03 | Geçti: 16.150 rapor kontrolü (5000 eşleşme, 400 sektör karşılaştırması, 50 boşluk raporu) ve 108.810 filtre kombinasyonu, 0 fark. (Belgedeki sabit örnek RP-01 bu veride yok, sayılmadı.) |
 | NR-01 | Normalizasyon incelemesi | [`normalizasyon.md`](normalizasyon.md) ve `sql/schema.sql` | Her tablo için 1NF–3NF değerlendirmesi; şema ile uyumlu | NFR-08 | Geçti: 7 tablonun hepsi 3NF; çoktan çoğa ilişkiler ara tablolarla; serbest metin alanları açık nokta olarak yazılmış |
@@ -384,9 +385,9 @@ Kalan her test için GitHub'da issue açılır. Başlık biçimi: `[Hata] DB-xx:
 | #17 | README ve bağlantı testi silinen şema dosyasını gösteriyordu | Düzeltildi (PR #20), doğrulandı (KR-01), kapandı |
 | #21 | KR-01: README 5. adım `seed.sql`'den söz etmiyor | Düzeltildi (PR #26), doğrulandı (KR-01 yeniden test); PR #26 birleşti, kapandı |
 | #22 | UY-31: menüdeki Öğrenciler ve Sektörler bağlantıları 404 | Düzeltildi (PR #26), doğrulandı (UY-31 yeniden test); PR #26 birleşti, kapandı |
-| #31 | UY-41: `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | Düzeltildi (PR #44, Berkant), doğrulandı (UY-41 yeniden test, tampon kapalı sunucu); PR #44 birleşince kapanır |
-| #40 | `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış (belge incelemesi, Hafta 4) | Düzeltildi (PR #44), doğrulandı: Bölüm 9 ve 9.1 birer kez, PR tablosu yerinde; PR #44 birleşince kapanır |
-| #43 | UY-68: Öğrenci formunda ad, soyad ve bölüm rakam ve işaret kabul ediyor | Düzeltildi (PR #44), doğrulandı (UY-68 yeniden test, 26/26); PR #44 birleşince kapanır |
+| #31 | UY-41: `staj-filtre.php` ve `src/staj_filtre.php` `<?php`'den önce boş satırla başlıyor | Düzeltildi (PR #44, Berkant), doğrulandı (UY-41 yeniden test, tampon kapalı sunucu); PR #44 birleşti, kapandı |
+| #40 | `docs/teknik-rapor-icerik.md` Bölüm 9 başlığı üç, içeriği iki kez yazılmış (belge incelemesi, Hafta 4) | Düzeltildi (PR #44), doğrulandı: Bölüm 9 ve 9.1 birer kez, PR tablosu yerinde; PR #44 birleşti, kapandı |
+| #43 | UY-68: Öğrenci formunda ad, soyad ve bölüm rakam ve işaret kabul ediyor | Düzeltildi (PR #44), doğrulandı (UY-68 yeniden test, 26/26); PR #44 birleşti, kapandı |
 
 ## 8. İzlenebilirlik matrisi (P2-16)
 
@@ -446,3 +447,4 @@ Kabul kriteri düzeyindeki tam matris, kanıtlar ve bireysel katkı özeti ayrı
 | 1.3 | Hafta 3 (Issue #28): eşleştirme ve boşluk raporları (RP-01 – RP-05 bağımsız doğrulama, UY-32 – UY-37), staj filtresi ve talep raporu (RP-10, RP-11, UY-38 – UY-41) eklendi ve çalıştırıldı. GV-01 ve GV-04 tamamlandı (28 dosya; `veri-guvenligi.md`). P2-13 özeti (6.13). #15 kapandı; #21 ve #22 PR #26'da doğrulandı; #31 açıldı. İzlenebilirlik matrisine FR-09 – FR-13 eklendi. |
 | 1.4 | Hafta 4 (Issue #35): öğrenci ve sektör ekranları (UY-01 – UY-06, UY-42 – UY-52), yetkinlik atama ekranları (UY-53 – UY-63) ve ekrandan sınanmamış staj kriterleri (UY-64 – UY-66) eklendi ve çalıştırıldı. Temiz kurulum (KR-04), DB testlerinin, eski ekran testlerinin ve rapor doğrulamalarının tekrarı (RG-01, RG-02), performans (PF-01, PF-02) ve normalizasyon incelemesi (NR-01) eklendi. Serbest metin alanları için UY-67 (firma şehri, PR #42 ile düzeltildi) ve UY-68 (#43) eklendi. GV-04 39 dosyaya genişletildi. Bölüm 8 izlenebilirlik matrisine bağlandı. |
 | 1.5 | PR #44 (Berkant) doğrulandı: UY-41 (#31) tampon kapalı sunucuda, UY-68 (#43) 26 girdiyle, #40 belge incelemesiyle yeniden test edildi; üçü de geçti. Final test seti ve rapor doğrulamaları PR #44 dalında tekrarlandı, sonuç değişmedi. GV-02b'ye #43 sonrası davranış eklendi. Hata kaydı ve izlenebilirlik özeti güncellendi. |
+| 1.6 | #31, #40, #43 kapandı (PR #44 birleşti). Yeni arayüz sonrası regresyon (RG-03) eklendi. GV-04: arayüz değişikliğinde yeni PHP dosyası yok; eklenen çıktıların hepsi sayı ya da `e()` ile kaçışlanmış metin (`veri-guvenligi.md` 1.2). |
