@@ -43,6 +43,7 @@ sayfa_basi('Yetkinlik talep raporu');
 <?php else: ?>
 
     <p><?= count($rapor) ?> yetkinlik listelendi.</p>
+    <?php $enCok = max(1, ...array_map(fn($y) => (int)$y['staj_sayisi'], $rapor)); ?>
 
     <table>
         <thead>
@@ -60,7 +61,10 @@ sayfa_basi('Yetkinlik talep raporu');
                     <td><?= $i + 1 ?></td>
                     <td><?= e($y['ad']) ?></td>
                     <td><?= e($y['kategori'] ?? '—') ?></td>
-                    <td><?= (int)$y['staj_sayisi'] ?></td>
+                    <td class="talep">
+                        <span class="talep-sayi"><?= (int)$y['staj_sayisi'] ?></span>
+                        <span class="talep-cubuk" aria-hidden="true" style="--oran: <?= round((int)$y['staj_sayisi'] / $enCok, 3) ?>"></span>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

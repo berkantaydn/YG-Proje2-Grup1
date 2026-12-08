@@ -108,7 +108,7 @@ echo eslestirme_stil();
             <thead>
                 <tr>
                     <th>Yetkinlik</th><th>Kategori</th><th>İsteyen staj sayısı</th>
-                    <th>Sektör beklentisi (en yüksek min.)</th><th>Öğrencinin düzeyi</th><th>Durum</th>
+                    <th>Sektör beklentisi (en yüksek min.)</th><th>Öğrencinin düzeyi</th><th>Düzey hattı</th><th>Durum</th>
                 </tr>
             </thead>
             <tbody>
@@ -119,6 +119,7 @@ echo eslestirme_stil();
                     <td class="sayi"><?= (int)$s['talep'] ?></td>
                     <td class="sayi"><?= (int)$s['beklenti'] ?></td>
                     <td class="sayi"><?= $s['ogrenci_duzey'] === null ? '—' : (int)$s['ogrenci_duzey'] ?></td>
+                    <td><?= duzey_hatti($s['ogrenci_duzey'] === null ? null : (int)$s['ogrenci_duzey'], (int)$s['beklenti'], $s['durum']) ?></td>
                     <td><?= durum_rozeti($s['durum']) ?></td>
                 </tr>
             <?php endforeach; ?>

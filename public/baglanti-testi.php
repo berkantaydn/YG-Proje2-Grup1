@@ -22,13 +22,10 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bağlantı Testi</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 16px; color: #222; }
-        .ok  { background: #d1e7dd; padding: 12px 16px; border-radius: 6px; }
-        .err { background: #f8d7da; padding: 12px 16px; border-radius: 6px; }
-    </style>
+    <link rel="stylesheet" href="css/stil.css">
 </head>
-<body>
+<body class="tek-sutun hat-yok">
+<main>
     <h1>Bağlantı Testi</h1>
     <div class="<?= $basarili ? 'ok' : 'err' ?>">
         <?= htmlspecialchars($mesaj, ENT_QUOTES, 'UTF-8') ?>
@@ -48,5 +45,6 @@ try {
         <?php endif; ?>
     <?php endif; ?>
     <p><a href="index.php">← Ana sayfa</a></p>
+</main>
 </body>
 </html>

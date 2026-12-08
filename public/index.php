@@ -28,27 +28,34 @@ try {
     $hata = veritabani_hata_mesaji($ex);
 }
 
+// Ağ haritasındaki atama ve rapor durakları için kısa açıklamalar.
+$durakNotu = [
+    'staj-yetkinlik.php'       => 'Stajın beklediği düzeyler',
+    'ogrenci-yetkinlik.php'    => 'Öğrencinin düzeyleri',
+    'eslestirme.php'           => 'Bir öğrenci, bir staj',
+    'sektor-karsilastirma.php' => 'Bir öğrenci, bir sektör',
+    'bosluk-raporu.php'        => 'Bir stajda kimin eksiği var',
+    'staj-filtre.php'          => 'Yetkinliğe ve düzeye göre',
+    'talep-raporu.php'         => 'En çok istenen yetkinlikler',
+];
+$kayitTablosu = [];
+foreach ($bolumler as $sayfa => [, $tablo]) {
+    $kayitTablosu[$sayfa] = $tablo;
+}
+$hatAciklamasi = [
+    'kayit' => 'Önce temel kayıtlar girilir.',
+    'atama' => 'Sonra kimin neyi bildiği, hangi stajın ne beklediği yazılır.',
+    'rapor' => 'Raporlar bu iki hattan beslenir.',
+];
+
 sayfa_basi('Ana sayfa');
 ?>
-<style>
-    .giris { font-size: 16px; line-height: 1.5; }
-    .kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
-    .kart { background: #fff; border: 1px solid #d5d9e0; border-radius: 6px; padding: 16px; display: flex; flex-direction: column; }
-    .kart h2 { margin: 0 0 6px; font-size: 18px; }
-    .kart p { margin: 0 0 12px; color: #444; flex: 1; }
-    .kart .sayi { font-size: 28px; font-weight: bold; color: #1f3a5f; margin-bottom: 10px; }
-    .kart .sayi small { font-size: 13px; font-weight: normal; color: #666; }
-    .hazirlaniyor { color: #6c757d; font-style: italic; }
-    .alt-not { font-size: 13px; color: #666; }
-</style>
 
 <h1>Staj ve Sektör Yetkinlik Haritası</h1>
 
 <p class="giris">
-    Bu uygulama, öğrencilerin yetkinliklerini firmaların staj pozisyonlarında beklediği
-    yetkinliklerle karşılaştırır. Öğrenciler hangi alanlarda yeterli, hangilerinde eksik
-    olduklarını görebilir; staj koordinatörleri ise öğrencilerin güçlü ve zayıf yönlerini
-    toplu olarak izleyebilir.
+    Öğrencilerin yetkinliklerini firmaların staj ilanlarında beklenen düzeylerle karşılaştırır:
+    kim hangi stajda hazır, kimin neresi eksik, sektörler en çok neyi istiyor.
 </p>
 
 <?php if ($hata): ?>
@@ -58,26 +65,38 @@ sayfa_basi('Ana sayfa');
     </div>
 <?php endif; ?>
 
-<div class="kartlar">
-    <?php foreach ($bolumler as $sayfa => [$baslik, $tablo, $aciklama]): ?>
-        <?php $hazir = is_file(__DIR__ . '/' . $sayfa); ?>
-        <div class="kart">
-            <h2><?= e($baslik) ?></h2>
-            <?php if (isset($sayilar[$tablo])): ?>
-                <div class="sayi"><?= $sayilar[$tablo] ?> <small>kayıt</small></div>
-            <?php endif; ?>
-            <p><?= e($aciklama) ?></p>
-            <?php if ($hazir): ?>
-                <a class="dugme" href="<?= e($sayfa) ?>"><?= e($baslik) ?> sayfasına git</a>
-            <?php else: ?>
-                <span class="hazirlaniyor">Bu bölüm hazırlanıyor.</span>
-            <?php endif; ?>
-        </div>
+<div class="ag">
+    <?php $no = 0; foreach (menu_hatlari() as $anahtar => [$hatAdi, $duraklar]): $no++; ?>
+        <section class="ag-hat <?= e($anahtar) ?>" aria-label="<?= e($hatAdi) ?>">
+            <div class="ag-hat-adi">
+                <strong><span class="hat-no"><?= $no ?></span><?= e($hatAdi) ?></strong>
+                <span><?= e($hatAciklamasi[$anahtar]) ?></span>
+            </div>
+            <ol class="ag-duraklar">
+                <?php foreach ($duraklar as $sayfa => $etiket): ?>
+                    <li>
+                        <?php if (is_file(__DIR__ . '/' . $sayfa)): ?>
+                            <a href="<?= e($sayfa) ?>">
+                                <span class="durak-adi"><?= e($etiket) ?></span>
+                                <?php if (isset($kayitTablosu[$sayfa], $sayilar[$kayitTablosu[$sayfa]])): ?>
+                                    <span class="durak-sayi"><?= (int)$sayilar[$kayitTablosu[$sayfa]] ?><small>kayıt</small></span>
+                                <?php elseif (isset($durakNotu[$sayfa])): ?>
+                                    <span class="durak-not"><?= e($durakNotu[$sayfa]) ?></span>
+                                <?php endif; ?>
+                            </a>
+                        <?php else: ?>
+                            <span class="hazirlaniyor"><span class="durak-adi"><?= e($etiket) ?></span>
+                                <span class="durak-not">Bu bölüm hazırlanıyor.</span></span>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+        </section>
     <?php endforeach; ?>
 </div>
 
 <p class="alt-not">
-    Nasıl kullanılacağını adım adım görmek için proje deposundaki <code>docs/kullanim-akisi.md</code>
-    belgesine bakın. Kurulum sorunları için: <a href="baglanti-testi.php">veritabanı bağlantı testi</a>.
+    Adım adım kullanım: depodaki <code>docs/kullanim-akisi.md</code>.
+    Kurulum sorunları için <a href="baglanti-testi.php">veritabanı bağlantı testi</a>.
 </p>
 <?php sayfa_sonu();
