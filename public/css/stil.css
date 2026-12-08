@@ -2,37 +2,41 @@
  * Staj ve Sektör Yetkinlik Haritası — arayüz stili
  *
  * Fikir: "hat haritası". Uygulama üç hattan oluşan bir ağ gibi çizilir:
- *   Kayıt hattı  (petrol mavisi)  öğrenci, yetkinlik, sektör, firma, staj
- *   Atama hattı  (hardal)         staj beklentileri, öğrenci yetkinlikleri
- *   Rapor hattı  (dut moru)       eşleştirme, karşılaştırma, boşluk, filtre, talep
+ *   Kayıt hattı  (zeytin)   öğrenci, yetkinlik, sektör, firma, staj
+ *   Atama hattı  (hardal)   staj beklentileri, öğrenci yetkinlikleri
+ *   Rapor hattı  (kiremit)  eşleştirme, karşılaştırma, boşluk, filtre, talep
  * Her sayfa bir duraktır; sayfanın rengi bulunduğu hattın rengidir.
- * Yetkinlik durumları da durak işaretiyle gösterilir:
- *   karşılanan = dolu durak, yetersiz = yarım dolu, bulunmayan = boş halka.
+ *
+ * Renkler: topoğrafik haritanın toprak tonları. Bütün arayüz bu üç ton ve
+ * mürekkep renginden oluşur; yeni renk eklenmez. Durumlar da aynı tonları kullanır:
+ *   karşılanan = dolu durak (zeytin), yetersiz = yarım dolu (hardal),
+ *   bulunmayan = boş halka (mürekkep). Hata ve silme kiremit rengindedir.
  *
  * Yazı: Bahnschrift (Windows 10/11 ile gelir; DIN tabanlı, yol ve istasyon
  * tabelalarının yazı karakteri). Başlıklar dar genişlikte, metin normal genişlikte.
  */
 
 :root {
-    --zemin:   #e6ebe8;   /* harita kâğıdı: soğuk, yeşile çalan gri */
-    --yuzey:   #f6f8f6;   /* paneller ve tablolar */
-    --murekkep:#1f2c31;   /* metin */
-    --soluk:   #5a6a6f;   /* ikincil metin */
-    --cizgi:   #c5cfca;   /* ince çizgiler */
+    --zemin:   #e6e8e2;   /* harita kâğıdı: taş grisi */
+    --yuzey:   #f5f6f2;   /* paneller ve tablolar */
+    --murekkep:#24292a;   /* metin */
+    --soluk:   #60675f;   /* ikincil metin */
+    --cizgi:   #c9cdc3;   /* ince çizgiler */
 
-    --hat-kayit: #22648d;
-    --hat-atama: #b9820f;
-    --hat-rapor: #8a3a61;
+    --hat-kayit: #56682c;   /* zeytin */
+    --hat-atama: #b27a14;   /* hardal */
+    --hat-rapor: #a63b25;   /* kiremit */
 
-    --iyi:   #2c7a4b;
-    --orta:  #b9820f;
-    --eksik: #b23a48;
+    --iyi:   var(--hat-kayit);
+    --orta:  var(--hat-atama);
+    --eksik: var(--hat-rapor);
+    --yok:   var(--murekkep);
 
     --hat: var(--hat-kayit);   /* sayfanın hattı; body sınıfı değiştirir */
 
     --girdi:     #ffffff;     /* form alanlarının içi */
     --hat-yazi:  #ffffff;     /* renkli zemin üstündeki yazı */
-    --izgara:    rgba(31, 44, 49, .045);   /* harita kâğıdının kareleri */
+    --izgara:    rgba(36, 41, 42, .045);   /* harita kâğıdının kareleri */
     --isik:      0 0 0 transparent;        /* durak ışığı (gece) */
 
     --yazi: "Bahnschrift", "DIN Alternate", "DIN 2014", "Roboto Condensed", "Arial Narrow", sans-serif;
@@ -41,29 +45,31 @@
 
 /*
  * Gece seferi: aynı harita, ışıklı bir istasyon panosuna dönüşür.
- * Zemin koyu gece mavisi camdır, hat renkleri aydınlanır, duraklar hafifçe parlar.
+ * Zemin koyu, sıcak bir antrasit; hat renkleri sokak lambası ışığındaki gibi
+ * aydınlanır, duraklar hafifçe parlar.
  * Tema <html data-tema="gece"> ile açılır (src/layout.php; tercih tarayıcıda saklanır).
  */
 :root[data-tema="gece"] {
     color-scheme: dark;
-    --zemin:   #121d26;
-    --yuzey:   #192833;
-    --murekkep:#e2eae6;
-    --soluk:   #93a6ac;
-    --cizgi:   #2c3f4c;
+    --zemin:   #1a1d19;
+    --yuzey:   #222620;
+    --murekkep:#e7e5db;
+    --soluk:   #a2a598;
+    --cizgi:   #383e33;
 
-    --hat-kayit: #4ea6dc;
-    --hat-atama: #e7b53c;
-    --hat-rapor: #d97aa6;
+    --hat-kayit: #a8b866;
+    --hat-atama: #e2ae48;
+    --hat-rapor: #e07558;
 
-    --iyi:   #55c98b;
-    --orta:  #e7b53c;
-    --eksik: #f07985;
+    --iyi:   var(--hat-kayit);
+    --orta:  var(--hat-atama);
+    --eksik: var(--hat-rapor);
+    --yok:   var(--murekkep);
 
-    --girdi:    #0f1820;
-    --hat-yazi: #0f1820;
-    --izgara:   rgba(160, 200, 220, .05);
-    --isik:     0 0 10px color-mix(in srgb, var(--c, var(--hat)) 55%, transparent);
+    --girdi:    #151813;
+    --hat-yazi: #1a1d19;
+    --izgara:   rgba(231, 222, 190, .045);
+    --isik:     0 0 10px color-mix(in srgb, var(--c, var(--hat)) 50%, transparent);
 }
 
 body.hat-kayit { --hat: var(--hat-kayit); }
@@ -527,7 +533,7 @@ td:last-child { white-space: nowrap; }
 .rozet.karsilanan::before { background: currentColor; }
 .rozet.yetersiz { color: var(--orta); }
 .rozet.yetersiz::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-.rozet.bulunmayan { color: var(--eksik); }
+.rozet.bulunmayan { color: var(--yok); }
 .rozet.bulunmayan::before { background: transparent; }
 
 /* düzey hattı: 1–5 düzeyi beş duraklı küçük bir hat olarak
@@ -574,8 +580,8 @@ td:last-child { white-space: nowrap; }
 }
 .dh.dh-karsilanan { --dc: var(--iyi); }
 .dh.dh-yetersiz   { --dc: var(--orta); }
-.dh.dh-bulunmayan { --dc: var(--eksik); }
-.dh.dh-bulunmayan i.hedef { box-shadow: 0 0 0 2px var(--yuzey), 0 0 0 4px var(--eksik); }
+.dh.dh-bulunmayan { --dc: var(--yok); }
+.dh.dh-bulunmayan i.hedef { box-shadow: 0 0 0 2px var(--yuzey), 0 0 0 4px var(--yok); }
 td .dh { margin-left: 4px; }
 
 /* talep raporu: staj sayısı, en çok istenene göre hat uzunluğu */
