@@ -45,7 +45,7 @@ sayfa_basi('Yetkinlik talep raporu');
     <p><?= count($rapor) ?> yetkinlik listelendi.</p>
     <?php $enCok = max(1, ...array_map(fn($y) => (int)$y['staj_sayisi'], $rapor)); ?>
 
-    <table>
+    <div class="tablo"><table>
         <thead>
             <tr>
                 <th>Sıra</th>
@@ -68,7 +68,7 @@ sayfa_basi('Yetkinlik talep raporu');
                 </tr>
             <?php endforeach; ?>
         </tbody>
-    </table>
+    </table></div>
 
 <?php endif; ?>
 

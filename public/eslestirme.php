@@ -105,7 +105,7 @@ echo eslestirme_stil();
             <span><?= durum_rozeti('yetersiz') ?> <?= $sayilar['yetersiz'] ?></span>
             <span><?= durum_rozeti('bulunmayan') ?> <?= $sayilar['bulunmayan'] ?></span>
         </div>
-        <table>
+        <div class="tablo"><table>
             <thead>
                 <tr><th>Yetkinlik</th><th>Kategori</th><th>Staj bekliyor (min.)</th><th>Öğrencinin düzeyi</th><th>Düzey hattı</th><th>Durum</th></tr>
             </thead>
@@ -121,7 +121,7 @@ echo eslestirme_stil();
                 </tr>
             <?php endforeach; ?>
             </tbody>
-        </table>
+        </table></div>
         <p class="not">Karşılanan: öğrencinin düzeyi stajın istediği düzeye eşit veya yüksek. Yetersiz: kaydı var ama düzeyi düşük.
            Bulunmayan: öğrencide bu yetkinlik hiç kayıtlı değil. Düzeyler 1–5 arasındadır.
            Düzey hattında dolu duraklar öğrencinin düzeyini, halkalı durak stajın beklediği düzeyi gösterir.</p>

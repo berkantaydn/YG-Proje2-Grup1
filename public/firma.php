@@ -21,7 +21,7 @@ sayfa_basi('Firmalar');
 <?php elseif (count($liste) === 0): ?>
     <p>Henüz firma kaydı yok.</p>
 <?php else: ?>
-    <table>
+    <div class="tablo"><table>
         <thead>
             <tr>
                 <th>Firma</th><th>Sektör</th><th>Şehir</th><th>Web sitesi</th><th>Staj</th><th>İşlem</th>
@@ -58,6 +58,6 @@ sayfa_basi('Firmalar');
             </tr>
         <?php endforeach; ?>
         </tbody>
-    </table>
+    </table></div>
 <?php endif; ?>
 <?php sayfa_sonu();

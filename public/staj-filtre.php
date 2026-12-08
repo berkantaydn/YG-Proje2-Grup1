@@ -214,7 +214,7 @@ sayfa_basi('Staj filtreleme');
 
     <p><?= count($stajlar) ?> staj bulundu.</p>
 
-    <table>
+    <div class="tablo"><table>
         <thead>
             <tr>
                 <th>Staj</th>
@@ -245,7 +245,7 @@ sayfa_basi('Staj filtreleme');
                 </tr>
             <?php endforeach; ?>
         </tbody>
-    </table>
+    </table></div>
 
 <?php endif; ?>
 

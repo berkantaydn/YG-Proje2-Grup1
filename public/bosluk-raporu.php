@@ -78,7 +78,7 @@ echo eslestirme_stil();
     <?php if (count($gruplar) === 0): ?>
         <div class="mesaj hata">Bu staj için henüz beklenen yetkinlik tanımlanmamış; rapor oluşturulamıyor.</div>
     <?php else: ?>
-        <table>
+        <div class="tablo"><table>
             <thead>
                 <tr><th>Yetkinlik</th><th>Staj bekliyor (min.)</th><th>Eksiği olan öğrenci</th><th>Öğrenciler</th></tr>
             </thead>
@@ -104,7 +104,7 @@ echo eslestirme_stil();
                 </tr>
             <?php endforeach; ?>
             </tbody>
-        </table>
+        </table></div>
         <p class="not">Eksik sayılanlar: yetkinlik kaydı hiç olmayan (bulunmayan) ve düzeyi stajın istediğinin altında kalan (yetersiz) öğrenciler.</p>
     <?php endif; ?>
 <?php endif; ?>

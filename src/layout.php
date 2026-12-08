@@ -185,5 +185,43 @@ function sayfa_basi(string $baslik): void
 /** Sayfanın alt kısmını yazar. */
 function sayfa_sonu(): void
 {
-    echo "</main>\n</body>\n</html>\n";
+    // Tablo bulunduğu genişliğe sığmazsa satırlar kart olarak gösterilir (public/css/stil.css, "dar").
+    // Her hücreye sütun başlığı etiket olarak eklenir; pencere boyutu değişince yeniden ölçülür.
+    // Betik çalışmazsa tablo kendi kutusunda yana kaydırılır.
+    echo <<<'HTML'
+</main>
+<script>
+(function () {
+    var tablolar = [];
+    document.querySelectorAll('.tablo > table').forEach(function (t) {
+        var basliklar = Array.prototype.map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+        if (!basliklar.length) { return; }
+        t.querySelectorAll('tbody tr').forEach(function (tr) {
+            Array.prototype.forEach.call(tr.children, function (td, i) {
+                if (basliklar[i]) { td.setAttribute('data-etiket', basliklar[i]); }
+            });
+        });
+        t.classList.add('kartli');
+        tablolar.push(t);
+    });
+    function uyarla() {
+        tablolar.forEach(function (t) {
+            var kutu = t.parentElement;
+            t.classList.remove('dar');
+            if (t.scrollWidth > kutu.clientWidth + 1 || kutu.scrollWidth > kutu.clientWidth + 1) { t.classList.add('dar'); }
+        });
+    }
+    var bekle;
+    function sonra() { clearTimeout(bekle); bekle = setTimeout(uyarla, 60); }
+    uyarla();
+    window.addEventListener('resize', sonra);
+    window.addEventListener('load', uyarla);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(uyarla); }
+    if (window.ResizeObserver) { new ResizeObserver(sonra).observe(document.querySelector('main')); }
+})();
+</script>
+</body>
+</html>
+
+HTML;
 }

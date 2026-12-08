@@ -104,7 +104,7 @@ echo eslestirme_stil();
             <span><?= durum_rozeti('yetersiz') ?> <?= $sayilar['yetersiz'] ?></span>
             <span><?= durum_rozeti('bulunmayan') ?> <?= $sayilar['bulunmayan'] ?></span>
         </div>
-        <table>
+        <div class="tablo"><table>
             <thead>
                 <tr>
                     <th>Yetkinlik</th><th>Kategori</th><th>İsteyen staj sayısı</th>
@@ -124,7 +124,7 @@ echo eslestirme_stil();
                 </tr>
             <?php endforeach; ?>
             </tbody>
-        </table>
+        </table></div>
         <p class="not">Hesaba sektördeki açık ve kapalı bütün stajlar dahildir. Sıralama: en çok istenen yetkinlik önce, eşitlikte ada göre.</p>
     <?php endif; ?>
 <?php endif; ?>

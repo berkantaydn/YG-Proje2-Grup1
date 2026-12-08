@@ -27,7 +27,7 @@ sayfa_basi('Sektörler');
 <?php elseif (count($liste) === 0): ?>
     <p>Henüz sektör kaydı yok.</p>
 <?php else: ?>
-    <table>
+    <div class="tablo"><table>
         <thead>
             <tr><th>Sektör</th><th>Açıklama</th><th>Firma</th><th>İşlem</th></tr>
         </thead>
@@ -58,6 +58,6 @@ sayfa_basi('Sektörler');
             </tr>
         <?php endforeach; ?>
         </tbody>
-    </table>
+    </table></div>
 <?php endif; ?>
 <?php sayfa_sonu();

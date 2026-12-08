@@ -117,7 +117,7 @@ echo eslestirme_stil();
     <?php if (count($mevcut) === 0): ?>
         <p>Bu staj için henüz beklenen yetkinlik tanımlanmamış. Aşağıdan ekleyebilirsiniz.</p>
     <?php else: ?>
-        <table>
+        <div class="tablo"><table>
             <thead><tr><th>Yetkinlik</th><th>Kategori</th><th>Minimum düzey (1–5)</th><th>İşlem</th></tr></thead>
             <tbody>
             <?php foreach ($mevcut as $y): ?>
@@ -145,7 +145,7 @@ echo eslestirme_stil();
                 </tr>
             <?php endforeach; ?>
             </tbody>
-        </table>
+        </table></div>
     <?php endif; ?>
 
     <h3>Yetkinlik ekle</h3>
