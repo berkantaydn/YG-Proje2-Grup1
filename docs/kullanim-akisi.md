@@ -2,8 +2,8 @@
 
 ## P2-10 — Kullanım Akışı
 
-**Görev:** Issue #14 · **Rol:** Dokümantasyon/Sunum · **Hazırlayan:** Çağrı Aydemir
-**Sürüm:** 1.0 — Hafta 2 ekranları (ana sayfa, stajlar, staj detayı, staj formu)
+**Görev:** Issue #14, Issue #29 · **Rol:** Dokümantasyon/Sunum · **Hazırlayan:** Çağrı Aydemir
+**Sürüm:** 1.1 — Hafta 3 ekranları (öğrenci, sektör, öğrenci–staj eşleştirme, sektör karşılaştırma)
 
 ## 1. Amaç ve ön koşul
 
@@ -21,13 +21,13 @@ http://localhost/YG-Proje2-Grup1/public/
 
 **Persona:** Deniz (P-01), Yazılım Geliştirme 3. sınıf öğrencisi
 **Amaç:** Backend alanında açık bir staj bulmak ve stajın hangi yetkinlikleri hangi düzeyde beklediğini görmek
-**İlgili:** US-04, US-06 · KS-03 (ilk adımları)
+**İlgili:** US-04, US-06, FR-09 · KS-03, AC-09.1
 
 ### Adım 1 — Ana sayfayı açın
 
 Tarayıcıda uygulamanın adresini açın.
 
-Ana sayfada projenin kısa açıklaması ve beş bölüm görünür: Öğrenciler, Yetkinlikler, Sektörler, Firmalar ve Stajlar. Her kartta o bölümdeki kayıt sayısı yazar. Sayfası henüz hazır olmayan bölümlerde "Bu bölüm hazırlanıyor." yazar.
+Ana sayfada projenin kısa açıklaması ve beş bölüm görünür: Öğrenciler, Yetkinlikler, Sektörler, Firmalar ve Stajlar. Her kartta o bölümdeki kayıt sayısı ve bölüme giden bir düğme vardır. Üst menüde bu beş bölümün yanında eşleştirme ve rapor ekranları da yer alır.
 
 ![Ana sayfa](ekran-goruntuleri/akis-01-ana-sayfa.png)
 
@@ -63,15 +63,33 @@ Aynı sayfanın **Beklenen yetkinlikler** bölümünde stajın istediği yetkinl
 | PHP | Backend | 3 |
 | Docker | DevOps | 2 |
 
-Deniz bu tabloyu kendi düzeyleriyle karşılaştırır. Kendisinde SQL 2, PHP 3 var, Docker yok:
+Deniz şimdi bu beklentileri kendi yetkinlikleriyle karşılaştırmak ister. Bunu elle yapmasına gerek yoktur; sonraki iki adımda eşleştirme ekranı yapar.
 
-- **PHP:** 3 ≥ 3 → karşılanıyor
-- **SQL:** 2 < 4 → yetersiz, geliştirilmeli
-- **Docker:** profilinde yok → eksik
+### Adım 5 — Öğrenci listesinden eşleştirmeyi başlatın
 
-> Bu karşılaştırmayı Hafta 3'te yazılacak **yetkinlik eşleştirme ekranı** (P2-12) otomatik yapacaktır. O ekran gelince bu adım güncellenecektir.
+Üst menüden **Öğrenciler** sayfasını açın.
 
-**Sonuç:** Deniz, Backend Stajyeri pozisyonu için PHP'de yeterli olduğunu, SQL'i geliştirmesi ve Docker öğrenmesi gerektiğini görür.
+Listede her öğrencinin numarası, adı soyadı, e-postası, bölümü, sınıfı ve kaç yetkinlik kaydı olduğu görünür. **Deniz Örnek (S0001)** satırındaki **Eşleştir** düğmesine basın.
+
+![Öğrenci listesi](ekran-goruntuleri/akis-06-ogrenci-listesi.png)
+
+### Adım 6 — Stajı seçip karşılaştırın
+
+**Öğrenci – staj eşleştirme** ekranı açılır; **Öğrenci** listesinde Deniz Örnek seçili gelir. **Staj** listesinden **Backend Stajyeri**'ni seçin ve **Karşılaştır**'a basın.
+
+> Ekrana üst menüdeki **Öğrenci–staj eşleştirme** bağlantısından da gelinebilir; o zaman öğrenci de listeden seçilir.
+
+Ekranın üstünde özet görünür: **Karşılanan 1 · Yetersiz 1 · Bulunmayan 1**. Altındaki tabloda her beklenti için stajın istediği düzey, Deniz'in düzeyi ve durum yazar:
+
+| Yetkinlik | Staj bekliyor (min.) | Öğrencinin düzeyi | Durum |
+|---|---|---|---|
+| SQL | 4 | 2 | **Yetersiz**: kaydı var ama düzeyi düşük |
+| PHP | 3 | 3 | **Karşılanan** |
+| Docker | 2 | — | **Bulunmayan**: Deniz'de hiç kayıtlı değil |
+
+![Öğrenci–staj eşleştirme](ekran-goruntuleri/akis-07-eslestirme.png)
+
+**Sonuç:** Deniz, Backend Stajyeri pozisyonu için PHP'de yeterli olduğunu, SQL'i 2'den 4'e çıkarması ve Docker öğrenmesi gerektiğini görür.
 
 ## 3. Senaryo B — Firma temsilcisi yeni staj ekler
 
@@ -108,20 +126,94 @@ Stajlar listesine dönülür. Üstte yeşil kutuda **Staj eklendi.** yazar ve ye
 
 **Sonuç:** Pozisyon veritabanına kaydedilir. Kurallara uymayan bilgi kaydedilmeden önce anlaşılır bir mesajla engellenir.
 
-## 4. Henüz kapsanmayan adımlar
+## 4. Senaryo C — Öğrenci bir sektöre ne kadar hazır olduğunu görür
+
+**Persona:** Deniz (P-01)
+**Amaç:** Tek bir stajla değil, Yazılım sektöründeki bütün stajların beklentileriyle kendini karşılaştırmak
+**İlgili:** FR-13 · AC-13.1
+
+### Adım 1 — Sektör listesinden karşılaştırmayı başlatın
+
+Üst menüden **Sektörler** sayfasını açın.
+
+Listede her sektörün adı, açıklaması ve kaç firması olduğu görünür. **Yazılım** satırındaki **Karşılaştır** düğmesine basın.
+
+![Sektör listesi](ekran-goruntuleri/akis-08-sektor-listesi.png)
+
+### Adım 2 — Öğrenciyi seçip karşılaştırın
+
+**Öğrenci – sektör karşılaştırma** ekranı açılır; **Sektör** listesinde Yazılım seçili gelir. **Öğrenci** listesinden **Deniz Örnek (S0001)**'i seçin ve **Karşılaştır**'a basın.
+
+Sektör beklentisi, her yetkinlik için sektördeki stajların istediği **en yüksek** minimum düzeydir. Yazılım sektöründeki stajların istediği 7 yetkinlik, en çok istenenden başlayarak listelenir. Özet: **Karşılanan 2 · Yetersiz 2 · Bulunmayan 3**.
+
+| Yetkinlik | İsteyen staj sayısı | Sektör beklentisi | Deniz | Durum |
+|---|---|---|---|---|
+| Git | 3 | 3 | 2 | Yetersiz |
+| Docker | 2 | 3 | — | Bulunmayan |
+| HTML/CSS | 2 | 3 | 3 | Karşılanan |
+| PHP | 2 | 3 | 3 | Karşılanan |
+| SQL | 2 | 4 | 2 | Yetersiz |
+| JavaScript | 1 | 3 | — | Bulunmayan |
+| Python | 1 | 2 | — | Bulunmayan |
+
+![Öğrenci–sektör karşılaştırma](ekran-goruntuleri/akis-09-sektor-karsilastirma.png)
+
+**Sonuç:** Deniz, Yazılım sektörü için önce en çok istenen Git'i (3 stajda) ve SQL'i geliştirmesi, ardından Docker öğrenmesi gerektiğini görür. Hesaba sektördeki açık ve kapalı bütün stajlar dahildir.
+
+## 5. Senaryo D — Staj koordinatörü yeni öğrenci kaydeder
+
+**Persona:** Mert (P-03), staj koordinatörü
+**Amaç:** Sisteme yeni bir öğrenci eklemek; aynı numarayla ikinci kayıt açılmasını önlemek
+**İlgili:** US-01, FR-01 · GV-05 (sentetik veri)
+
+### Adım 1 — Yeni öğrenci formunu açın
+
+**Öğrenciler** sayfasında **+ Yeni öğrenci** düğmesine basın. Formun üstündeki not, yalnızca sentetik (kurgusal) veri girilmesi gerektiğini hatırlatır.
+
+### Adım 2 — Var olan bir numarayla göndermeyi deneyin
+
+Formu şöyle doldurup **Kaydet**'e basın:
+
+| Alan | Değer |
+|---|---|
+| Öğrenci numarası | `S0001` |
+| Ad / Soyad | `Ece` / `Örnekoğlu` |
+| E-posta | `deniz.ornek@example.com` |
+| Sınıf | `2` |
+
+Kayıt yapılmaz. Numara ve e-posta Deniz Örnek'e ait olduğu için kırmızı kutuda iki hata birlikte görünür:
+
+- "S0001" numaralı bir öğrenci zaten var. Farklı bir numara girin.
+- "deniz.ornek@example.com" e-posta adresi başka bir öğrencide kayıtlı. Farklı bir adres girin.
+
+Girilen bilgiler formda kalır. Mesajların anlamı için: [hata mesajları](hata-mesajlari.md#7-öğrenci-ekranları).
+
+![Öğrenci formu: tekrar eden numara ve e-posta](ekran-goruntuleri/akis-10-ogrenci-form-hata.png)
+
+### Adım 3 — Düzeltip kaydedin
+
+Numarayı `S0010`, e-postayı `ece.ornekoglu@example.com`, bölümü `Yazılım Geliştirme` yapın ve **Kaydet**'e basın.
+
+Öğrenciler listesine dönülür ve sayfanın üstünde yeşil kutuda **Öğrenci eklendi.** yazar. Sayfa aşağı kaydırıldığında S0010 numaralı Ece Örnekoğlu listenin sonunda görünür; henüz yetkinlik kaydı olmadığı için **Yetkinlik** sütununda 0 yazar.
+
+![Öğrenci eklendi](ekran-goruntuleri/akis-11-ogrenci-eklendi.png)
+
+**Sonuç:** Öğrenci kaydedilir. Aynı numara veya e-postayla ikinci kayıt açılamaz; kullanıcı nedenini açık bir mesajla görür.
+
+## 6. Henüz kapsanmayan adımlar
 
 Aşağıdaki adımlar ilgili ekranlar hazırlandığında bu belgeye eklenecektir:
 
 | Adım | Görev |
 |---|---|
-| Öğrencinin kendi yetkinliklerini girmesi (KS-01) | Öğrenci ekranları |
-| Yetkinlik sözlüğünü yönetme (KS-05) | Yetkinlik CRUD, Issue #12 |
+| Öğrencinin yetkinliklerini ve düzeylerini girmesi (KS-01, US-02) | Öğrenci–yetkinlik ekranı (öğrenci kayıt ekranı hazır, yetkinlik girme ekranı henüz yok) |
 | Stajın beklediği yetkinlikleri tanımlama (KS-02, adım 3) | Staj–yetkinlik ekranı |
-| Otomatik yetkinlik boşluğu analizi (KS-03) | P2-12, Hafta 3 |
-| Filtreleme ve raporlar (KS-03, KS-04) | P2-11, P2-12, Hafta 3 |
+| Koordinatörün staj boşluk raporu (KS-04) | Ekran hazır (`bosluk-raporu.php`, #25); senaryosu Hafta 4'te eklenecek |
+| Staj filtreleme ve talep raporu (KS-03, KS-04) | Ekranlar hazır (`staj-filtre.php`, `talep-raporu.php`, P2-11); senaryosu Hafta 4'te eklenecek |
 
-## 5. Sürüm geçmişi
+## 7. Sürüm geçmişi
 
 | Sürüm | Değişiklik |
 |---|---|
 | 1.0 | İlk sürüm: öğrenci senaryosu (ana sayfa → staj listesi → staj detayı → beklenen yetkinlikler) ve firma temsilcisi senaryosu (staj ekleme, form hataları). |
+| 1.1 | Senaryo A, öğrenci listesinden başlayan **öğrenci–staj eşleştirme** adımlarıyla tamamlandı (elle karşılaştırma kaldırıldı). Senaryo C (öğrenci–sektör karşılaştırma) ve Senaryo D (yeni öğrenci, tekrar eden numara/e-posta) eklendi. Ana sayfa görüntüsü Hafta 3 menüsüyle yenilendi. |
